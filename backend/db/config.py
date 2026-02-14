@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from enum import Enum
+from urllib.parse import quote_plus
 
 class DBType(Enum):
     SQLITE = "sqlite"
@@ -18,15 +19,19 @@ class DatabaseConfig:
     password: str = None
 
     def get_connection_string(self) -> str:
+        # Quote credentials to handle special characters like '@'
+        user = quote_plus(self.username) if self.username else ""
+        pwd = quote_plus(self.password) if self.password else ""
+
         if self.db_type == DBType.SQLITE:
             return f"sqlite:///{self.database}"
         elif self.db_type == DBType.POSTGRESQL:
             return (
-                f"postgresql://{self.username}:{self.password}"
+                f"postgresql://{user}:{pwd}"
                 f"@{self.host}:{self.port or 5432}/{self.database}"
             )
         elif self.db_type == DBType.MYSQL:
             return (
-                f"mysql+mysqlconnector://{self.username}:{self.password}"
+                f"mysql+mysqlconnector://{user}:{pwd}"
                 f"@{self.host}:{self.port or 3306}/{self.database}"
             )
