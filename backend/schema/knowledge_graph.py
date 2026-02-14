@@ -69,6 +69,21 @@ class SchemaKnowledgeGraph:
             )
         return " AND ".join(conditions)
 
+    def _resolve_table_name(self, name: str) -> Optional[str]:
+        """
+        Resolve a table name case-insensitively.
+        MySQL on Windows lowercases table names, so 'Artist' -> 'artist'.
+        Returns the actual node name in the graph, or None if not found.
+        """
+        if name in self.graph:
+            return name
+        # case-insensitive fallback
+        name_lower = name.lower()
+        for node in self.graph.nodes():
+            if node.lower() == name_lower:
+                return node
+        return None
+
     # ===== CORE INNOVATION: JOIN PATH COMPUTATION =====
 
     def find_join_path(
@@ -84,7 +99,11 @@ class SchemaKnowledgeGraph:
         never has to guess how tables connect.
         """
         if table_a not in self.graph or table_b not in self.graph:
-            return None
+            # try case-insensitive resolution
+            table_a = self._resolve_table_name(table_a) or table_a
+            table_b = self._resolve_table_name(table_b) or table_b
+            if table_a not in self.graph or table_b not in self.graph:
+                return None
 
         try:
             # BFS shortest path — guaranteed valid joins only
@@ -109,19 +128,26 @@ class SchemaKnowledgeGraph:
     def find_multi_table_join_path(
         self,
         tables: List[str]
-    ) -> Optional[List[dict]]:
+    ) -> List[dict]:
         """
         Find join path connecting ALL specified tables.
         Uses Steiner tree approximation on the schema graph.
 
         This handles queries like:
         "Show students with their department names and course grades"
-        → needs: students, departments, grades, courses
+        -> needs: students, departments, grades, courses
+
+        Always returns a list of join-dicts (possibly empty).
         """
         # filter to tables that actually exist in the graph
-        valid_tables = [t for t in tables if t in self.graph]
+        # (with case-insensitive resolution for MySQL compatibility)
+        valid_tables = []
+        for t in tables:
+            resolved = self._resolve_table_name(t)
+            if resolved:
+                valid_tables.append(resolved)
         if len(valid_tables) < 2:
-            return valid_tables, []
+            return []
 
         # compute steiner tree (minimum subgraph connecting all tables)
         try:
@@ -135,12 +161,16 @@ class SchemaKnowledgeGraph:
         # extract ordered joins from the steiner tree
         joins = []
         for edge in steiner.edges():
-            edge_data = self.graph.edges[edge[0], edge[1]]
-            joins.append({
-                "from_table": edge[0],
-                "to_table": edge[1],
-                "join_condition": edge_data["join_condition"]
-            })
+            try:
+                edge_data = self.graph.edges[edge[0], edge[1]]
+                joins.append({
+                    "from_table": edge[0],
+                    "to_table": edge[1],
+                    "join_condition": edge_data["join_condition"]
+                })
+            except KeyError:
+                # skip edges that don't have join metadata (e.g. self-loops)
+                continue
 
         return joins
 
@@ -173,13 +203,23 @@ class SchemaKnowledgeGraph:
 
         This is what gets sent to the LLM instead of the full schema.
         """
+        # resolve table names case-insensitively
+        resolved_tables = []
+        for t in relevant_tables:
+            resolved = self._resolve_table_name(t)
+            if resolved:
+                resolved_tables.append(resolved)
+
         # find all tables needed (including intermediates for joins)
-        all_needed_tables = set(relevant_tables)
+        all_needed_tables = set(resolved_tables)
 
         # add intermediate tables from join paths
-        joins = self.find_multi_table_join_path(relevant_tables)
-        if joins:
-            for join in joins:
+        joins = self.find_multi_table_join_path(resolved_tables)
+        if not isinstance(joins, list):
+            joins = []  # safety net for unexpected return types
+
+        for join in joins:
+            if isinstance(join, dict):
                 all_needed_tables.add(join["from_table"])
                 all_needed_tables.add(join["to_table"])
 
@@ -196,9 +236,10 @@ class SchemaKnowledgeGraph:
 
         # generate SQL-ready join hints
         for join in joins:
-            pruned["join_sql_hints"].append(
-                f"JOIN {join['to_table']} ON {join['join_condition']}"
-            )
+            if isinstance(join, dict):
+                pruned["join_sql_hints"].append(
+                    f"JOIN {join['to_table']} ON {join['join_condition']}"
+                )
 
         return pruned
 

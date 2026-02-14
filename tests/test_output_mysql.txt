@@ -1,0 +1,127 @@
+﻿MySQL mode: root@localhost:3306/Chinook
+Connected to mysql database: Chinook
+
+============================================================
+  SCHEMA EXTRACTION
+============================================================
+
+Found 11 tables: ['album', 'artist', 'customer', 'employee', 'genre', 'invoice', 'invoiceline', 'mediatype', 'playlist', 'playlisttrack', 'track']
+
+  [TABLE] album
+     PK: ['AlbumId']
+     Columns: *AlbumId (INTEGER), Title (VARCHAR(160) COLLATE "utf8mb3_general_ci"), ArtistId (INTEGER)
+
+  [TABLE] artist
+     PK: ['ArtistId']
+     Columns: *ArtistId (INTEGER), Name (VARCHAR(120) COLLATE "utf8mb3_general_ci")
+
+  [TABLE] customer
+     PK: ['CustomerId']
+     Columns: *CustomerId (INTEGER), FirstName (VARCHAR(40) COLLATE "utf8mb3_general_ci"), LastName (VARCHAR(20) COLLATE "utf8mb3_general_ci"), Company (VARCHAR(80) COLLATE "utf8mb3_general_ci"), Address (VARCHAR(70) COLLATE "utf8mb3_general_ci"), City (VARCHAR(40) COLLATE "utf8mb3_general_ci"), State (VARCHAR(40) COLLATE "utf8mb3_general_ci"), Country (VARCHAR(40) COLLATE "utf8mb3_general_ci"), PostalCode (VARCHAR(10) COLLATE "utf8mb3_general_ci"), Phone (VARCHAR(24) COLLATE "utf8mb3_general_ci"), Fax (VARCHAR(24) COLLATE "utf8mb3_general_ci"), Email (VARCHAR(60) COLLATE "utf8mb3_general_ci"), SupportRepId (INTEGER)
+
+  [TABLE] employee
+     PK: ['EmployeeId']
+     Columns: *EmployeeId (INTEGER), LastName (VARCHAR(20) COLLATE "utf8mb3_general_ci"), FirstName (VARCHAR(20) COLLATE "utf8mb3_general_ci"), Title (VARCHAR(30) COLLATE "utf8mb3_general_ci"), ReportsTo (INTEGER), BirthDate (DATETIME), HireDate (DATETIME), Address (VARCHAR(70) COLLATE "utf8mb3_general_ci"), City (VARCHAR(40) COLLATE "utf8mb3_general_ci"), State (VARCHAR(40) COLLATE "utf8mb3_general_ci"), Country (VARCHAR(40) COLLATE "utf8mb3_general_ci"), PostalCode (VARCHAR(10) COLLATE "utf8mb3_general_ci"), Phone (VARCHAR(24) COLLATE "utf8mb3_general_ci"), Fax (VARCHAR(24) COLLATE "utf8mb3_general_ci"), Email (VARCHAR(60) COLLATE "utf8mb3_general_ci")
+
+  [TABLE] genre
+     PK: ['GenreId']
+     Columns: *GenreId (INTEGER), Name (VARCHAR(120) COLLATE "utf8mb3_general_ci")
+
+  [TABLE] invoice
+     PK: ['InvoiceId']
+     Columns: *InvoiceId (INTEGER), CustomerId (INTEGER), InvoiceDate (DATETIME), BillingAddress (VARCHAR(70) COLLATE "utf8mb3_general_ci"), BillingCity (VARCHAR(40) COLLATE "utf8mb3_general_ci"), BillingState (VARCHAR(40) COLLATE "utf8mb3_general_ci"), BillingCountry (VARCHAR(40) COLLATE "utf8mb3_general_ci"), BillingPostalCode (VARCHAR(10) COLLATE "utf8mb3_general_ci"), Total (DECIMAL(10, 2))
+
+  [TABLE] invoiceline
+     PK: ['InvoiceLineId']
+     Columns: *InvoiceLineId (INTEGER), InvoiceId (INTEGER), TrackId (INTEGER), UnitPrice (DECIMAL(10, 2)), Quantity (INTEGER)
+
+  [TABLE] mediatype
+     PK: ['MediaTypeId']
+     Columns: *MediaTypeId (INTEGER), Name (VARCHAR(120) COLLATE "utf8mb3_general_ci")
+
+  [TABLE] playlist
+     PK: ['PlaylistId']
+     Columns: *PlaylistId (INTEGER), Name (VARCHAR(120) COLLATE "utf8mb3_general_ci")
+
+  [TABLE] playlisttrack
+     PK: ['PlaylistId', 'TrackId']
+     Columns: *PlaylistId (INTEGER), *TrackId (INTEGER)
+
+  [TABLE] track
+     PK: ['TrackId']
+     Columns: *TrackId (INTEGER), Name (VARCHAR(200) COLLATE "utf8mb3_general_ci"), AlbumId (INTEGER), MediaTypeId (INTEGER), GenreId (INTEGER), Composer (VARCHAR(220) COLLATE "utf8mb3_general_ci"), Milliseconds (INTEGER), Bytes (INTEGER), UnitPrice (DECIMAL(10, 2))
+
+  [FK] Foreign Keys (11 total):
+     album.['ArtistId'] -> artist.['ArtistId']
+     customer.['SupportRepId'] -> employee.['EmployeeId']
+     employee.['ReportsTo'] -> employee.['EmployeeId']
+     invoice.['CustomerId'] -> customer.['CustomerId']
+     invoiceline.['InvoiceId'] -> invoice.['InvoiceId']
+     invoiceline.['TrackId'] -> track.['TrackId']
+     playlisttrack.['PlaylistId'] -> playlist.['PlaylistId']
+     playlisttrack.['TrackId'] -> track.['TrackId']
+     track.['AlbumId'] -> album.['AlbumId']
+     track.['GenreId'] -> genre.['GenreId']
+     track.['MediaTypeId'] -> mediatype.['MediaTypeId']
+
+============================================================
+  KNOWLEDGE GRAPH
+============================================================
+
+  Graph: 11 tables, 11 relationships
+
+  Relationships:
+     album <-> artist
+       JOIN ON: album.ArtistId = artist.ArtistId
+     album <-> track
+       JOIN ON: track.AlbumId = album.AlbumId
+     customer <-> employee
+       JOIN ON: customer.SupportRepId = employee.EmployeeId
+     customer <-> invoice
+       JOIN ON: invoice.CustomerId = customer.CustomerId
+     employee <-> employee
+       JOIN ON: employee.ReportsTo = employee.EmployeeId
+     genre <-> track
+       JOIN ON: track.GenreId = genre.GenreId
+     invoice <-> invoiceline
+       JOIN ON: invoiceline.InvoiceId = invoice.InvoiceId
+     invoiceline <-> track
+       JOIN ON: invoiceline.TrackId = track.TrackId
+     mediatype <-> track
+       JOIN ON: track.MediaTypeId = mediatype.MediaTypeId
+     playlist <-> playlisttrack
+       JOIN ON: playlisttrack.PlaylistId = playlist.PlaylistId
+     playlisttrack <-> track
+       JOIN ON: playlisttrack.TrackId = track.TrackId
+
+============================================================
+  JOIN PATH EXAMPLES
+============================================================
+
+  Path: Artist ΓåÆ Track
+     JOIN album ON album.ArtistId = artist.ArtistId
+     JOIN track ON track.AlbumId = album.AlbumId
+
+  Path: Customer ΓåÆ Track
+     JOIN invoice ON invoice.CustomerId = customer.CustomerId
+     JOIN invoiceline ON invoiceline.InvoiceId = invoice.InvoiceId
+     JOIN track ON invoiceline.TrackId = track.TrackId
+
+============================================================
+  SCHEMA PRUNING
+============================================================
+
+  Query-relevant tables: ['Artist', 'Track']
+  Tables after pruning (incl. intermediates): ['album', 'artist', 'track']
+
+  SQL Join Hints for LLM:
+     JOIN artist ON album.ArtistId = artist.ArtistId
+     JOIN track ON track.AlbumId = album.AlbumId
+
+============================================================
+  VISUALIZATION
+============================================================
+Graph saved to C:\Users\avant\Desktop\text-to-sql\schema_graph.png
+Disconnected.
+
+[OK] All tests passed!

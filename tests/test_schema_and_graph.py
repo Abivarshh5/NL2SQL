@@ -2,13 +2,16 @@
 """
 Test the SchemaExtractor and SchemaKnowledgeGraph end-to-end.
 
-Usage:
-    python tests/test_schema_and_graph.py          # uses SQLite Chinook (no setup needed)
-    python tests/test_schema_and_graph.py --mysql   # prompts for MySQL credentials
+Usage (SQLite - no setup needed):
+    python tests/test_schema_and_graph.py
+
+Usage (MySQL - pass credentials as args):
+    python tests/test_schema_and_graph.py --mysql --user root --password mypass
+    python tests/test_schema_and_graph.py --mysql --user root --password mypass --db Chinook --host localhost --port 3306
 """
 
 import sys
-import json
+import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,32 +24,37 @@ from backend.schema.extractor import SchemaExtractor
 from backend.schema.knowledge_graph import SchemaKnowledgeGraph
 
 
+def parse_args():
+    parser = argparse.ArgumentParser(description="Test Schema Extractor & Knowledge Graph")
+    parser.add_argument("--mysql", action="store_true", help="Use MySQL instead of SQLite")
+    parser.add_argument("--db", default="Chinook", help="Database name (default: Chinook)")
+    parser.add_argument("--host", default="localhost", help="MySQL host (default: localhost)")
+    parser.add_argument("--port", type=int, default=3306, help="MySQL port (default: 3306)")
+    parser.add_argument("--user", default="root", help="MySQL username (default: root)")
+    parser.add_argument("--password", default="", help="MySQL password")
+    return parser.parse_args()
+
+
 def separator(title: str):
     print(f"\n{'='*60}")
     print(f"  {title}")
     print(f"{'='*60}")
 
 
-def get_config() -> DatabaseConfig:
+def get_config(args) -> DatabaseConfig:
     """Return SQLite config by default, or MySQL if --mysql flag is passed."""
-    if "--mysql" in sys.argv:
-        print("MySQL mode selected.")
-        database = input("Database name (default: Chinook): ").strip() or "Chinook"
-        host = input("Host (default: localhost): ").strip() or "localhost"
-        port_raw = input("Port (default: 3306): ").strip()
-        port = int(port_raw) if port_raw else 3306
-        username = input("Username (default: root): ").strip() or "root"
-        password = input("Password: ").strip()
+    if args.mysql:
+        print(f"MySQL mode: {args.user}@{args.host}:{args.port}/{args.db}")
         return DatabaseConfig(
             db_type=DBType.MYSQL,
-            database=database,
-            host=host,
-            port=port,
-            username=username,
-            password=password,
+            database=args.db,
+            host=args.host,
+            port=args.port,
+            username=args.user,
+            password=args.password,
         )
     else:
-        # SQLite — no credentials needed
+        # SQLite - no credentials needed
         sqlite_path = ROOT / "data" / "chinook" / "Chinook_Sqlite.sqlite"
         if not sqlite_path.exists():
             raise FileNotFoundError(f"SQLite file not found: {sqlite_path}")
@@ -55,8 +63,9 @@ def get_config() -> DatabaseConfig:
 
 
 def main():
+    args = parse_args()
     # ── 1. Connect ──────────────────────────────────────────
-    config = get_config()
+    config = get_config(args)
     connector = DatabaseConnector(config)
     if not connector.connect():
         raise SystemExit("Connection failed!")
