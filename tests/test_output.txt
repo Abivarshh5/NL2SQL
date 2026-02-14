@@ -1,0 +1,127 @@
+﻿Using SQLite: C:\Users\avant\Desktop\text-to-sql\data\chinook\Chinook_Sqlite.sqlite
+Connected to sqlite database: C:\Users\avant\Desktop\text-to-sql\data\chinook\Chinook_Sqlite.sqlite
+
+============================================================
+  SCHEMA EXTRACTION
+============================================================
+
+Found 11 tables: ['Album', 'Artist', 'Customer', 'Employee', 'Genre', 'Invoice', 'InvoiceLine', 'MediaType', 'Playlist', 'PlaylistTrack', 'Track']
+
+  [TABLE] Album
+     PK: ['AlbumId']
+     Columns: *AlbumId (INTEGER), Title (NVARCHAR(160)), ArtistId (INTEGER)
+
+  [TABLE] Artist
+     PK: ['ArtistId']
+     Columns: *ArtistId (INTEGER), Name (NVARCHAR(120))
+
+  [TABLE] Customer
+     PK: ['CustomerId']
+     Columns: *CustomerId (INTEGER), FirstName (NVARCHAR(40)), LastName (NVARCHAR(20)), Company (NVARCHAR(80)), Address (NVARCHAR(70)), City (NVARCHAR(40)), State (NVARCHAR(40)), Country (NVARCHAR(40)), PostalCode (NVARCHAR(10)), Phone (NVARCHAR(24)), Fax (NVARCHAR(24)), Email (NVARCHAR(60)), SupportRepId (INTEGER)
+
+  [TABLE] Employee
+     PK: ['EmployeeId']
+     Columns: *EmployeeId (INTEGER), LastName (NVARCHAR(20)), FirstName (NVARCHAR(20)), Title (NVARCHAR(30)), ReportsTo (INTEGER), BirthDate (DATETIME), HireDate (DATETIME), Address (NVARCHAR(70)), City (NVARCHAR(40)), State (NVARCHAR(40)), Country (NVARCHAR(40)), PostalCode (NVARCHAR(10)), Phone (NVARCHAR(24)), Fax (NVARCHAR(24)), Email (NVARCHAR(60))
+
+  [TABLE] Genre
+     PK: ['GenreId']
+     Columns: *GenreId (INTEGER), Name (NVARCHAR(120))
+
+  [TABLE] Invoice
+     PK: ['InvoiceId']
+     Columns: *InvoiceId (INTEGER), CustomerId (INTEGER), InvoiceDate (DATETIME), BillingAddress (NVARCHAR(70)), BillingCity (NVARCHAR(40)), BillingState (NVARCHAR(40)), BillingCountry (NVARCHAR(40)), BillingPostalCode (NVARCHAR(10)), Total (NUMERIC(10, 2))
+
+  [TABLE] InvoiceLine
+     PK: ['InvoiceLineId']
+     Columns: *InvoiceLineId (INTEGER), InvoiceId (INTEGER), TrackId (INTEGER), UnitPrice (NUMERIC(10, 2)), Quantity (INTEGER)
+
+  [TABLE] MediaType
+     PK: ['MediaTypeId']
+     Columns: *MediaTypeId (INTEGER), Name (NVARCHAR(120))
+
+  [TABLE] Playlist
+     PK: ['PlaylistId']
+     Columns: *PlaylistId (INTEGER), Name (NVARCHAR(120))
+
+  [TABLE] PlaylistTrack
+     PK: ['PlaylistId', 'TrackId']
+     Columns: *PlaylistId (INTEGER), *TrackId (INTEGER)
+
+  [TABLE] Track
+     PK: ['TrackId']
+     Columns: *TrackId (INTEGER), Name (NVARCHAR(200)), AlbumId (INTEGER), MediaTypeId (INTEGER), GenreId (INTEGER), Composer (NVARCHAR(220)), Milliseconds (INTEGER), Bytes (INTEGER), UnitPrice (NUMERIC(10, 2))
+
+  [FK] Foreign Keys (11 total):
+     Album.['ArtistId'] -> Artist.['ArtistId']
+     Customer.['SupportRepId'] -> Employee.['EmployeeId']
+     Employee.['ReportsTo'] -> Employee.['EmployeeId']
+     Invoice.['CustomerId'] -> Customer.['CustomerId']
+     InvoiceLine.['TrackId'] -> Track.['TrackId']
+     InvoiceLine.['InvoiceId'] -> Invoice.['InvoiceId']
+     PlaylistTrack.['TrackId'] -> Track.['TrackId']
+     PlaylistTrack.['PlaylistId'] -> Playlist.['PlaylistId']
+     Track.['MediaTypeId'] -> MediaType.['MediaTypeId']
+     Track.['GenreId'] -> Genre.['GenreId']
+     Track.['AlbumId'] -> Album.['AlbumId']
+
+============================================================
+  KNOWLEDGE GRAPH
+============================================================
+
+  Graph: 11 tables, 11 relationships
+
+  Relationships:
+     Album <-> Artist
+       JOIN ON: Album.ArtistId = Artist.ArtistId
+     Album <-> Track
+       JOIN ON: Track.AlbumId = Album.AlbumId
+     Customer <-> Employee
+       JOIN ON: Customer.SupportRepId = Employee.EmployeeId
+     Customer <-> Invoice
+       JOIN ON: Invoice.CustomerId = Customer.CustomerId
+     Employee <-> Employee
+       JOIN ON: Employee.ReportsTo = Employee.EmployeeId
+     Genre <-> Track
+       JOIN ON: Track.GenreId = Genre.GenreId
+     Invoice <-> InvoiceLine
+       JOIN ON: InvoiceLine.InvoiceId = Invoice.InvoiceId
+     InvoiceLine <-> Track
+       JOIN ON: InvoiceLine.TrackId = Track.TrackId
+     MediaType <-> Track
+       JOIN ON: Track.MediaTypeId = MediaType.MediaTypeId
+     Playlist <-> PlaylistTrack
+       JOIN ON: PlaylistTrack.PlaylistId = Playlist.PlaylistId
+     PlaylistTrack <-> Track
+       JOIN ON: PlaylistTrack.TrackId = Track.TrackId
+
+============================================================
+  JOIN PATH EXAMPLES
+============================================================
+
+  Path: Artist ΓåÆ Track
+     JOIN Album ON Album.ArtistId = Artist.ArtistId
+     JOIN Track ON Track.AlbumId = Album.AlbumId
+
+  Path: Customer ΓåÆ Track
+     JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId
+     JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId
+     JOIN Track ON InvoiceLine.TrackId = Track.TrackId
+
+============================================================
+  SCHEMA PRUNING
+============================================================
+
+  Query-relevant tables: ['Artist', 'Track']
+  Tables after pruning (incl. intermediates): ['Track', 'Artist', 'Album']
+
+  SQL Join Hints for LLM:
+     JOIN Artist ON Album.ArtistId = Artist.ArtistId
+     JOIN Track ON Track.AlbumId = Album.AlbumId
+
+============================================================
+  VISUALIZATION
+============================================================
+Graph saved to C:\Users\avant\Desktop\text-to-sql\schema_graph.png
+Disconnected.
+
+[OK] All tests passed!

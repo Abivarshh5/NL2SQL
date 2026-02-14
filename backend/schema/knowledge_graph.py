@@ -1,0 +1,248 @@
+# backend/schema/knowledge_graph.py
+
+import networkx as nx
+from typing import List, Dict, Set, Tuple, Optional
+
+
+class SchemaKnowledgeGraph:
+    """
+    Builds a graph representation of database schema where:
+    - Nodes = tables (with column metadata as attributes)
+    - Edges = foreign key relationships (with join columns as attributes)
+
+    This enables:
+    1. Finding valid join paths between any two tables
+    2. Pruning irrelevant tables for a given query
+    3. Providing deterministic join conditions to the LLM
+    """
+
+    def __init__(self):
+        self.graph = nx.Graph()  # undirected — joins work both ways
+        self.schema_data = None
+
+    def build_from_schema(self, schema: dict):
+        """
+        Build the knowledge graph from extracted schema metadata.
+
+        Args:
+            schema: output of SchemaExtractor.extract_full_schema()
+        """
+        self.schema_data = schema
+        self.graph.clear()
+
+        # STEP 1: Add table nodes
+        for table_name, table_info in schema["tables"].items():
+            column_names = [col["name"] for col in table_info["columns"]]
+            pk_columns = table_info["primary_keys"]
+
+            self.graph.add_node(
+                table_name,
+                node_type="table",
+                columns=column_names,
+                primary_keys=pk_columns,
+                column_details=table_info["columns"]
+            )
+
+        # STEP 2: Add foreign key edges
+        for fk in schema["foreign_keys"]:
+            source = fk["source_table"]
+            target = fk["target_table"]
+
+            # edge attributes store the exact join condition
+            self.graph.add_edge(
+                source,
+                target,
+                relationship_type="foreign_key",
+                source_columns=fk["source_columns"],
+                target_columns=fk["target_columns"],
+                join_condition=self._format_join_condition(fk)
+            )
+
+    def _format_join_condition(self, fk: dict) -> str:
+        """Create a SQL-ready join condition string."""
+        conditions = []
+        for src_col, tgt_col in zip(fk["source_columns"],
+                                     fk["target_columns"]):
+            conditions.append(
+                f"{fk['source_table']}.{src_col} = "
+                f"{fk['target_table']}.{tgt_col}"
+            )
+        return " AND ".join(conditions)
+
+    # ===== CORE INNOVATION: JOIN PATH COMPUTATION =====
+
+    def find_join_path(
+        self,
+        table_a: str,
+        table_b: str
+    ) -> Optional[List[dict]]:
+        """
+        Find the shortest valid join path between two tables.
+        Returns ordered list of joins needed.
+
+        This is what prevents hallucinated joins — the LLM
+        never has to guess how tables connect.
+        """
+        if table_a not in self.graph or table_b not in self.graph:
+            return None
+
+        try:
+            # BFS shortest path — guaranteed valid joins only
+            path = nx.shortest_path(self.graph, table_a, table_b)
+        except nx.NetworkXNoPath:
+            return None
+
+        # convert path to join instructions
+        joins = []
+        for i in range(len(path) - 1):
+            edge_data = self.graph.edges[path[i], path[i + 1]]
+            joins.append({
+                "from_table": path[i],
+                "to_table": path[i + 1],
+                "join_condition": edge_data["join_condition"],
+                "source_columns": edge_data["source_columns"],
+                "target_columns": edge_data["target_columns"]
+            })
+
+        return joins
+
+    def find_multi_table_join_path(
+        self,
+        tables: List[str]
+    ) -> Optional[List[dict]]:
+        """
+        Find join path connecting ALL specified tables.
+        Uses Steiner tree approximation on the schema graph.
+
+        This handles queries like:
+        "Show students with their department names and course grades"
+        → needs: students, departments, grades, courses
+        """
+        # filter to tables that actually exist in the graph
+        valid_tables = [t for t in tables if t in self.graph]
+        if len(valid_tables) < 2:
+            return valid_tables, []
+
+        # compute steiner tree (minimum subgraph connecting all tables)
+        try:
+            steiner = nx.approximation.steiner_tree(
+                self.graph, valid_tables
+            )
+        except Exception:
+            # fallback: pairwise shortest paths
+            return self._fallback_pairwise_paths(valid_tables)
+
+        # extract ordered joins from the steiner tree
+        joins = []
+        for edge in steiner.edges():
+            edge_data = self.graph.edges[edge[0], edge[1]]
+            joins.append({
+                "from_table": edge[0],
+                "to_table": edge[1],
+                "join_condition": edge_data["join_condition"]
+            })
+
+        return joins
+
+    def _fallback_pairwise_paths(
+        self, tables: List[str]
+    ) -> List[dict]:
+        """Fallback: connect tables pairwise via shortest paths."""
+        all_joins = []
+        visited_edges = set()
+        for i in range(len(tables) - 1):
+            path_joins = self.find_join_path(tables[i], tables[i + 1])
+            if path_joins:
+                for join in path_joins:
+                    edge_key = (join["from_table"], join["to_table"])
+                    if edge_key not in visited_edges:
+                        all_joins.append(join)
+                        visited_edges.add(edge_key)
+        return all_joins
+
+    # ===== SCHEMA PRUNING =====
+
+    def prune_schema(
+        self,
+        relevant_tables: List[str]
+    ) -> dict:
+        """
+        Given a list of query-relevant tables, return ONLY
+        those tables + any intermediate tables needed for joins,
+        along with their columns and join paths.
+
+        This is what gets sent to the LLM instead of the full schema.
+        """
+        # find all tables needed (including intermediates for joins)
+        all_needed_tables = set(relevant_tables)
+
+        # add intermediate tables from join paths
+        joins = self.find_multi_table_join_path(relevant_tables)
+        if joins:
+            for join in joins:
+                all_needed_tables.add(join["from_table"])
+                all_needed_tables.add(join["to_table"])
+
+        # build pruned schema
+        pruned = {
+            "tables": {},
+            "joins": joins,
+            "join_sql_hints": []
+        }
+
+        for table in all_needed_tables:
+            if table in self.schema_data["tables"]:
+                pruned["tables"][table] = self.schema_data["tables"][table]
+
+        # generate SQL-ready join hints
+        for join in joins:
+            pruned["join_sql_hints"].append(
+                f"JOIN {join['to_table']} ON {join['join_condition']}"
+            )
+
+        return pruned
+
+    # ===== DEBUG / VISUALIZATION =====
+
+    def get_graph_summary(self) -> dict:
+        """Get summary stats for debugging."""
+        return {
+            "total_tables": self.graph.number_of_nodes(),
+            "total_relationships": self.graph.number_of_edges(),
+            "tables": list(self.graph.nodes()),
+            "relationships": [
+                {
+                    "from": e[0],
+                    "to": e[1],
+                    "join": self.graph.edges[e[0], e[1]]["join_condition"]
+                }
+                for e in self.graph.edges()
+            ]
+        }
+
+    def visualize(self, output_path: str = "schema_graph.png"):
+        """Save a visual representation of the schema graph."""
+        try:
+            import matplotlib.pyplot as plt
+            pos = nx.spring_layout(self.graph, k=2, iterations=50)
+            plt.figure(figsize=(12, 8))
+            nx.draw(
+                self.graph, pos,
+                with_labels=True,
+                node_color="lightblue",
+                node_size=2000,
+                font_size=10,
+                font_weight="bold",
+                edge_color="gray"
+            )
+            # add edge labels (join conditions)
+            edge_labels = nx.get_edge_attributes(self.graph, "join_condition")
+            nx.draw_networkx_edge_labels(
+                self.graph, pos, edge_labels, font_size=7
+            )
+            plt.title("Schema Knowledge Graph")
+            plt.savefig(output_path, dpi=150, bbox_inches="tight")
+            plt.close()
+            print(f"Graph saved to {output_path}")
+        except ImportError:
+            print("Install matplotlib for visualization")
