@@ -43,20 +43,49 @@ class SchemaKnowledgeGraph:
                 column_details=table_info["columns"]
             )
 
-        # STEP 2: Add foreign key edges
+            # STEP 2: Add foreign key edges
         for fk in schema["foreign_keys"]:
             source = fk["source_table"]
             target = fk["target_table"]
 
-            # edge attributes store the exact join condition
-            self.graph.add_edge(
-                source,
-                target,
-                relationship_type="foreign_key",
-                source_columns=fk["source_columns"],
-                target_columns=fk["target_columns"],
-                join_condition=self._format_join_condition(fk)
-            )
+            # Check if edge already exists to handle multiple FKs
+            if self.graph.has_edge(source, target):
+                # Append to existing edge metadata or keep track of multiple?
+                # NetworkX Graph doesn't support multiple edges between same nodes
+                # but we can store them in a list within the edge attributes.
+                existing_data = self.graph.get_edge_data(source, target)
+                if "extra_fk_conditions" not in existing_data:
+                    existing_data["extra_fk_conditions"] = []
+                
+                existing_data["extra_fk_conditions"].append({
+                    "source_columns": fk["source_columns"],
+                    "target_columns": fk["target_columns"],
+                    "join_condition": self._format_join_condition(fk)
+                })
+            else:
+                self.graph.add_edge(
+                    source,
+                    target,
+                    relationship_type="foreign_key",
+                    source_columns=fk["source_columns"],
+                    target_columns=fk["target_columns"],
+                    join_condition=self._format_join_condition(fk)
+                )
+
+        # STEP 3: Cycle Detection (on a directed version of the graph)
+        self._check_for_cycles()
+
+    def _check_for_cycles(self):
+        """Check for cycles in the schema logic using a directed graph."""
+        dg = nx.DiGraph()
+        for fk in self.schema_data["foreign_keys"]:
+            dg.add_edge(fk["source_table"], fk["target_table"])
+        
+        try:
+            cycle = nx.find_cycle(dg, orientation="original")
+            print(f"WARNING: Circular reference detected in schema: {cycle}")
+        except nx.NetworkXNoCycle:
+            pass
 
     def _format_join_condition(self, fk: dict) -> str:
         """Create a SQL-ready join condition string."""
@@ -72,16 +101,31 @@ class SchemaKnowledgeGraph:
     def _resolve_table_name(self, name: str) -> Optional[str]:
         """
         Resolve a table name case-insensitively.
-        MySQL on Windows lowercases table names, so 'Artist' -> 'artist'.
-        Returns the actual node name in the graph, or None if not found.
+        Supports both 'table' and 'schema.table' formats.
         """
         if name in self.graph:
             return name
-        # case-insensitive fallback
+        
         name_lower = name.lower()
+        
+        # 1. Direct case-insensitive match
         for node in self.graph.nodes():
             if node.lower() == name_lower:
                 return node
+        
+        # 2. Match without schema prefix (e.g., if user inputs 'Product' and node is 'Production.Product')
+        # We only return if it's unambiguous
+        matches = []
+        for node in self.graph.nodes():
+            parts = node.split('.')
+            if len(parts) > 1 and parts[-1].lower() == name_lower:
+                matches.append(node)
+        
+        if len(matches) == 1:
+            return matches[0]
+        elif len(matches) > 1:
+            print(f"Ambiguous table name '{name}': found {matches}")
+            
         return None
 
     # ===== CORE INNOVATION: JOIN PATH COMPUTATION =====
@@ -255,10 +299,36 @@ class SchemaKnowledgeGraph:
                 {
                     "from": e[0],
                     "to": e[1],
-                    "join": self.graph.edges[e[0], e[1]]["join_condition"]
+                    "join": self.graph.edges[e[0], e[1]]["join_condition"],
+                    "extra_joins": len(self.graph.edges[e[0], e[1]].get("extra_fk_conditions", []))
                 }
                 for e in self.graph.edges()
             ]
+        }
+
+    def get_table_info(self, table_name: str) -> Optional[dict]:
+        """
+        Get detailed debug info for a specific table in the graph.
+        """
+        resolved = self._resolve_table_name(table_name)
+        if not resolved:
+            return None
+        
+        node_data = self.graph.nodes[resolved]
+        relationships = []
+        for neighbor in self.graph.neighbors(resolved):
+            edge_data = self.graph.get_edge_data(resolved, neighbor)
+            relationships.append({
+                "connected_to": neighbor,
+                "join_condition": edge_data["join_condition"],
+                "has_multiple_paths": "extra_fk_conditions" in edge_data
+            })
+            
+        return {
+            "table_name": resolved,
+            "columns": node_data.get("columns", []),
+            "primary_keys": node_data.get("primary_keys", []),
+            "relationships": relationships
         }
 
     def visualize(self, output_path: str = "schema_graph.png"):
@@ -287,3 +357,41 @@ class SchemaKnowledgeGraph:
             print(f"Graph saved to {output_path}")
         except ImportError:
             print("Install matplotlib for visualization")
+
+    def export_to_json(self) -> dict:
+        """Export graph structure to JSON-serializable format."""
+        data = {
+            "nodes": [],
+            "links": []
+        }
+        for node, attrs in self.graph.nodes(data=True):
+            data["nodes"].append({
+                "id": node,
+                **{k: v for k, v in attrs.items() if k != "column_details"}
+            })
+        for u, v, attrs in self.graph.edges(data=True):
+            data["links"].append({
+                "source": u,
+                "target": v,
+                **attrs
+            })
+        return data
+
+    def export_to_graphml(self, path: str):
+        """Export graph to GraphML format."""
+        # Convert dictionary attributes to strings for GraphML compatibility
+        import networkx as nx
+        temp_graph = self.graph.copy()
+        for node in temp_graph.nodes:
+            for attr in ['columns', 'primary_keys', 'column_details']:
+                if attr in temp_graph.nodes[node]:
+                    temp_graph.nodes[node][attr] = str(temp_graph.nodes[node][attr])
+        
+        for u, v in temp_graph.edges:
+            # Handle extra_fk_conditions which might be present
+            for attr in ['source_columns', 'target_columns', 'extra_fk_conditions']:
+                if attr in temp_graph.edges[u, v]:
+                    temp_graph.edges[u, v][attr] = str(temp_graph.edges[u, v][attr])
+                    
+        nx.write_graphml(temp_graph, path)
+        print(f"Graph exported to {path}")
