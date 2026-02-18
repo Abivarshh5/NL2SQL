@@ -1,48 +1,56 @@
 # Text-to-SQL Implementation Plan
 
 ## Current Status
-- **Database Connector**: ✅ Complete (SQLite, MySQL, Postgres support)
-- **Schema Extractor**: ✅ Complete (Extracts tables, columns, FKs)
-- **Knowledge Graph**: ✅ Complete (Pathfinding, Schema Pruning, Visualization)
 
-## Remaining Work Split
+### ✅ Implemented
+1.  **Database Connector** (`backend/db/`)
+    *   Unified interface for SQLite/MySQL/Postgres.
+    *   Connection testing.
 
-### 👤 Person A: The "Engine" & LLM Integration
-**Focus**: Building the machinery to talk to the AI and execute code safely.
+2.  **Schema Extractor** (`backend/schema/extractor.py`)
+    *   Extracts tables, columns, PKs.
+    *   Works across DBs.
 
-1.  **LLM Client (`backend/agents/llm_client.py`)**
-    *   Create a generic `LLMClient` class.
-    *   Implement support for OpenAI (and/or Anthropic/local models).
-    *   Handle API keys via environment variables `.env`.
-    *   Implement basic retry logic for API failures.
+3.  **Knowledge Graph** (`backend/schema/knowledge_graph.py`)
+    *   Pathfinding & Schema Pruning logic.
+    *   Cross-DB compatibility (MySQL lowercasing).
+    *   Visualization & Helpers.
 
-2.  **SQL Execution Sandbox (`backend/engine/executor.py`)**
-    *   Build a wrapper around `DatabaseConnector.execute_query`.
-    *   **Safety**: Ensure only `SELECT` statements are allowed (regex check).
-    *   **Limits**: Enforce a `LIMIT 100` if the user didn't specify one.
-    *   **Error Handling**: If SQL fails, catch the error and return a clean message (this is needed for "Self-Correction" later).
+4.  **LLM Client** (`backend/agents/llm_client.py`)
+    *   Generic `LLMEngine` architecture.
+    *   Specific `OllamaClient` implementation.
+    *   Configured for local `gemma3:latest`.
+    *   Includes retry logic (`backoff`).
 
-3.  **Main Orchestrator (`backend/main.py`)**
-    *   The entry point script.
-    *   Coordinate the flow: `Question -> Table Selection -> Prompt -> LLM -> SQL -> Result`.
-    *   For now, just call the functions Person B builds.
+5.  **SQL Executor** (`backend/engine/executor.py`)
+    *   Safe execution wrapper.
+    *   Read-only checks (SELECT only).
+    *   Automatic `LIMIT` enforcement.
+
+6.  **Orchestrator** (`backend/main.py`)
+    *   Interactive CLI loop for testing connection.
+    *   Connects DB -> LLM -> SQL -> Result.
+    *   Currently uses *basic inline prompts* (Placeholder).
 
 ---
 
-### 👤 Person B: The "Context" & Prompt Engineering
-**Focus**: Ensuring the AI understands *what* to write.
+### ⏸️ Paused / External Dependencies
+**(Waiting for external code pull as per user request)**
 
-1.  **Table Selector (`backend/agents/table_selector.py`)**
-    *   The Schema is too big to send all of it. We need to pick relevant tables.
-    *   **V1 (Basic)**: Keyword matching. If user says "customer", pick `Customer` table.
-    *   **V2 (Advanced)**: Compute embeddings of table names/descriptions and find semantic matches to the question.
+1.  **Table Selector**
+    *   (Original Plan: `backend/agents/table_selector.py`)
+    *   Status: **Not Implemented**.
+    *   Reason: User will provide relevant implementation.
 
-2.  **Prompt Builder (`backend/agents/prompt_builder.py`)**
-    *   Design the *System Prompt*: "You are a specialized SQL data analyst..."
-    *   Create a function `build_prompt(user_question, pruned_schema, join_hints)`.
-    *   Format the **Pruned Schema** (from our Knowledge Graph) into a clear markdown/text format for the LLM.
-    *   Include the **Join Hints** (e.g., "Use `JOIN albums ON artists.id = albums.artist_id`").
+2.  **Prompt Matcher / Builder**
+    *   (Original Plan: `backend/agents/prompt_builder.py`)
+    *   Status: **Not Implemented / Removed**.
+    *   Reason: User indicated prompt matching work is being done externally.
+    *   *Note*: `backend/main.py` currently uses a minimal inline formatter for connection testing only.
 
-3.  **Result Formatter**
-    *   How should the answer look? Just a table? A summary sentence?
-    *   (Optional) If using Pandas, format the output dataframe.
+---
+
+## Next Steps
+1.  Pull external work (Table Selector / Prompt Matcher).
+2.  Integrate external components into `backend/main.py`.
+3.  Test full pipeline with complex queries.
