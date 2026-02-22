@@ -1,0 +1,302 @@
+{
+  "nodes": [
+    {
+      "id": "main.Album",
+      "node_type": "table",
+      "columns": [
+        "AlbumId",
+        "Title",
+        "ArtistId"
+      ],
+      "primary_keys": [
+        "AlbumId"
+      ]
+    },
+    {
+      "id": "main.Artist",
+      "node_type": "table",
+      "columns": [
+        "ArtistId",
+        "Name"
+      ],
+      "primary_keys": [
+        "ArtistId"
+      ]
+    },
+    {
+      "id": "main.Customer",
+      "node_type": "table",
+      "columns": [
+        "CustomerId",
+        "FirstName",
+        "LastName",
+        "Company",
+        "Address",
+        "City",
+        "State",
+        "Country",
+        "PostalCode",
+        "Phone",
+        "Fax",
+        "Email",
+        "SupportRepId"
+      ],
+      "primary_keys": [
+        "CustomerId"
+      ]
+    },
+    {
+      "id": "main.Employee",
+      "node_type": "table",
+      "columns": [
+        "EmployeeId",
+        "LastName",
+        "FirstName",
+        "Title",
+        "ReportsTo",
+        "BirthDate",
+        "HireDate",
+        "Address",
+        "City",
+        "State",
+        "Country",
+        "PostalCode",
+        "Phone",
+        "Fax",
+        "Email"
+      ],
+      "primary_keys": [
+        "EmployeeId"
+      ]
+    },
+    {
+      "id": "main.Genre",
+      "node_type": "table",
+      "columns": [
+        "GenreId",
+        "Name"
+      ],
+      "primary_keys": [
+        "GenreId"
+      ]
+    },
+    {
+      "id": "main.Invoice",
+      "node_type": "table",
+      "columns": [
+        "InvoiceId",
+        "CustomerId",
+        "InvoiceDate",
+        "BillingAddress",
+        "BillingCity",
+        "BillingState",
+        "BillingCountry",
+        "BillingPostalCode",
+        "Total"
+      ],
+      "primary_keys": [
+        "InvoiceId"
+      ]
+    },
+    {
+      "id": "main.InvoiceLine",
+      "node_type": "table",
+      "columns": [
+        "InvoiceLineId",
+        "InvoiceId",
+        "TrackId",
+        "UnitPrice",
+        "Quantity"
+      ],
+      "primary_keys": [
+        "InvoiceLineId"
+      ]
+    },
+    {
+      "id": "main.MediaType",
+      "node_type": "table",
+      "columns": [
+        "MediaTypeId",
+        "Name"
+      ],
+      "primary_keys": [
+        "MediaTypeId"
+      ]
+    },
+    {
+      "id": "main.Playlist",
+      "node_type": "table",
+      "columns": [
+        "PlaylistId",
+        "Name"
+      ],
+      "primary_keys": [
+        "PlaylistId"
+      ]
+    },
+    {
+      "id": "main.PlaylistTrack",
+      "node_type": "table",
+      "columns": [
+        "PlaylistId",
+        "TrackId"
+      ],
+      "primary_keys": [
+        "PlaylistId",
+        "TrackId"
+      ]
+    },
+    {
+      "id": "main.Track",
+      "node_type": "table",
+      "columns": [
+        "TrackId",
+        "Name",
+        "AlbumId",
+        "MediaTypeId",
+        "GenreId",
+        "Composer",
+        "Milliseconds",
+        "Bytes",
+        "UnitPrice"
+      ],
+      "primary_keys": [
+        "TrackId"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "source": "main.Album",
+      "target": "main.Artist",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "ArtistId"
+      ],
+      "target_columns": [
+        "ArtistId"
+      ],
+      "join_condition": "main.Album.ArtistId = main.Artist.ArtistId"
+    },
+    {
+      "source": "main.Album",
+      "target": "main.Track",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "AlbumId"
+      ],
+      "target_columns": [
+        "AlbumId"
+      ],
+      "join_condition": "main.Track.AlbumId = main.Album.AlbumId"
+    },
+    {
+      "source": "main.Customer",
+      "target": "main.Employee",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "SupportRepId"
+      ],
+      "target_columns": [
+        "EmployeeId"
+      ],
+      "join_condition": "main.Customer.SupportRepId = main.Employee.EmployeeId"
+    },
+    {
+      "source": "main.Customer",
+      "target": "main.Invoice",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "CustomerId"
+      ],
+      "target_columns": [
+        "CustomerId"
+      ],
+      "join_condition": "main.Invoice.CustomerId = main.Customer.CustomerId"
+    },
+    {
+      "source": "main.Employee",
+      "target": "main.Employee",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "ReportsTo"
+      ],
+      "target_columns": [
+        "EmployeeId"
+      ],
+      "join_condition": "main.Employee.ReportsTo = main.Employee.EmployeeId"
+    },
+    {
+      "source": "main.Genre",
+      "target": "main.Track",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "GenreId"
+      ],
+      "target_columns": [
+        "GenreId"
+      ],
+      "join_condition": "main.Track.GenreId = main.Genre.GenreId"
+    },
+    {
+      "source": "main.Invoice",
+      "target": "main.InvoiceLine",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "InvoiceId"
+      ],
+      "target_columns": [
+        "InvoiceId"
+      ],
+      "join_condition": "main.InvoiceLine.InvoiceId = main.Invoice.InvoiceId"
+    },
+    {
+      "source": "main.InvoiceLine",
+      "target": "main.Track",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "TrackId"
+      ],
+      "target_columns": [
+        "TrackId"
+      ],
+      "join_condition": "main.InvoiceLine.TrackId = main.Track.TrackId"
+    },
+    {
+      "source": "main.MediaType",
+      "target": "main.Track",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "MediaTypeId"
+      ],
+      "target_columns": [
+        "MediaTypeId"
+      ],
+      "join_condition": "main.Track.MediaTypeId = main.MediaType.MediaTypeId"
+    },
+    {
+      "source": "main.Playlist",
+      "target": "main.PlaylistTrack",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "PlaylistId"
+      ],
+      "target_columns": [
+        "PlaylistId"
+      ],
+      "join_condition": "main.PlaylistTrack.PlaylistId = main.Playlist.PlaylistId"
+    },
+    {
+      "source": "main.PlaylistTrack",
+      "target": "main.Track",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "TrackId"
+      ],
+      "target_columns": [
+        "TrackId"
+      ],
+      "join_condition": "main.PlaylistTrack.TrackId = main.Track.TrackId"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "nodes": [
+    {
+      "id": "Artist",
+      "node_type": "table",
+      "columns": [
+        "ArtistId",
+        "Name"
+      ],
+      "primary_keys": [
+        "ArtistId"
+      ]
+    },
+    {
+      "id": "Album",
+      "node_type": "table",
+      "columns": [
+        "AlbumId",
+        "Title",
+        "ArtistId"
+      ],
+      "primary_keys": [
+        "AlbumId"
+      ]
+    },
+    {
+      "id": "Track",
+      "node_type": "table",
+      "columns": [
+        "TrackId",
+        "Name",
+        "AlbumId",
+        "GenreId"
+      ],
+      "primary_keys": [
+        "TrackId"
+      ]
+    },
+    {
+      "id": "Genre",
+      "node_type": "table",
+      "columns": [
+        "GenreId",
+        "Name"
+      ],
+      "primary_keys": [
+        "GenreId"
+      ]
+    },
+    {
+      "id": "Playlist",
+      "node_type": "table",
+      "columns": [
+        "PlaylistId",
+        "Name"
+      ],
+      "primary_keys": [
+        "PlaylistId"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "source": "Artist",
+      "target": "Album",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "ArtistId"
+      ],
+      "target_columns": [
+        "ArtistId"
+      ],
+      "join_condition": "Album.ArtistId = Artist.ArtistId"
+    },
+    {
+      "source": "Album",
+      "target": "Track",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "AlbumId"
+      ],
+      "target_columns": [
+        "AlbumId"
+      ],
+      "join_condition": "Track.AlbumId = Album.AlbumId"
+    },
+    {
+      "source": "Track",
+      "target": "Genre",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "GenreId"
+      ],
+      "target_columns": [
+        "GenreId"
+      ],
+      "join_condition": "Track.GenreId = Genre.GenreId"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+    --color-background: #020617;
+    --color-card: rgba(15, 23, 42, 0.6);
+    --color-accent-cyan: #22d3ee;
+    --color-accent-purple: #a855f7;
+    --color-success: #22c55e;
+    --color-error: #ef4444;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-background);
+        color: white;
+        @apply antialiased overflow-hidden;
+    }
+}
+
+@layer components {
+    .glass-card {
+        background-color: var(--color-card);
+        @apply backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl;
+    }
+
+    .neon-border {
+        @apply relative overflow-hidden;
+
+        &::after {
+            content: "";
+            @apply absolute inset-0 rounded-2xl border;
+            border-color: rgba(34, 211, 238, 0.5);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+        }
+    }
+
+    .glow-hover {
+        transition: all 0.3s ease;
+    }
+
+    .glow-hover:hover {
+        box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+    }
+}

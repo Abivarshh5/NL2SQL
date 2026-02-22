@@ -332,31 +332,106 @@ class SchemaKnowledgeGraph:
         }
 
     def visualize(self, output_path: str = "schema_graph.png"):
-        """Save a visual representation of the schema graph."""
+        """
+        Save a clean Knowledge Graph visualization matching the reference aesthetic.
+        - Light theme (white background).
+        - Uniform light blue circular nodes.
+        - Straight grey edges with full join condition labels.
+        """
         try:
+            import matplotlib
+            matplotlib.use("Agg")
             import matplotlib.pyplot as plt
-            pos = nx.spring_layout(self.graph, k=2, iterations=50)
-            plt.figure(figsize=(12, 8))
-            nx.draw(
-                self.graph, pos,
-                with_labels=True,
-                node_color="lightblue",
-                node_size=2000,
-                font_size=10,
-                font_weight="bold",
-                edge_color="gray"
-            )
-            # add edge labels (join conditions)
-            edge_labels = nx.get_edge_attributes(self.graph, "join_condition")
-            nx.draw_networkx_edge_labels(
-                self.graph, pos, edge_labels, font_size=7
-            )
-            plt.title("Schema Knowledge Graph")
-            plt.savefig(output_path, dpi=150, bbox_inches="tight")
-            plt.close()
-            print(f"Graph saved to {output_path}")
+            import networkx as nx
         except ImportError:
-            print("Install matplotlib for visualization")
+            print("Install matplotlib and networkx for visualization.")
+            return
+
+        n = self.graph.number_of_nodes()
+        if n == 0:
+            print("No tables to visualize.")
+            return
+
+        # --- 1. Layout Calculation ---
+        # spring_layout with large k for spread-out nodes like the reference
+        pos = nx.spring_layout(self.graph, k=2.5, iterations=50, seed=42)
+
+        # Scale figure size
+        fig_size = max(20, n * 1.5)
+        fig, ax = plt.subplots(figsize=(fig_size, fig_size * 0.7))
+        ax.set_facecolor("white")
+        fig.patch.set_facecolor("white")
+        
+        # --- 2. Colors & Style ---
+        color_node = "#add8e6"  # Light Blue
+        color_edge = "#888888"  # Grey
+        color_text = "black"
+        
+        # --- 3. Draw Edges (Straight Lines) ---
+        nx.draw_networkx_edges(
+            self.graph, pos,
+            ax=ax,
+            edge_color=color_edge,
+            width=1.0,
+            alpha=0.7,
+            arrows=False  # Reference doesn't show arrows
+        )
+
+        # --- 4. Edge Labels (Join Conditions) ---
+        edge_labels = {}
+        for u, v, data in self.graph.edges(data=True):
+            cond = data.get("join_condition", "")
+            # Strip schema prefix for visualization (e.g., main.Table.Col -> Table.Col)
+            clean_cond = " AND ".join([
+                "=".join([p.split(".")[-2] + "." + p.split(".")[-1] if len(p.split(".")) > 2 else p for p in part.split("=")])
+                for part in cond.split(" AND ")
+            ])
+            edge_labels[(u, v)] = clean_cond
+
+        nx.draw_networkx_edge_labels(
+            self.graph, pos,
+            edge_labels=edge_labels,
+            font_size=8,
+            font_color=color_text,
+            alpha=0.8,
+            label_pos=0.5,
+            rotate=True,  # Align with edge orientation
+            ax=ax,
+            clip_on=True
+        )
+
+        # --- 5. Draw Nodes ---
+        nx.draw_networkx_nodes(
+            self.graph, pos,
+            node_size=3500,
+            node_color=color_node,
+            ax=ax
+        )
+
+        # Labels (Table Names - Lowercase)
+        labels = {node: (node.split(".")[-1] if "." in node else node).lower() for node in self.graph.nodes()}
+        nx.draw_networkx_labels(
+            self.graph, pos,
+            labels=labels,
+            font_size=11,
+            font_weight="bold",
+            font_color=color_text,
+            ax=ax
+        )
+
+        # --- Title ---
+        plt.title(
+            "Schema Knowledge Graph",
+            color=color_text, fontsize=20, pad=20
+        )
+
+        ax.axis("off")
+        plt.tight_layout()
+        plt.savefig(output_path, dpi=150, bbox_inches="tight", facecolor="white")
+        plt.close()
+        print(f"Knowledge Graph saved to {output_path} (Reference Match)")
+
+
 
     def export_to_json(self) -> dict:
         """Export graph structure to JSON-serializable format."""
