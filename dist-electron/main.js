@@ -1,10 +1,9 @@
 import { app, BrowserWindow } from "electron";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { spawn } from "node:child_process";
+import "node:child_process";
 const __dirname$1 = path.dirname(fileURLToPath(import.meta.url));
 const isDev = process.env.NODE_ENV === "development";
-let backendProcess = null;
 function createWindow() {
   const win = new BrowserWindow({
     width: 1400,
@@ -14,7 +13,6 @@ function createWindow() {
       nodeIntegration: true,
       contextIsolation: false
     },
-    titleBarStyle: "hidden",
     backgroundColor: "#020617"
   });
   if (isDev) {
@@ -23,20 +21,7 @@ function createWindow() {
     win.loadFile(path.join(__dirname$1, "../dist/index.html"));
   }
 }
-function startBackend() {
-  const pythonPath = "python";
-  const serverPath = path.join(__dirname$1, "..", "backend", "server.py");
-  console.log(`Starting sidecar: ${pythonPath} ${serverPath}`);
-  backendProcess = spawn(pythonPath, [serverPath]);
-  backendProcess.stdout?.on("data", (data) => {
-    console.log(`[Backend]: ${data}`);
-  });
-  backendProcess.stderr?.on("data", (data) => {
-    console.error(`[Backend Error]: ${data}`);
-  });
-}
 app.whenReady().then(() => {
-  startBackend();
   createWindow();
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
@@ -44,10 +29,8 @@ app.whenReady().then(() => {
 });
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") {
-    if (backendProcess) backendProcess.kill();
     app.quit();
   }
 });
 app.on("quit", () => {
-  if (backendProcess) backendProcess.kill();
 });

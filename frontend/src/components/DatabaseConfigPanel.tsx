@@ -78,7 +78,7 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="glass-card w-full max-w-2xl overflow-hidden shadow-2xl border-white/20"
+                className="glass-card w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl border-white/20"
             >
                 <div className="flex items-center justify-between p-6 border-b border-white/10 bg-white/5">
                     <div className="flex items-center space-x-3">

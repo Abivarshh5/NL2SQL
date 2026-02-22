@@ -36,43 +36,33 @@ async def lifespan(app: FastAPI):
     """Lifecycle events for database connection."""
     global db_connector, schema_data, kg, table_selector, llm_client, sql_executor
     
-    sqlite_path = ROOT / "data" / "chinook" / "Chinook_Sqlite.sqlite"
-    
+    print("Starting FastAPI Lifespan...")
     try:
-        # 1. Connect
-        config = DatabaseConfig(db_type=DBType.SQLITE, database=str(sqlite_path))
-        db_connector = DatabaseConnector(config)
+        # Initialize agents that don't depend on a DB connection yet
+        print("Initializing LLM Client...")
+        llm_client = LLMFactory.get_client(provider="ollama", model="gemma3:latest")
+        print("🤖 LLM Client initialized (Wait for DB connection to start querying)")
         
-        if db_connector.connect():
-            print(f"SUCCESS: Sidecar auto-connected to: {sqlite_path}")
+        # TableSelector will load model on demand when first connection is made
+        pass
             
-            # 2. Extract & Build KG
-            extractor = SchemaExtractor(db_connector)
-            schema_data = extractor.extract_full_schema()
-            
-            kg = SchemaKnowledgeGraph()
-            kg.build_from_schema(schema_data)
-            
-            # Save outputs
-            output_dir = ROOT / "backend" / "output" / "kg"
-            kg.save_outputs(str(output_dir), name="current_schema")
-            
-            # 3. Initialize Agents
-            table_selector = TableSelector(schema_data, mode="v1", kg=kg)
-            llm_client = LLMFactory.get_client(provider="ollama", model="gemma3:latest")
-            sql_executor = SQLExecutor(db_connector)
-            
-        else:
-            print(f"ERROR: Sidecar failed to connect to: {sqlite_path}")
     except Exception as e:
-        print(f"WARNING: Exception during sidecar startup connection: {e}")
-        
+        print(f"CRITICAL ERROR during lifespan startup: {e}")
+        import traceback
+        traceback.print_exc()
+        # Optionally re-raise if you want the server to fail fast
+        raise e
+    
     yield
     
     # Teardown logic
-    if db_connector:
-        db_connector.disconnect()
-        print("🔌 Sidecar disconnected.")
+    try:
+        if db_connector:
+            print("Disconnecting DB...")
+            db_connector.disconnect()
+            print("🔌 Sidecar disconnected.")
+    except Exception as e:
+        print(f"Error during shutdown: {e}")
 
 app = FastAPI(title="Text-to-SQL Sidecar API", lifespan=lifespan)
 
@@ -101,6 +91,8 @@ def get_db_status():
 async def connect_db(config_data: dict):
     """Dynamically connect to a database and rebuild the KG."""
     global db_connector, schema_data, kg, table_selector, sql_executor
+    print(f"\n--- Incoming Connection Request ---")
+    print(f"Data: {config_data}")
     try:
         db_type_str = config_data.get("db_type", "sqlite").lower()
         db_type = DBType(db_type_str)
@@ -114,14 +106,17 @@ async def connect_db(config_data: dict):
             password=config_data.get("password")
         )
         
+        print(f"Attempting to connect to {db_type}...")
         new_connector = DatabaseConnector(config)
         if new_connector.connect():
+            print("Connection successful!")
             if db_connector:
                 db_connector.disconnect()
             
             db_connector = new_connector
             
             # Rebuild KG
+            print("Rebuilding Knowledge Graph...")
             extractor = SchemaExtractor(db_connector)
             schema_data = extractor.extract_full_schema()
             
@@ -131,16 +126,23 @@ async def connect_db(config_data: dict):
             # Save outputs
             output_dir = ROOT / "backend" / "output" / "kg"
             kg.save_outputs(str(output_dir), name="current_schema")
+            print(f"KG saved to {output_dir}")
             
             # Update agents
-            table_selector = TableSelector(schema_data, mode="v1", kg=kg)
+            # Use 'v2' mode by default now for better accuracy
+            print(f"Initializing TableSelector in V2 mode...")
+            table_selector = TableSelector(schema_data, mode="v2", kg=kg)
             sql_executor = SQLExecutor(db_connector)
             
+            print(f"Schema data keys: {list(schema_data['tables'].keys())}")
+            print("All agents updated. Ready.\n")
             return {"success": True, "message": "Connected successfully and KG rebuilt"}
         else:
-            return {"success": False, "error": "Failed to establish connection."}
+            print("Connection failed at the connector level.\n")
+            return {"success": False, "error": "Failed to establish connection. Check your credentials or file path."}
             
     except Exception as e:
+        print(f"ERROR: {str(e)}\n")
         return {"success": False, "error": str(e)}
 
 @app.get("/db/schema/graph")
@@ -153,52 +155,40 @@ def get_schema_graph():
 
 @app.post("/query")
 async def process_query(payload: dict):
-    """Complete pipeline: NL Query -> Pruned Schema -> LLM -> SQL -> Results."""
-    global table_selector, kg, llm_client, sql_executor
+    """Pruning Pipeline: NL Query -> Identified Tables via KG."""
+    global table_selector, kg
     
     question = payload.get("question")
     if not question:
         raise HTTPException(status_code=400, detail="No question provided")
         
-    if not table_selector or not llm_client:
-        raise HTTPException(status_code=503, detail="Agents not initialized")
+    print(f"\n[QUERY] Mapping request: '{question}'")
+    
+    if not table_selector:
+        print("[ERROR] TableSelector not initialized.")
+        raise HTTPException(status_code=503, detail="Database not connected")
 
     try:
-        # 1. Prune Schema
+        # 1. Prune Schema (The core logic for this phase)
+        print("[DEBUG] Pruning schema via Knowledge Graph...")
         pruned = table_selector.get_pruned_schema(question, top_k=5)
         schema_tables = pruned.get("tables", {})
+        relevant_tables = list(schema_tables.keys())
         
-        # 2. Build Prompt
-        # Simplified for now, can be improved with a dedicated PromptBuilder
-        table_definitions = []
-        for t_name, t_info in schema_tables.items():
-            cols = [f"{c['name']} ({c['type']})" for c in t_info.get("columns", [])]
-            table_definitions.append(f"Table: {t_name}\nColumns: {', '.join(cols)}")
-            
-        schema_str = "\n\n".join(table_definitions)
-        
-        join_hints = ""
-        if pruned.get("join_sql_hints"):
-            join_hints = "\nJoin instructions:\n" + "\n".join(pruned["join_sql_hints"])
-            
-        system_msg = "You are a SQL expert. Output ONLY valid SQL query. No implementation details. Use the provided schema exactly."
-        user_prompt = f"Schema:\n{schema_str}{join_hints}\n\nQuestion: {question}\n\nSQL Query:"
-        
-        # 3. LLM Generate
-        generated_sql = llm_client.generate(user_prompt, system_prompt=system_msg)
-        cleaned_sql = generated_sql.replace("```sql", "").replace("```", "").strip()
-        
-        # 4. Execute
-        result = sql_executor.execute(cleaned_sql)
-        
+        print(f"--- Mapping Success ---")
+        print(f"Question: {question}")
+        print(f"Identified Tables: {relevant_tables}")
+        print(f"------------------------\n")
+
         return {
             "success": True,
-            "sql": cleaned_sql,
-            "data": result["data"][:100], # Limit payload size
-            "columns": result["columns"],
-            "pruned_tables": list(schema_tables.keys()),
-            "error": result.get("error")
+            "relevant_tables": relevant_tables,
+            "message": "Mapping completed using Knowledge Graph"
         }
+        
+    except Exception as e:
+        print(f"ERROR during mapping: {str(e)}\n")
+        return {"success": False, "error": str(e)}
         
     except Exception as e:
         return {"success": False, "error": str(e)}

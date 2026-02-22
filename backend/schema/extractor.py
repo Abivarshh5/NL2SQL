@@ -15,48 +15,96 @@ class SchemaExtractor:
         self.inspector = connector.get_inspector()
 
     def get_all_schemas(self) -> list:
-        """Get list of all non-system schemas."""
-        schemas = self.inspector.get_schema_names()
-        # Filter out system schemas for PostgreSQL
-        system_schemas = ['information_schema', 'pg_catalog']
-        return [s for s in schemas if s not in system_schemas]
+        """Get list of all non-system schemas, filtered by config database."""
+        try:
+            raw_schemas = self.inspector.get_schema_names()
+            print(f"[DEBUG] Raw schemas found in DB: {raw_schemas}")
+        except Exception as e:
+            print(f"[ERROR] Could not fetch schema names: {e}")
+            return [None]
+        
+        # Determine target database name from connector config
+        target_db = self.connector.config.database
+        db_type = self.connector.config.db_type.value
+        
+        # Filter logic
+        filtered = []
+        system_schemas = ['information_schema', 'pg_catalog', 'performance_schema', 'mysql', 'sys']
+        
+        for s in raw_schemas:
+            if s.lower() in system_schemas:
+                continue
+            
+            if db_type == 'mysql' and target_db:
+                # In MySQL, schemas ARE databases. Filter to the one we connected to.
+                if s.lower() == target_db.lower():
+                    filtered.append(s)
+            elif db_type == 'postgresql':
+                # In PostgreSQL, schemas are namespaces within a database.
+                # We usually want 'public' and any other custom user schemas.
+                # We already excluded system schemas above.
+                filtered.append(s)
+            else:
+                # Default for SQLite (returns ['main']) or others
+                filtered.append(s)
+                
+        # Fallback: If filtering resulted in nothing (unusual), return all non-system schemas
+        if not filtered:
+            filtered = [s for s in raw_schemas if s.lower() not in system_schemas]
+            
+        print(f"[DEBUG] Filtered schemas to process: {filtered}")
+        return filtered if filtered else [None]
 
     def get_all_tables(self, schema: str = None) -> list:
         """Get list of all table names for a schema."""
-        return self.inspector.get_table_names(schema=schema)
+        try:
+            return self.inspector.get_table_names(schema=schema)
+        except Exception as e:
+            print(f"[ERROR] Could not fetch tables for schema '{schema}': {e}")
+            return []
 
     def get_columns(self, table_name: str, schema: str = None) -> list:
         """Get column details for a specific table."""
-        columns = self.inspector.get_columns(table_name, schema=schema)
-        return [
-            {
-                "name": col["name"],
-                "type": str(col["type"]),
-                "nullable": col.get("nullable", True),
-                "primary_key": False
-            }
-            for col in columns
-        ]
+        try:
+            columns = self.inspector.get_columns(table_name, schema=schema)
+            return [
+                {
+                    "name": col["name"],
+                    "type": str(col["type"]),
+                    "nullable": col.get("nullable", True),
+                    "primary_key": False
+                }
+                for col in columns
+            ]
+        except Exception as e:
+            print(f"[ERROR] Could not fetch columns for {schema}.{table_name}: {e}")
+            return []
 
     def get_primary_keys(self, table_name: str, schema: str = None) -> list:
         """Get primary key columns for a table."""
-        pk = self.inspector.get_pk_constraint(table_name, schema=schema)
-        return pk.get("constrained_columns", [])
+        try:
+            pk = self.inspector.get_pk_constraint(table_name, schema=schema)
+            return pk.get("constrained_columns", [])
+        except Exception as e:
+            return []
 
     def get_foreign_keys(self, table_name: str, schema: str = None) -> list:
         """Get foreign key relationships."""
-        fks = self.inspector.get_foreign_keys(table_name, schema=schema)
-        return [
-            {
-                "source_schema": schema,
-                "source_table": table_name,
-                "source_columns": fk["constrained_columns"],
-                "target_schema": fk.get("referred_schema", schema),
-                "target_table": fk["referred_table"],
-                "target_columns": fk["referred_columns"],
-            }
-            for fk in fks
-        ]
+        try:
+            fks = self.inspector.get_foreign_keys(table_name, schema=schema)
+            return [
+                {
+                    "source_schema": schema,
+                    "source_table": table_name,
+                    "source_columns": fk["constrained_columns"],
+                    "target_schema": fk.get("referred_schema", schema),
+                    "target_table": fk["referred_table"],
+                    "target_columns": fk["referred_columns"],
+                }
+                for fk in fks
+            ]
+        except Exception as e:
+            return []
 
     def extract_full_schema(self) -> dict:
         """
@@ -65,7 +113,7 @@ class SchemaExtractor:
         schema_data = {"tables": {}, "foreign_keys": []}
         schemas = self.get_all_schemas()
         
-        print(f"Found schemas: {schemas}")
+        print(f"Extraction starting for schemas: {schemas}")
 
         for schema_name in schemas:
             tables = self.get_all_tables(schema_name)

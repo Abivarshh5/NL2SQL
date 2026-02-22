@@ -19,7 +19,6 @@ function createWindow() {
             nodeIntegration: true,
             contextIsolation: false,
         },
-        titleBarStyle: 'hidden',
         backgroundColor: '#020617',
     })
 
@@ -48,7 +47,7 @@ function startBackend() {
 }
 
 app.whenReady().then(() => {
-    startBackend()
+    // startBackend() // Commented out to manage backend manually
     createWindow()
 
     app.on('activate', () => {

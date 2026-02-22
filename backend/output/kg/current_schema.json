@@ -1,302 +1,2039 @@
 {
     "nodes": [
         {
-            "id": "main.Album",
+            "id": "humanresources.employee",
             "node_type": "table",
             "columns": [
-                "AlbumId",
-                "Title",
-                "ArtistId"
+                "businessentityid",
+                "nationalidnumber",
+                "loginid",
+                "jobtitle",
+                "birthdate",
+                "maritalstatus",
+                "gender",
+                "hiredate",
+                "salariedflag",
+                "vacationhours",
+                "sickleavehours",
+                "currentflag",
+                "rowguid",
+                "modifieddate",
+                "organizationnode"
             ],
             "primary_keys": [
-                "AlbumId"
+                "businessentityid"
             ]
         },
         {
-            "id": "main.Artist",
+            "id": "humanresources.department",
             "node_type": "table",
             "columns": [
-                "ArtistId",
-                "Name"
+                "departmentid",
+                "name",
+                "groupname",
+                "modifieddate"
             ],
             "primary_keys": [
-                "ArtistId"
+                "departmentid"
             ]
         },
         {
-            "id": "main.Customer",
+            "id": "humanresources.employeedepartmenthistory",
             "node_type": "table",
             "columns": [
-                "CustomerId",
-                "FirstName",
-                "LastName",
-                "Company",
-                "Address",
-                "City",
-                "State",
-                "Country",
-                "PostalCode",
-                "Phone",
-                "Fax",
-                "Email",
-                "SupportRepId"
+                "businessentityid",
+                "departmentid",
+                "shiftid",
+                "startdate",
+                "enddate",
+                "modifieddate"
             ],
             "primary_keys": [
-                "CustomerId"
+                "businessentityid",
+                "startdate",
+                "departmentid",
+                "shiftid"
             ]
         },
         {
-            "id": "main.Employee",
+            "id": "humanresources.employeepayhistory",
             "node_type": "table",
             "columns": [
-                "EmployeeId",
-                "LastName",
-                "FirstName",
-                "Title",
-                "ReportsTo",
-                "BirthDate",
-                "HireDate",
-                "Address",
-                "City",
-                "State",
-                "Country",
-                "PostalCode",
-                "Phone",
-                "Fax",
-                "Email"
+                "businessentityid",
+                "ratechangedate",
+                "rate",
+                "payfrequency",
+                "modifieddate"
             ],
             "primary_keys": [
-                "EmployeeId"
+                "businessentityid",
+                "ratechangedate"
             ]
         },
         {
-            "id": "main.Genre",
+            "id": "humanresources.jobcandidate",
             "node_type": "table",
             "columns": [
-                "GenreId",
-                "Name"
+                "jobcandidateid",
+                "businessentityid",
+                "resume",
+                "modifieddate"
             ],
             "primary_keys": [
-                "GenreId"
+                "jobcandidateid"
             ]
         },
         {
-            "id": "main.Invoice",
+            "id": "humanresources.shift",
             "node_type": "table",
             "columns": [
-                "InvoiceId",
-                "CustomerId",
-                "InvoiceDate",
-                "BillingAddress",
-                "BillingCity",
-                "BillingState",
-                "BillingCountry",
-                "BillingPostalCode",
-                "Total"
+                "shiftid",
+                "name",
+                "starttime",
+                "endtime",
+                "modifieddate"
             ],
             "primary_keys": [
-                "InvoiceId"
+                "shiftid"
             ]
         },
         {
-            "id": "main.InvoiceLine",
+            "id": "person.stateprovince",
             "node_type": "table",
             "columns": [
-                "InvoiceLineId",
-                "InvoiceId",
-                "TrackId",
-                "UnitPrice",
-                "Quantity"
+                "stateprovinceid",
+                "stateprovincecode",
+                "countryregioncode",
+                "isonlystateprovinceflag",
+                "name",
+                "territoryid",
+                "rowguid",
+                "modifieddate"
             ],
             "primary_keys": [
-                "InvoiceLineId"
+                "stateprovinceid"
             ]
         },
         {
-            "id": "main.MediaType",
+            "id": "person.address",
             "node_type": "table",
             "columns": [
-                "MediaTypeId",
-                "Name"
+                "addressid",
+                "addressline1",
+                "addressline2",
+                "city",
+                "stateprovinceid",
+                "postalcode",
+                "spatiallocation",
+                "rowguid",
+                "modifieddate"
             ],
             "primary_keys": [
-                "MediaTypeId"
+                "addressid"
             ]
         },
         {
-            "id": "main.Playlist",
+            "id": "person.businessentityaddress",
             "node_type": "table",
             "columns": [
-                "PlaylistId",
-                "Name"
+                "businessentityid",
+                "addressid",
+                "addresstypeid",
+                "rowguid",
+                "modifieddate"
             ],
             "primary_keys": [
-                "PlaylistId"
+                "businessentityid",
+                "addressid",
+                "addresstypeid"
             ]
         },
         {
-            "id": "main.PlaylistTrack",
+            "id": "person.addresstype",
             "node_type": "table",
             "columns": [
-                "PlaylistId",
-                "TrackId"
+                "addresstypeid",
+                "name",
+                "rowguid",
+                "modifieddate"
             ],
             "primary_keys": [
-                "PlaylistId",
-                "TrackId"
+                "addresstypeid"
             ]
         },
         {
-            "id": "main.Track",
+            "id": "person.businessentity",
             "node_type": "table",
             "columns": [
-                "TrackId",
-                "Name",
-                "AlbumId",
-                "MediaTypeId",
-                "GenreId",
-                "Composer",
-                "Milliseconds",
-                "Bytes",
-                "UnitPrice"
+                "businessentityid",
+                "rowguid",
+                "modifieddate"
             ],
             "primary_keys": [
-                "TrackId"
+                "businessentityid"
+            ]
+        },
+        {
+            "id": "person.person",
+            "node_type": "table",
+            "columns": [
+                "businessentityid",
+                "persontype",
+                "namestyle",
+                "title",
+                "firstname",
+                "middlename",
+                "lastname",
+                "suffix",
+                "emailpromotion",
+                "additionalcontactinfo",
+                "demographics",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "businessentityid"
+            ]
+        },
+        {
+            "id": "person.businessentitycontact",
+            "node_type": "table",
+            "columns": [
+                "businessentityid",
+                "personid",
+                "contacttypeid",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "businessentityid",
+                "personid",
+                "contacttypeid"
+            ]
+        },
+        {
+            "id": "person.contacttype",
+            "node_type": "table",
+            "columns": [
+                "contacttypeid",
+                "name",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "contacttypeid"
+            ]
+        },
+        {
+            "id": "person.emailaddress",
+            "node_type": "table",
+            "columns": [
+                "businessentityid",
+                "emailaddressid",
+                "emailaddress",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "businessentityid",
+                "emailaddressid"
+            ]
+        },
+        {
+            "id": "person.password",
+            "node_type": "table",
+            "columns": [
+                "businessentityid",
+                "passwordhash",
+                "passwordsalt",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "businessentityid"
+            ]
+        },
+        {
+            "id": "person.phonenumbertype",
+            "node_type": "table",
+            "columns": [
+                "phonenumbertypeid",
+                "name",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "phonenumbertypeid"
+            ]
+        },
+        {
+            "id": "person.countryregion",
+            "node_type": "table",
+            "columns": [
+                "countryregioncode",
+                "name",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "countryregioncode"
+            ]
+        },
+        {
+            "id": "person.personphone",
+            "node_type": "table",
+            "columns": [
+                "businessentityid",
+                "phonenumber",
+                "phonenumbertypeid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "businessentityid",
+                "phonenumber",
+                "phonenumbertypeid"
+            ]
+        },
+        {
+            "id": "production.billofmaterials",
+            "node_type": "table",
+            "columns": [
+                "billofmaterialsid",
+                "productassemblyid",
+                "componentid",
+                "startdate",
+                "enddate",
+                "unitmeasurecode",
+                "bomlevel",
+                "perassemblyqty",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "billofmaterialsid"
+            ]
+        },
+        {
+            "id": "production.document",
+            "node_type": "table",
+            "columns": [
+                "title",
+                "owner",
+                "folderflag",
+                "filename",
+                "fileextension",
+                "revision",
+                "changenumber",
+                "status",
+                "documentsummary",
+                "document",
+                "rowguid",
+                "modifieddate",
+                "documentnode"
+            ],
+            "primary_keys": [
+                "documentnode"
+            ]
+        },
+        {
+            "id": "production.culture",
+            "node_type": "table",
+            "columns": [
+                "cultureid",
+                "name",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "cultureid"
+            ]
+        },
+        {
+            "id": "production.productsubcategory",
+            "node_type": "table",
+            "columns": [
+                "productsubcategoryid",
+                "productcategoryid",
+                "name",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productsubcategoryid"
+            ]
+        },
+        {
+            "id": "production.productcategory",
+            "node_type": "table",
+            "columns": [
+                "productcategoryid",
+                "name",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productcategoryid"
+            ]
+        },
+        {
+            "id": "production.productmodel",
+            "node_type": "table",
+            "columns": [
+                "productmodelid",
+                "name",
+                "catalogdescription",
+                "instructions",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productmodelid"
+            ]
+        },
+        {
+            "id": "production.product",
+            "node_type": "table",
+            "columns": [
+                "productid",
+                "name",
+                "productnumber",
+                "makeflag",
+                "finishedgoodsflag",
+                "color",
+                "safetystocklevel",
+                "reorderpoint",
+                "standardcost",
+                "listprice",
+                "size",
+                "sizeunitmeasurecode",
+                "weightunitmeasurecode",
+                "weight",
+                "daystomanufacture",
+                "productline",
+                "class",
+                "style",
+                "productsubcategoryid",
+                "productmodelid",
+                "sellstartdate",
+                "sellenddate",
+                "discontinueddate",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productid"
+            ]
+        },
+        {
+            "id": "production.productcosthistory",
+            "node_type": "table",
+            "columns": [
+                "productid",
+                "startdate",
+                "enddate",
+                "standardcost",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productid",
+                "startdate"
+            ]
+        },
+        {
+            "id": "production.productdocument",
+            "node_type": "table",
+            "columns": [
+                "productid",
+                "modifieddate",
+                "documentnode"
+            ],
+            "primary_keys": [
+                "productid",
+                "documentnode"
+            ]
+        },
+        {
+            "id": "production.location",
+            "node_type": "table",
+            "columns": [
+                "locationid",
+                "name",
+                "costrate",
+                "availability",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "locationid"
+            ]
+        },
+        {
+            "id": "production.productinventory",
+            "node_type": "table",
+            "columns": [
+                "productid",
+                "locationid",
+                "shelf",
+                "bin",
+                "quantity",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productid",
+                "locationid"
+            ]
+        },
+        {
+            "id": "production.productlistpricehistory",
+            "node_type": "table",
+            "columns": [
+                "productid",
+                "startdate",
+                "enddate",
+                "listprice",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productid",
+                "startdate"
+            ]
+        },
+        {
+            "id": "production.illustration",
+            "node_type": "table",
+            "columns": [
+                "illustrationid",
+                "diagram",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "illustrationid"
+            ]
+        },
+        {
+            "id": "production.productdescription",
+            "node_type": "table",
+            "columns": [
+                "productdescriptionid",
+                "description",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productdescriptionid"
+            ]
+        },
+        {
+            "id": "production.productmodelillustration",
+            "node_type": "table",
+            "columns": [
+                "productmodelid",
+                "illustrationid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productmodelid",
+                "illustrationid"
+            ]
+        },
+        {
+            "id": "production.productphoto",
+            "node_type": "table",
+            "columns": [
+                "productphotoid",
+                "thumbnailphoto",
+                "thumbnailphotofilename",
+                "largephoto",
+                "largephotofilename",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productphotoid"
+            ]
+        },
+        {
+            "id": "production.productmodelproductdescriptionculture",
+            "node_type": "table",
+            "columns": [
+                "productmodelid",
+                "productdescriptionid",
+                "cultureid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productmodelid",
+                "productdescriptionid",
+                "cultureid"
+            ]
+        },
+        {
+            "id": "production.productproductphoto",
+            "node_type": "table",
+            "columns": [
+                "productid",
+                "productphotoid",
+                "primary",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productid",
+                "productphotoid"
+            ]
+        },
+        {
+            "id": "production.transactionhistoryarchive",
+            "node_type": "table",
+            "columns": [
+                "transactionid",
+                "productid",
+                "referenceorderid",
+                "referenceorderlineid",
+                "transactiondate",
+                "transactiontype",
+                "quantity",
+                "actualcost",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "transactionid"
+            ]
+        },
+        {
+            "id": "production.unitmeasure",
+            "node_type": "table",
+            "columns": [
+                "unitmeasurecode",
+                "name",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "unitmeasurecode"
+            ]
+        },
+        {
+            "id": "production.productreview",
+            "node_type": "table",
+            "columns": [
+                "productreviewid",
+                "productid",
+                "reviewername",
+                "reviewdate",
+                "emailaddress",
+                "rating",
+                "comments",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productreviewid"
+            ]
+        },
+        {
+            "id": "production.transactionhistory",
+            "node_type": "table",
+            "columns": [
+                "transactionid",
+                "productid",
+                "referenceorderid",
+                "referenceorderlineid",
+                "transactiondate",
+                "transactiontype",
+                "quantity",
+                "actualcost",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "transactionid"
+            ]
+        },
+        {
+            "id": "production.workorder",
+            "node_type": "table",
+            "columns": [
+                "workorderid",
+                "productid",
+                "orderqty",
+                "scrappedqty",
+                "startdate",
+                "enddate",
+                "duedate",
+                "scrapreasonid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "workorderid"
+            ]
+        },
+        {
+            "id": "production.scrapreason",
+            "node_type": "table",
+            "columns": [
+                "scrapreasonid",
+                "name",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "scrapreasonid"
+            ]
+        },
+        {
+            "id": "production.workorderrouting",
+            "node_type": "table",
+            "columns": [
+                "workorderid",
+                "productid",
+                "operationsequence",
+                "locationid",
+                "scheduledstartdate",
+                "scheduledenddate",
+                "actualstartdate",
+                "actualenddate",
+                "actualresourcehrs",
+                "plannedcost",
+                "actualcost",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "workorderid",
+                "productid",
+                "operationsequence"
+            ]
+        },
+        {
+            "id": "purchasing.productvendor",
+            "node_type": "table",
+            "columns": [
+                "productid",
+                "businessentityid",
+                "averageleadtime",
+                "standardprice",
+                "lastreceiptcost",
+                "lastreceiptdate",
+                "minorderqty",
+                "maxorderqty",
+                "onorderqty",
+                "unitmeasurecode",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "productid",
+                "businessentityid"
+            ]
+        },
+        {
+            "id": "purchasing.purchaseorderdetail",
+            "node_type": "table",
+            "columns": [
+                "purchaseorderid",
+                "purchaseorderdetailid",
+                "duedate",
+                "orderqty",
+                "productid",
+                "unitprice",
+                "receivedqty",
+                "rejectedqty",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "purchaseorderid",
+                "purchaseorderdetailid"
+            ]
+        },
+        {
+            "id": "purchasing.purchaseorderheader",
+            "node_type": "table",
+            "columns": [
+                "purchaseorderid",
+                "revisionnumber",
+                "status",
+                "employeeid",
+                "vendorid",
+                "shipmethodid",
+                "orderdate",
+                "shipdate",
+                "subtotal",
+                "taxamt",
+                "freight",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "purchaseorderid"
+            ]
+        },
+        {
+            "id": "purchasing.vendor",
+            "node_type": "table",
+            "columns": [
+                "businessentityid",
+                "accountnumber",
+                "name",
+                "creditrating",
+                "preferredvendorstatus",
+                "activeflag",
+                "purchasingwebserviceurl",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "businessentityid"
+            ]
+        },
+        {
+            "id": "purchasing.shipmethod",
+            "node_type": "table",
+            "columns": [
+                "shipmethodid",
+                "name",
+                "shipbase",
+                "shiprate",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "shipmethodid"
+            ]
+        },
+        {
+            "id": "sales.salesorderheadersalesreason",
+            "node_type": "table",
+            "columns": [
+                "salesorderid",
+                "salesreasonid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "salesorderid",
+                "salesreasonid"
+            ]
+        },
+        {
+            "id": "sales.countryregioncurrency",
+            "node_type": "table",
+            "columns": [
+                "countryregioncode",
+                "currencycode",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "countryregioncode",
+                "currencycode"
+            ]
+        },
+        {
+            "id": "sales.currency",
+            "node_type": "table",
+            "columns": [
+                "currencycode",
+                "name",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "currencycode"
+            ]
+        },
+        {
+            "id": "sales.currencyrate",
+            "node_type": "table",
+            "columns": [
+                "currencyrateid",
+                "currencyratedate",
+                "fromcurrencycode",
+                "tocurrencycode",
+                "averagerate",
+                "endofdayrate",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "currencyrateid"
+            ]
+        },
+        {
+            "id": "sales.creditcard",
+            "node_type": "table",
+            "columns": [
+                "creditcardid",
+                "cardtype",
+                "cardnumber",
+                "expmonth",
+                "expyear",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "creditcardid"
+            ]
+        },
+        {
+            "id": "sales.personcreditcard",
+            "node_type": "table",
+            "columns": [
+                "businessentityid",
+                "creditcardid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "businessentityid",
+                "creditcardid"
+            ]
+        },
+        {
+            "id": "sales.customer",
+            "node_type": "table",
+            "columns": [
+                "customerid",
+                "personid",
+                "storeid",
+                "territoryid",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "customerid"
+            ]
+        },
+        {
+            "id": "sales.salesorderheader",
+            "node_type": "table",
+            "columns": [
+                "salesorderid",
+                "revisionnumber",
+                "orderdate",
+                "duedate",
+                "shipdate",
+                "status",
+                "onlineorderflag",
+                "purchaseordernumber",
+                "accountnumber",
+                "customerid",
+                "salespersonid",
+                "territoryid",
+                "billtoaddressid",
+                "shiptoaddressid",
+                "shipmethodid",
+                "creditcardid",
+                "creditcardapprovalcode",
+                "currencyrateid",
+                "subtotal",
+                "taxamt",
+                "freight",
+                "totaldue",
+                "comment",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "salesorderid"
+            ]
+        },
+        {
+            "id": "sales.salesorderdetail",
+            "node_type": "table",
+            "columns": [
+                "salesorderid",
+                "salesorderdetailid",
+                "carriertrackingnumber",
+                "orderqty",
+                "productid",
+                "specialofferid",
+                "unitprice",
+                "unitpricediscount",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "salesorderid",
+                "salesorderdetailid"
+            ]
+        },
+        {
+            "id": "sales.salesperson",
+            "node_type": "table",
+            "columns": [
+                "businessentityid",
+                "territoryid",
+                "salesquota",
+                "bonus",
+                "commissionpct",
+                "salesytd",
+                "saleslastyear",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "businessentityid"
+            ]
+        },
+        {
+            "id": "sales.salestaxrate",
+            "node_type": "table",
+            "columns": [
+                "salestaxrateid",
+                "stateprovinceid",
+                "taxtype",
+                "taxrate",
+                "name",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "salestaxrateid"
+            ]
+        },
+        {
+            "id": "sales.salesterritory",
+            "node_type": "table",
+            "columns": [
+                "territoryid",
+                "name",
+                "countryregioncode",
+                "group",
+                "salesytd",
+                "saleslastyear",
+                "costytd",
+                "costlastyear",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "territoryid"
+            ]
+        },
+        {
+            "id": "sales.specialofferproduct",
+            "node_type": "table",
+            "columns": [
+                "specialofferid",
+                "productid",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "specialofferid",
+                "productid"
+            ]
+        },
+        {
+            "id": "sales.salesreason",
+            "node_type": "table",
+            "columns": [
+                "salesreasonid",
+                "name",
+                "reasontype",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "salesreasonid"
+            ]
+        },
+        {
+            "id": "sales.salespersonquotahistory",
+            "node_type": "table",
+            "columns": [
+                "businessentityid",
+                "quotadate",
+                "salesquota",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "businessentityid",
+                "quotadate"
+            ]
+        },
+        {
+            "id": "sales.salesterritoryhistory",
+            "node_type": "table",
+            "columns": [
+                "businessentityid",
+                "territoryid",
+                "startdate",
+                "enddate",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "businessentityid",
+                "startdate",
+                "territoryid"
+            ]
+        },
+        {
+            "id": "sales.shoppingcartitem",
+            "node_type": "table",
+            "columns": [
+                "shoppingcartitemid",
+                "shoppingcartid",
+                "quantity",
+                "productid",
+                "datecreated",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "shoppingcartitemid"
+            ]
+        },
+        {
+            "id": "sales.specialoffer",
+            "node_type": "table",
+            "columns": [
+                "specialofferid",
+                "description",
+                "discountpct",
+                "type",
+                "category",
+                "startdate",
+                "enddate",
+                "minqty",
+                "maxqty",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "specialofferid"
+            ]
+        },
+        {
+            "id": "sales.store",
+            "node_type": "table",
+            "columns": [
+                "businessentityid",
+                "name",
+                "salespersonid",
+                "demographics",
+                "rowguid",
+                "modifieddate"
+            ],
+            "primary_keys": [
+                "businessentityid"
             ]
         }
     ],
     "links": [
         {
-            "source": "main.Album",
-            "target": "main.Artist",
+            "source": "humanresources.employee",
+            "target": "humanresources.employeedepartmenthistory",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "ArtistId"
+                "businessentityid"
             ],
             "target_columns": [
-                "ArtistId"
+                "businessentityid"
             ],
-            "join_condition": "main.Album.ArtistId = main.Artist.ArtistId"
+            "join_condition": "humanresources.employeedepartmenthistory.businessentityid = humanresources.employee.businessentityid"
         },
         {
-            "source": "main.Album",
-            "target": "main.Track",
+            "source": "humanresources.employee",
+            "target": "humanresources.employeepayhistory",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "AlbumId"
+                "businessentityid"
             ],
             "target_columns": [
-                "AlbumId"
+                "businessentityid"
             ],
-            "join_condition": "main.Track.AlbumId = main.Album.AlbumId"
+            "join_condition": "humanresources.employeepayhistory.businessentityid = humanresources.employee.businessentityid"
         },
         {
-            "source": "main.Customer",
-            "target": "main.Employee",
+            "source": "humanresources.employee",
+            "target": "humanresources.jobcandidate",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "SupportRepId"
+                "businessentityid"
             ],
             "target_columns": [
-                "EmployeeId"
+                "businessentityid"
             ],
-            "join_condition": "main.Customer.SupportRepId = main.Employee.EmployeeId"
+            "join_condition": "humanresources.jobcandidate.businessentityid = humanresources.employee.businessentityid"
         },
         {
-            "source": "main.Customer",
-            "target": "main.Invoice",
+            "source": "humanresources.employee",
+            "target": "production.document",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "CustomerId"
+                "owner"
             ],
             "target_columns": [
-                "CustomerId"
+                "businessentityid"
             ],
-            "join_condition": "main.Invoice.CustomerId = main.Customer.CustomerId"
+            "join_condition": "production.document.owner = humanresources.employee.businessentityid"
         },
         {
-            "source": "main.Employee",
-            "target": "main.Employee",
+            "source": "humanresources.employee",
+            "target": "purchasing.purchaseorderheader",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "ReportsTo"
+                "employeeid"
             ],
             "target_columns": [
-                "EmployeeId"
+                "businessentityid"
             ],
-            "join_condition": "main.Employee.ReportsTo = main.Employee.EmployeeId"
+            "join_condition": "purchasing.purchaseorderheader.employeeid = humanresources.employee.businessentityid"
         },
         {
-            "source": "main.Genre",
-            "target": "main.Track",
+            "source": "humanresources.employee",
+            "target": "sales.salesperson",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "GenreId"
+                "businessentityid"
             ],
             "target_columns": [
-                "GenreId"
+                "businessentityid"
             ],
-            "join_condition": "main.Track.GenreId = main.Genre.GenreId"
+            "join_condition": "sales.salesperson.businessentityid = humanresources.employee.businessentityid"
         },
         {
-            "source": "main.Invoice",
-            "target": "main.InvoiceLine",
+            "source": "humanresources.department",
+            "target": "humanresources.employeedepartmenthistory",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "InvoiceId"
+                "departmentid"
             ],
             "target_columns": [
-                "InvoiceId"
+                "departmentid"
             ],
-            "join_condition": "main.InvoiceLine.InvoiceId = main.Invoice.InvoiceId"
+            "join_condition": "humanresources.employeedepartmenthistory.departmentid = humanresources.department.departmentid"
         },
         {
-            "source": "main.InvoiceLine",
-            "target": "main.Track",
+            "source": "humanresources.employeedepartmenthistory",
+            "target": "humanresources.shift",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "TrackId"
+                "shiftid"
             ],
             "target_columns": [
-                "TrackId"
+                "shiftid"
             ],
-            "join_condition": "main.InvoiceLine.TrackId = main.Track.TrackId"
+            "join_condition": "humanresources.employeedepartmenthistory.shiftid = humanresources.shift.shiftid"
         },
         {
-            "source": "main.MediaType",
-            "target": "main.Track",
+            "source": "person.stateprovince",
+            "target": "person.countryregion",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "MediaTypeId"
+                "countryregioncode"
             ],
             "target_columns": [
-                "MediaTypeId"
+                "countryregioncode"
             ],
-            "join_condition": "main.Track.MediaTypeId = main.MediaType.MediaTypeId"
+            "join_condition": "person.stateprovince.countryregioncode = person.countryregion.countryregioncode"
         },
         {
-            "source": "main.Playlist",
-            "target": "main.PlaylistTrack",
+            "source": "person.stateprovince",
+            "target": "sales.salesterritory",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "PlaylistId"
+                "territoryid"
             ],
             "target_columns": [
-                "PlaylistId"
+                "territoryid"
             ],
-            "join_condition": "main.PlaylistTrack.PlaylistId = main.Playlist.PlaylistId"
+            "join_condition": "person.stateprovince.territoryid = sales.salesterritory.territoryid"
         },
         {
-            "source": "main.PlaylistTrack",
-            "target": "main.Track",
+            "source": "person.stateprovince",
+            "target": "person.address",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "TrackId"
+                "stateprovinceid"
             ],
             "target_columns": [
-                "TrackId"
+                "stateprovinceid"
             ],
-            "join_condition": "main.PlaylistTrack.TrackId = main.Track.TrackId"
+            "join_condition": "person.address.stateprovinceid = person.stateprovince.stateprovinceid"
+        },
+        {
+            "source": "person.stateprovince",
+            "target": "sales.salestaxrate",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "stateprovinceid"
+            ],
+            "target_columns": [
+                "stateprovinceid"
+            ],
+            "join_condition": "sales.salestaxrate.stateprovinceid = person.stateprovince.stateprovinceid"
+        },
+        {
+            "source": "person.address",
+            "target": "person.businessentityaddress",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "addressid"
+            ],
+            "target_columns": [
+                "addressid"
+            ],
+            "join_condition": "person.businessentityaddress.addressid = person.address.addressid"
+        },
+        {
+            "source": "person.address",
+            "target": "sales.salesorderheader",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "billtoaddressid"
+            ],
+            "target_columns": [
+                "addressid"
+            ],
+            "join_condition": "sales.salesorderheader.billtoaddressid = person.address.addressid",
+            "extra_fk_conditions": [
+                {
+                    "source_columns": [
+                        "shiptoaddressid"
+                    ],
+                    "target_columns": [
+                        "addressid"
+                    ],
+                    "join_condition": "sales.salesorderheader.shiptoaddressid = person.address.addressid"
+                }
+            ]
+        },
+        {
+            "source": "person.businessentityaddress",
+            "target": "person.addresstype",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "addresstypeid"
+            ],
+            "target_columns": [
+                "addresstypeid"
+            ],
+            "join_condition": "person.businessentityaddress.addresstypeid = person.addresstype.addresstypeid"
+        },
+        {
+            "source": "person.businessentityaddress",
+            "target": "person.businessentity",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "businessentityid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "person.businessentityaddress.businessentityid = person.businessentity.businessentityid"
+        },
+        {
+            "source": "person.businessentity",
+            "target": "person.person",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "businessentityid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "person.person.businessentityid = person.businessentity.businessentityid"
+        },
+        {
+            "source": "person.businessentity",
+            "target": "person.businessentitycontact",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "businessentityid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "person.businessentitycontact.businessentityid = person.businessentity.businessentityid"
+        },
+        {
+            "source": "person.businessentity",
+            "target": "sales.store",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "businessentityid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "sales.store.businessentityid = person.businessentity.businessentityid"
+        },
+        {
+            "source": "person.person",
+            "target": "person.businessentitycontact",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "personid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "person.businessentitycontact.personid = person.person.businessentityid"
+        },
+        {
+            "source": "person.person",
+            "target": "person.emailaddress",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "businessentityid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "person.emailaddress.businessentityid = person.person.businessentityid"
+        },
+        {
+            "source": "person.person",
+            "target": "person.password",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "businessentityid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "person.password.businessentityid = person.person.businessentityid"
+        },
+        {
+            "source": "person.person",
+            "target": "person.personphone",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "businessentityid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "person.personphone.businessentityid = person.person.businessentityid"
+        },
+        {
+            "source": "person.businessentitycontact",
+            "target": "person.contacttype",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "contacttypeid"
+            ],
+            "target_columns": [
+                "contacttypeid"
+            ],
+            "join_condition": "person.businessentitycontact.contacttypeid = person.contacttype.contacttypeid"
+        },
+        {
+            "source": "person.phonenumbertype",
+            "target": "person.personphone",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "phonenumbertypeid"
+            ],
+            "target_columns": [
+                "phonenumbertypeid"
+            ],
+            "join_condition": "person.personphone.phonenumbertypeid = person.phonenumbertype.phonenumbertypeid"
+        },
+        {
+            "source": "person.countryregion",
+            "target": "sales.countryregioncurrency",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "countryregioncode"
+            ],
+            "target_columns": [
+                "countryregioncode"
+            ],
+            "join_condition": "sales.countryregioncurrency.countryregioncode = person.countryregion.countryregioncode"
+        },
+        {
+            "source": "person.countryregion",
+            "target": "sales.salesterritory",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "countryregioncode"
+            ],
+            "target_columns": [
+                "countryregioncode"
+            ],
+            "join_condition": "sales.salesterritory.countryregioncode = person.countryregion.countryregioncode"
+        },
+        {
+            "source": "production.billofmaterials",
+            "target": "production.product",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "componentid"
+            ],
+            "target_columns": [
+                "productid"
+            ],
+            "join_condition": "production.billofmaterials.componentid = production.product.productid",
+            "extra_fk_conditions": [
+                {
+                    "source_columns": [
+                        "productassemblyid"
+                    ],
+                    "target_columns": [
+                        "productid"
+                    ],
+                    "join_condition": "production.billofmaterials.productassemblyid = production.product.productid"
+                }
+            ]
+        },
+        {
+            "source": "production.billofmaterials",
+            "target": "production.unitmeasure",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "unitmeasurecode"
+            ],
+            "target_columns": [
+                "unitmeasurecode"
+            ],
+            "join_condition": "production.billofmaterials.unitmeasurecode = production.unitmeasure.unitmeasurecode"
+        },
+        {
+            "source": "production.culture",
+            "target": "production.productmodelproductdescriptionculture",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "cultureid"
+            ],
+            "target_columns": [
+                "cultureid"
+            ],
+            "join_condition": "production.productmodelproductdescriptionculture.cultureid = production.culture.cultureid"
+        },
+        {
+            "source": "production.productsubcategory",
+            "target": "production.productcategory",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productcategoryid"
+            ],
+            "target_columns": [
+                "productcategoryid"
+            ],
+            "join_condition": "production.productsubcategory.productcategoryid = production.productcategory.productcategoryid"
+        },
+        {
+            "source": "production.productsubcategory",
+            "target": "production.product",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productsubcategoryid"
+            ],
+            "target_columns": [
+                "productsubcategoryid"
+            ],
+            "join_condition": "production.product.productsubcategoryid = production.productsubcategory.productsubcategoryid"
+        },
+        {
+            "source": "production.product",
+            "target": "production.unitmeasure",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "sizeunitmeasurecode"
+            ],
+            "target_columns": [
+                "unitmeasurecode"
+            ],
+            "join_condition": "production.product.sizeunitmeasurecode = production.unitmeasure.unitmeasurecode",
+            "extra_fk_conditions": [
+                {
+                    "source_columns": [
+                        "weightunitmeasurecode"
+                    ],
+                    "target_columns": [
+                        "unitmeasurecode"
+                    ],
+                    "join_condition": "production.product.weightunitmeasurecode = production.unitmeasure.unitmeasurecode"
+                }
+            ]
+        },
+        {
+            "source": "production.product",
+            "target": "production.productcosthistory",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productid"
+            ],
+            "target_columns": [
+                "productid"
+            ],
+            "join_condition": "production.productcosthistory.productid = production.product.productid"
+        },
+        {
+            "source": "production.product",
+            "target": "production.productdocument",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productid"
+            ],
+            "target_columns": [
+                "productid"
+            ],
+            "join_condition": "production.productdocument.productid = production.product.productid"
+        },
+        {
+            "source": "production.product",
+            "target": "production.productinventory",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productid"
+            ],
+            "target_columns": [
+                "productid"
+            ],
+            "join_condition": "production.productinventory.productid = production.product.productid"
+        },
+        {
+            "source": "production.product",
+            "target": "production.productlistpricehistory",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productid"
+            ],
+            "target_columns": [
+                "productid"
+            ],
+            "join_condition": "production.productlistpricehistory.productid = production.product.productid"
+        },
+        {
+            "source": "production.product",
+            "target": "production.productproductphoto",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productid"
+            ],
+            "target_columns": [
+                "productid"
+            ],
+            "join_condition": "production.productproductphoto.productid = production.product.productid"
+        },
+        {
+            "source": "production.product",
+            "target": "production.productreview",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productid"
+            ],
+            "target_columns": [
+                "productid"
+            ],
+            "join_condition": "production.productreview.productid = production.product.productid"
+        },
+        {
+            "source": "production.product",
+            "target": "production.transactionhistory",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productid"
+            ],
+            "target_columns": [
+                "productid"
+            ],
+            "join_condition": "production.transactionhistory.productid = production.product.productid"
+        },
+        {
+            "source": "production.product",
+            "target": "production.workorder",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productid"
+            ],
+            "target_columns": [
+                "productid"
+            ],
+            "join_condition": "production.workorder.productid = production.product.productid"
+        },
+        {
+            "source": "production.product",
+            "target": "purchasing.productvendor",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productid"
+            ],
+            "target_columns": [
+                "productid"
+            ],
+            "join_condition": "purchasing.productvendor.productid = production.product.productid"
+        },
+        {
+            "source": "production.product",
+            "target": "purchasing.purchaseorderdetail",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productid"
+            ],
+            "target_columns": [
+                "productid"
+            ],
+            "join_condition": "purchasing.purchaseorderdetail.productid = production.product.productid"
+        },
+        {
+            "source": "production.product",
+            "target": "sales.specialofferproduct",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productid"
+            ],
+            "target_columns": [
+                "productid"
+            ],
+            "join_condition": "sales.specialofferproduct.productid = production.product.productid"
+        },
+        {
+            "source": "production.product",
+            "target": "sales.shoppingcartitem",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "productid"
+            ],
+            "target_columns": [
+                "productid"
+            ],
+            "join_condition": "sales.shoppingcartitem.productid = production.product.productid"
+        },
+        {
+            "source": "production.location",
+            "target": "production.productinventory",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "locationid"
+            ],
+            "target_columns": [
+                "locationid"
+            ],
+            "join_condition": "production.productinventory.locationid = production.location.locationid"
+        },
+        {
+            "source": "production.location",
+            "target": "production.workorderrouting",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "locationid"
+            ],
+            "target_columns": [
+                "locationid"
+            ],
+            "join_condition": "production.workorderrouting.locationid = production.location.locationid"
+        },
+        {
+            "source": "production.unitmeasure",
+            "target": "purchasing.productvendor",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "unitmeasurecode"
+            ],
+            "target_columns": [
+                "unitmeasurecode"
+            ],
+            "join_condition": "purchasing.productvendor.unitmeasurecode = production.unitmeasure.unitmeasurecode"
+        },
+        {
+            "source": "production.workorder",
+            "target": "production.scrapreason",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "scrapreasonid"
+            ],
+            "target_columns": [
+                "scrapreasonid"
+            ],
+            "join_condition": "production.workorder.scrapreasonid = production.scrapreason.scrapreasonid"
+        },
+        {
+            "source": "production.workorder",
+            "target": "production.workorderrouting",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "workorderid"
+            ],
+            "target_columns": [
+                "workorderid"
+            ],
+            "join_condition": "production.workorderrouting.workorderid = production.workorder.workorderid"
+        },
+        {
+            "source": "purchasing.productvendor",
+            "target": "purchasing.vendor",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "businessentityid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "purchasing.productvendor.businessentityid = purchasing.vendor.businessentityid"
+        },
+        {
+            "source": "purchasing.purchaseorderdetail",
+            "target": "purchasing.purchaseorderheader",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "purchaseorderid"
+            ],
+            "target_columns": [
+                "purchaseorderid"
+            ],
+            "join_condition": "purchasing.purchaseorderdetail.purchaseorderid = purchasing.purchaseorderheader.purchaseorderid"
+        },
+        {
+            "source": "purchasing.purchaseorderheader",
+            "target": "purchasing.shipmethod",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "shipmethodid"
+            ],
+            "target_columns": [
+                "shipmethodid"
+            ],
+            "join_condition": "purchasing.purchaseorderheader.shipmethodid = purchasing.shipmethod.shipmethodid"
+        },
+        {
+            "source": "purchasing.purchaseorderheader",
+            "target": "purchasing.vendor",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "vendorid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "purchasing.purchaseorderheader.vendorid = purchasing.vendor.businessentityid"
+        },
+        {
+            "source": "purchasing.shipmethod",
+            "target": "sales.salesorderheader",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "shipmethodid"
+            ],
+            "target_columns": [
+                "shipmethodid"
+            ],
+            "join_condition": "sales.salesorderheader.shipmethodid = purchasing.shipmethod.shipmethodid"
+        },
+        {
+            "source": "sales.salesorderheadersalesreason",
+            "target": "sales.salesorderheader",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "salesorderid"
+            ],
+            "target_columns": [
+                "salesorderid"
+            ],
+            "join_condition": "sales.salesorderheadersalesreason.salesorderid = sales.salesorderheader.salesorderid"
+        },
+        {
+            "source": "sales.salesorderheadersalesreason",
+            "target": "sales.salesreason",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "salesreasonid"
+            ],
+            "target_columns": [
+                "salesreasonid"
+            ],
+            "join_condition": "sales.salesorderheadersalesreason.salesreasonid = sales.salesreason.salesreasonid"
+        },
+        {
+            "source": "sales.countryregioncurrency",
+            "target": "sales.currency",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "currencycode"
+            ],
+            "target_columns": [
+                "currencycode"
+            ],
+            "join_condition": "sales.countryregioncurrency.currencycode = sales.currency.currencycode"
+        },
+        {
+            "source": "sales.currency",
+            "target": "sales.currencyrate",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "fromcurrencycode"
+            ],
+            "target_columns": [
+                "currencycode"
+            ],
+            "join_condition": "sales.currencyrate.fromcurrencycode = sales.currency.currencycode",
+            "extra_fk_conditions": [
+                {
+                    "source_columns": [
+                        "tocurrencycode"
+                    ],
+                    "target_columns": [
+                        "currencycode"
+                    ],
+                    "join_condition": "sales.currencyrate.tocurrencycode = sales.currency.currencycode"
+                }
+            ]
+        },
+        {
+            "source": "sales.currencyrate",
+            "target": "sales.salesorderheader",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "currencyrateid"
+            ],
+            "target_columns": [
+                "currencyrateid"
+            ],
+            "join_condition": "sales.salesorderheader.currencyrateid = sales.currencyrate.currencyrateid"
+        },
+        {
+            "source": "sales.creditcard",
+            "target": "sales.personcreditcard",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "creditcardid"
+            ],
+            "target_columns": [
+                "creditcardid"
+            ],
+            "join_condition": "sales.personcreditcard.creditcardid = sales.creditcard.creditcardid"
+        },
+        {
+            "source": "sales.creditcard",
+            "target": "sales.salesorderheader",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "creditcardid"
+            ],
+            "target_columns": [
+                "creditcardid"
+            ],
+            "join_condition": "sales.salesorderheader.creditcardid = sales.creditcard.creditcardid"
+        },
+        {
+            "source": "sales.customer",
+            "target": "sales.salesterritory",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "territoryid"
+            ],
+            "target_columns": [
+                "territoryid"
+            ],
+            "join_condition": "sales.customer.territoryid = sales.salesterritory.territoryid"
+        },
+        {
+            "source": "sales.customer",
+            "target": "sales.salesorderheader",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "customerid"
+            ],
+            "target_columns": [
+                "customerid"
+            ],
+            "join_condition": "sales.salesorderheader.customerid = sales.customer.customerid"
+        },
+        {
+            "source": "sales.salesorderheader",
+            "target": "sales.salesperson",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "salespersonid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "sales.salesorderheader.salespersonid = sales.salesperson.businessentityid"
+        },
+        {
+            "source": "sales.salesorderheader",
+            "target": "sales.salesterritory",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "territoryid"
+            ],
+            "target_columns": [
+                "territoryid"
+            ],
+            "join_condition": "sales.salesorderheader.territoryid = sales.salesterritory.territoryid"
+        },
+        {
+            "source": "sales.salesorderheader",
+            "target": "sales.salesorderdetail",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "salesorderid"
+            ],
+            "target_columns": [
+                "salesorderid"
+            ],
+            "join_condition": "sales.salesorderdetail.salesorderid = sales.salesorderheader.salesorderid"
+        },
+        {
+            "source": "sales.salesorderdetail",
+            "target": "sales.specialofferproduct",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "specialofferid",
+                "productid"
+            ],
+            "target_columns": [
+                "specialofferid",
+                "productid"
+            ],
+            "join_condition": "sales.salesorderdetail.specialofferid = sales.specialofferproduct.specialofferid AND sales.salesorderdetail.productid = sales.specialofferproduct.productid"
+        },
+        {
+            "source": "sales.salesperson",
+            "target": "sales.salesterritory",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "territoryid"
+            ],
+            "target_columns": [
+                "territoryid"
+            ],
+            "join_condition": "sales.salesperson.territoryid = sales.salesterritory.territoryid"
+        },
+        {
+            "source": "sales.salesperson",
+            "target": "sales.salespersonquotahistory",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "businessentityid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "sales.salespersonquotahistory.businessentityid = sales.salesperson.businessentityid"
+        },
+        {
+            "source": "sales.salesperson",
+            "target": "sales.salesterritoryhistory",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "businessentityid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "sales.salesterritoryhistory.businessentityid = sales.salesperson.businessentityid"
+        },
+        {
+            "source": "sales.salesperson",
+            "target": "sales.store",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "salespersonid"
+            ],
+            "target_columns": [
+                "businessentityid"
+            ],
+            "join_condition": "sales.store.salespersonid = sales.salesperson.businessentityid"
+        },
+        {
+            "source": "sales.salesterritory",
+            "target": "sales.salesterritoryhistory",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "territoryid"
+            ],
+            "target_columns": [
+                "territoryid"
+            ],
+            "join_condition": "sales.salesterritoryhistory.territoryid = sales.salesterritory.territoryid"
+        },
+        {
+            "source": "sales.specialofferproduct",
+            "target": "sales.specialoffer",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "specialofferid"
+            ],
+            "target_columns": [
+                "specialofferid"
+            ],
+            "join_condition": "sales.specialofferproduct.specialofferid = sales.specialoffer.specialofferid"
         }
     ]
 }

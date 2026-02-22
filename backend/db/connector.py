@@ -50,6 +50,7 @@ class DatabaseConnector:
             return rows
 
     def disconnect(self):
+        """Close engine and release resources."""
         if self.engine:
             self.engine.dispose()
-            print("Disconnected.")
+            self.engine = None
