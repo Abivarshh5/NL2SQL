@@ -331,6 +331,24 @@ class SchemaKnowledgeGraph:
             "relationships": relationships
         }
 
+    def save_to_json(self, output_path: str):
+        """Save the graph structure to a JSON file."""
+        import json
+        data = self.export_to_json()
+        with open(output_path, 'w') as f:
+            json.dump(data, f, indent=4)
+        print(f"Graph JSON saved to {output_path}")
+
+    def save_outputs(self, base_dir: str, name: str = "schema_graph"):
+        """Save both PNG and JSON outputs to a directory."""
+        import os
+        os.makedirs(base_dir, exist_ok=True)
+        img_path = os.path.join(base_dir, f"{name}.png")
+        json_path = os.path.join(base_dir, f"{name}.json")
+        
+        self.visualize(img_path)
+        self.save_to_json(json_path)
+
     def visualize(self, output_path: str = "schema_graph.png"):
         """
         Save a clean Knowledge Graph visualization matching the reference aesthetic.
