@@ -16,6 +16,7 @@ from backend.schema.knowledge_graph import SchemaKnowledgeGraph
 from backend.agents.llm_client import LLMEngine, LLMFactory
 from backend.agents.table_selector import TableSelector
 from backend.engine.executor import SQLExecutor
+from backend.session_history import SessionHistoryManager
 
 def format_schema_simple(schema_tables: dict) -> str:
     """Minimal schema formatter for connection testing."""
@@ -70,7 +71,13 @@ def main():
 
     executor = SQLExecutor(connector)
 
-    # 4. Interactive Loop
+    # 4. Initialize History Manager
+    history_manager = SessionHistoryManager()
+    history_manager.initialize()
+    session_id = "cli_session_001"
+    print("✅ History Manager initialized.")
+
+    # 5. Interactive Loop
     print("\nAsk a question about the database (or type 'exit'):")
     print("(Note: Advanced prompt matching/table selection is currently paused.)")
     
@@ -96,9 +103,16 @@ def main():
             # Add join hints if available from KG (Future integration)
             # join_paths = kg.find_multi_table_join_path(list(schema_tables.keys()))
             
-            user_prompt = f"Schema:\n{schema_str}\n\nQuestion: {user_input}\n\nSQL Query:"
+            # B. Build Context from History
+            history_context = history_manager.build_context_prompt(session_id)
+            
+            user_prompt = f"Schema:\n{schema_str}\n\n"
+            if history_context:
+                user_prompt += f"{history_context}\n\n"
+            
+            user_prompt += f"Question: {user_input}\n\nSQL Query:"
 
-            # B. Call LLM
+            # C. Call LLM
             try:
                 generated_sql = llm_client.generate(user_prompt, system_prompt=system_msg)
                 # Clean markup
@@ -123,8 +137,13 @@ def main():
                 
                 if len(result["data"]) > 5:
                     print(f"... and {len(result['data']) - 5} more rows.")
+                # Save to history
+                summary = f"Success: {len(result['data'])} rows"
+                history_manager.save_interaction(session_id, user_input, cleaned_sql, summary)
             else:
                 print(f"❌ SQL Execution Error: {result['error']}")
+                # Save to history even if it failed but we generated SQL
+                history_manager.save_interaction(session_id, user_input, cleaned_sql, f"Error: {result['error']}")
 
     except KeyboardInterrupt:
         print("\n\nKeyboard interrupt.")
