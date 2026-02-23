@@ -10,7 +10,9 @@ import {
     Send,
     Search,
     ChevronRight,
-    Loader2
+    Loader2,
+    Menu,
+    X as CloseIcon
 } from 'lucide-react';
 import axios from 'axios';
 import DatabaseStatusCard from './components/DatabaseStatusCard';
@@ -30,6 +32,7 @@ const App: React.FC = () => {
         sql?: string,
         rowCount?: number
     }[]>([]);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     const handleConfigSuccess = () => {
         setIsConnected(true);
@@ -51,9 +54,10 @@ const App: React.FC = () => {
                 setMessages(prev => [...prev, {
                     type: 'bot',
                     text: response.data.relevant_tables && response.data.relevant_tables.length > 0
-                        ? "The Knowledge Graph has identified these tables as relevant to your query:"
-                        : "I couldn't find any direct table mappings for that query in the current schema.",
-                    tables: response.data.relevant_tables
+                        ? "I've analyzed the Knowledge Graph and generated the following SQL logic:"
+                        : "I couldn't map that query to the schema, but I can attempt a general response:",
+                    tables: response.data.relevant_tables,
+                    sql: response.data.sql
                 }]);
             } else {
                 setMessages(prev => [...prev, { type: 'bot', text: `Backend Logic Error: ${response.data.error || 'Unknown error'}` }]);
@@ -67,47 +71,84 @@ const App: React.FC = () => {
     };
 
     return (
-        <div className="flex h-screen w-screen bg-background text-white overflow-hidden">
-            {/* Sidebar */}
-            <aside className="w-80 h-full border-r border-white/10 flex flex-col bg-slate-900/40 backdrop-blur-md">
-                <div className="p-6">
-                    <div className="flex items-center space-x-2 mb-8">
+        <div className="flex h-screen w-screen bg-background text-white overflow-hidden relative">
+            {/* Hamburger Menu Overlay */}
+            <AnimatePresence>
+                {isMenuOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, x: -320 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -320 }}
+                        className="absolute inset-y-0 left-0 w-80 z-40 bg-slate-900 shadow-2xl border-r border-white/10 p-6 backdrop-blur-xl"
+                    >
+                        <div className="flex justify-between items-center mb-8">
+                            <h2 className="text-sm font-bold uppercase tracking-widest text-white/40">Settings</h2>
+                            <button onClick={() => setIsMenuOpen(false)} className="p-2 hover:bg-white/5 rounded-lg">
+                                <CloseIcon size={18} />
+                            </button>
+                        </div>
+                        <div className="space-y-6">
+                            <DatabaseStatusCard key={refreshKey} />
+                            <button
+                                onClick={() => { setIsConfigOpen(true); setIsMenuOpen(false); }}
+                                className="w-full flex items-center space-x-3 p-4 rounded-2xl bg-white/5 hover:bg-accent-cyan/10 hover:text-accent-cyan transition-all border border-white/5"
+                            >
+                                <Settings className="w-5 h-5" />
+                                <span className="font-medium">Configure Database</span>
+                            </button>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
+            {/* Backdrop for Menu */}
+            <AnimatePresence>
+                {isMenuOpen && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={() => setIsMenuOpen(false)}
+                        className="absolute inset-0 bg-black/40 backdrop-blur-sm z-30"
+                    />
+                )}
+            </AnimatePresence>
+
+            {/* Left Panel: Chat Console (Now 50% width) */}
+            <aside className="w-1/2 h-full border-r border-white/10 flex flex-col bg-slate-900/40 backdrop-blur-md z-10">
+                <div className="p-6 border-b border-white/10 flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                        <button
+                            onClick={() => setIsMenuOpen(true)}
+                            className="p-2 hover:bg-white/5 rounded-lg text-white/60 hover:text-white transition-colors"
+                        >
+                            <Menu size={20} />
+                        </button>
                         <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-accent-cyan to-accent-purple shadow-lg shadow-accent-cyan/20 flex items-center justify-center">
                             <Code2 className="w-5 h-5 text-white" />
                         </div>
                         <h1 className="text-xl font-bold tracking-tight">AI Copilot</h1>
                     </div>
-
-                    <div className="space-y-6">
-                        <DatabaseStatusCard key={refreshKey} />
-
-                        <div className="space-y-4">
-                            <h3 className="text-xs font-bold uppercase tracking-widest text-white/40">Interface</h3>
-                            <nav className="space-y-2">
-                                <button className="w-full flex items-center space-x-3 p-3 rounded-xl bg-accent-cyan/10 text-accent-cyan font-medium">
-                                    <MessageSquare className="w-5 h-5" />
-                                    <span>Chat Console</span>
-                                </button>
-                                <button
-                                    onClick={() => setIsConfigOpen(true)}
-                                    className={`w-full flex items-center space-x-3 p-3 rounded-xl transition-colors ${isConfigOpen ? 'bg-accent-cyan/10 text-accent-cyan' : 'hover:bg-white/5 text-white/60'}`}
-                                >
-                                    <Settings className="w-5 h-5" />
-                                    <span>DB Config</span>
-                                </button>
-                            </nav>
-                        </div>
+                    <div className="flex items-center space-x-2 px-3 py-1 rounded-full bg-accent-cyan/10 border border-accent-cyan/20">
+                        <div className="w-1.5 h-1.5 rounded-full bg-accent-cyan animate-pulse" />
+                        <span className="text-[10px] font-bold text-accent-cyan uppercase tracking-widest">Chat Active</span>
                     </div>
                 </div>
 
                 {/* Chat Panel */}
                 <div className="flex-1 flex flex-col p-4 min-h-0">
                     <div className="flex-1 overflow-y-auto space-y-4 px-2 custom-scrollbar">
+                        {messages.length === 0 && (
+                            <div className="h-full flex flex-col items-center justify-center opacity-20 transform -translate-y-8">
+                                <MessageSquare size={48} className="mb-4" />
+                                <p className="text-sm font-medium">Ready to map your data...</p>
+                            </div>
+                        )}
                         {messages.map((msg, i) => (
                             <div key={i} className={`flex flex-col ${msg.type === 'user' ? 'items-end' : 'items-start'}`}>
-                                <div className={`max-w-[90%] p-3 rounded-2xl text-sm leading-relaxed ${msg.type === 'user'
-                                    ? 'bg-accent-cyan text-slate-950 font-medium rounded-tr-none'
-                                    : 'bg-white/5 border border-white/5 text-white/80 rounded-tl-none'
+                                <div className={`max-w-[85%] p-4 rounded-2xl text-[13px] leading-relaxed shadow-sm ${msg.type === 'user'
+                                    ? 'bg-accent-cyan text-slate-950 font-semibold rounded-tr-none'
+                                    : 'bg-white/5 border border-white/10 text-white/90 rounded-tl-none'
                                     }`}>
                                     {msg.text}
 
@@ -126,19 +167,14 @@ const App: React.FC = () => {
                                     )}
 
                                     {msg.sql && (
-                                        <div className="mt-4 p-4 rounded-xl bg-slate-950/80 border border-white/5 font-mono text-[11px] text-white/40 overflow-hidden shadow-inner">
+                                        <div className="mt-4 p-4 rounded-xl bg-slate-950/80 border border-white/5 font-mono text-[11px] text-white/40 overflow-hidden shadow-inner group/sql relative">
                                             <div className="flex justify-between items-center mb-2 border-b border-white/5 pb-2">
                                                 <div className="flex items-center space-x-2">
                                                     <Code2 size={12} className="text-accent-cyan/50" />
                                                     <span className="text-[9px] uppercase tracking-widest font-bold">Generated SQL Logic</span>
                                                 </div>
-                                                {msg.rowCount !== undefined && (
-                                                    <span className="text-[9px] font-bold text-accent-cyan bg-accent-cyan/10 px-2 py-0.5 rounded-full border border-accent-cyan/20">
-                                                        {msg.rowCount} Results
-                                                    </span>
-                                                )}
                                             </div>
-                                            <div className="whitespace-pre-wrap break-all text-accent-cyan/60 leading-relaxed">
+                                            <div className="whitespace-pre-wrap break-all text-accent-cyan/60 leading-relaxed font-medium">
                                                 {msg.sql}
                                             </div>
                                         </div>
@@ -147,29 +183,32 @@ const App: React.FC = () => {
                             </div>
                         ))}
                         {isQuerying && (
-                            <div className="flex items-center space-x-2 text-white/40 text-xs italic p-2">
-                                <Loader2 className="w-3 h-3 animate-spin" />
-                                <span>Analyzing Knowledge Graph...</span>
+                            <div className="flex items-center space-x-3 text-white/30 text-[11px] font-medium p-2 italic bg-white/5 rounded-xl w-fit">
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                <span>KG reasoning in progress...</span>
                             </div>
                         )}
                     </div>
 
-                    <div className="mt-4 relative">
-                        <input
-                            type="text"
-                            value={query}
-                            onChange={(e) => setQuery(e.target.value)}
-                            onKeyDown={(e) => e.key === 'Enter' && handleQuery()}
-                            placeholder="Ask a question..."
-                            className="w-full bg-slate-900/60 border border-white/10 rounded-xl p-4 pr-12 focus:outline-none focus:ring-2 focus:ring-accent-cyan/30 text-sm"
-                        />
-                        <button
-                            onClick={handleQuery}
-                            disabled={isQuerying}
-                            className="absolute right-3 top-2.5 p-2 rounded-lg bg-accent-cyan text-slate-950 hover:bg-white transition-colors duration-200 disabled:opacity-50"
-                        >
-                            <Send className="w-4 h-4" />
-                        </button>
+                    <div className="mt-4 relative group">
+                        <div className="absolute -inset-1 bg-gradient-to-r from-accent-cyan/20 to-accent-purple/20 rounded-2xl blur opacity-0 group-focus-within:opacity-100 transition duration-500"></div>
+                        <div className="relative">
+                            <input
+                                type="text"
+                                value={query}
+                                onChange={(e) => setQuery(e.target.value)}
+                                onKeyDown={(e) => e.key === 'Enter' && handleQuery()}
+                                placeholder="Ask about your schema (e.g., 'show track info with artists')..."
+                                className="w-full bg-slate-900/60 border border-white/10 rounded-xl p-4 pr-14 focus:outline-none focus:ring-2 focus:ring-accent-cyan/30 text-sm placeholder:text-white/20"
+                            />
+                            <button
+                                onClick={handleQuery}
+                                disabled={isQuerying}
+                                className="absolute right-2.5 top-2.5 p-2.5 rounded-lg bg-accent-cyan text-slate-950 hover:bg-white transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+                            >
+                                <Send className="w-4 h-4" />
+                            </button>
+                        </div>
                     </div>
                 </div>
             </aside>
