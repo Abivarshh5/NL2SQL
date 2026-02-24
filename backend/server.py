@@ -44,7 +44,7 @@ async def lifespan(app: FastAPI):
         # Initialize agents that don't depend on a DB connection yet
         print("Initializing LLM Client...")
         llm_client = LLMFactory.get_client(provider="ollama", model="gemma3:latest")
-        print("🤖 LLM Client initialized (Wait for DB connection to start querying)")
+        print("LLM Client initialized (Wait for DB connection to start querying)")
         
         # TableSelector will load model on demand when first connection is made
         pass
@@ -63,7 +63,7 @@ async def lifespan(app: FastAPI):
         if db_connector:
             print("Disconnecting DB...")
             db_connector.disconnect()
-            print("🔌 Sidecar disconnected.")
+            print("Sidecar disconnected.")
     except Exception as e:
         print(f"Error during shutdown: {e}")
 

@@ -1,52 +1,6 @@
 {
   "tables": {
-    "main.Artist": {
-      "columns": [
-        {
-          "name": "ArtistId",
-          "type": "INTEGER",
-          "nullable": false,
-          "primary_key": true
-        },
-        {
-          "name": "Name",
-          "type": "NVARCHAR(120)",
-          "nullable": true,
-          "primary_key": false
-        }
-      ],
-      "primary_keys": [
-        "ArtistId"
-      ],
-      "schema": "main"
-    },
-    "main.Album": {
-      "columns": [
-        {
-          "name": "AlbumId",
-          "type": "INTEGER",
-          "nullable": false,
-          "primary_key": true
-        },
-        {
-          "name": "Title",
-          "type": "NVARCHAR(160)",
-          "nullable": false,
-          "primary_key": false
-        },
-        {
-          "name": "ArtistId",
-          "type": "INTEGER",
-          "nullable": false,
-          "primary_key": false
-        }
-      ],
-      "primary_keys": [
-        "AlbumId"
-      ],
-      "schema": "main"
-    },
-    "main.Track": {
+    "chinook.track": {
       "columns": [
         {
           "name": "TrackId",
@@ -56,7 +10,7 @@
         },
         {
           "name": "Name",
-          "type": "NVARCHAR(200)",
+          "type": "VARCHAR(200) COLLATE \"utf8mb3_general_ci\"",
           "nullable": false,
           "primary_key": false
         },
@@ -80,7 +34,7 @@
         },
         {
           "name": "Composer",
-          "type": "NVARCHAR(220)",
+          "type": "VARCHAR(220) COLLATE \"utf8mb3_general_ci\"",
           "nullable": true,
           "primary_key": false
         },
@@ -98,7 +52,7 @@
         },
         {
           "name": "UnitPrice",
-          "type": "NUMERIC(10, 2)",
+          "type": "DECIMAL(10, 2)",
           "nullable": false,
           "primary_key": false
         }
@@ -106,23 +60,9 @@
       "primary_keys": [
         "TrackId"
       ],
-      "schema": "main"
+      "schema": "chinook"
     }
   },
-  "joins": [
-    {
-      "from_table": "main.Artist",
-      "to_table": "main.Album",
-      "join_condition": "main.Album.ArtistId = main.Artist.ArtistId"
-    },
-    {
-      "from_table": "main.Album",
-      "to_table": "main.Track",
-      "join_condition": "main.Track.AlbumId = main.Album.AlbumId"
-    }
-  ],
-  "join_sql_hints": [
-    "JOIN main.Album ON main.Album.ArtistId = main.Artist.ArtistId",
-    "JOIN main.Track ON main.Track.AlbumId = main.Album.AlbumId"
-  ]
+  "joins": [],
+  "join_sql_hints": []
 }
