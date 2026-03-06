@@ -1,0 +1,63 @@
+[
+    {
+        "id": 1,
+        "difficulty": "Medium",
+        "question": "Find all products in the 'Road Bikes' subcategory and their list prices.",
+        "expected_tables": [
+            "production.product",
+            "production.productsubcategory"
+        ],
+        "description": "Cross-schema join test for Production."
+    },
+    {
+        "id": 2,
+        "difficulty": "Hard",
+        "question": "List top 5 customers from the 'Northwest' territory who have placed the most orders.",
+        "expected_tables": [
+            "sales.customer",
+            "sales.salesorderheader",
+            "sales.salesterritory"
+        ],
+        "description": "Multi-table join across Sales schema with aggregations."
+    },
+    {
+        "id": 3,
+        "difficulty": "Easy",
+        "question": "Show total sales amount and tax for each month in 2013.",
+        "expected_tables": [
+            "sales.salesorderheader"
+        ],
+        "description": "Date filtering and sum aggregations."
+    },
+    {
+        "id": 4,
+        "difficulty": "Hard",
+        "question": "Which employees in the 'Research and Development' department have the 'Senior' job title?",
+        "expected_tables": [
+            "humanresources.employee",
+            "humanresources.department",
+            "humanresources.employeedepartmenthistory"
+        ],
+        "description": "Deep join path in HumanResources schema."
+    },
+    {
+        "id": 5,
+        "difficulty": "Hard",
+        "question": "List vendors from whom we have purchased products priced higher than 1000.",
+        "expected_tables": [
+            "purchasing.vendor",
+            "purchasing.purchaseorderdetail",
+            "production.product"
+        ],
+        "description": "Cross-schema joining Purchasing and Production."
+    },
+    {
+        "id": 6,
+        "difficulty": "Easy",
+        "question": "Find the average list price of products that have 'Red' in their name.",
+        "expected_tables": [
+            "production.product"
+        ],
+        "description": "Simple table scan and average."
+    }
+]

@@ -1,0 +1,742 @@
+{
+  "tables": {
+    "chinook.album": {
+      "samples": [
+        {
+          "AlbumId": 1,
+          "Title": "For Those About To Rock We Salute You"
+        },
+        {
+          "AlbumId": 2,
+          "Title": "Balls to the Wall"
+        }
+      ],
+      "Title": {
+        "type": "VARCHAR(160) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "For Those About To Rock We Salute You",
+          "Balls to the Wall",
+          "Restless and Wild",
+          "Let There Be Rock",
+          "Big Ones",
+          "Jagged Little Pill",
+          "Facelift",
+          "Warner 25 Anos",
+          "Plays Metallica By Four Cellos",
+          "Audioslave",
+          "Out Of Exile",
+          "BackBeat Soundtrack",
+          "The Best Of Billy Cobham",
+          "Alcohol Fueled Brewtality Live! [Disc 1]",
+          "Alcohol Fueled Brewtality Live! [Disc 2]"
+        ]
+      }
+    },
+    "chinook.genre": {
+      "samples": [
+        {
+          "GenreId": 1,
+          "Name": "Rock"
+        },
+        {
+          "GenreId": 2,
+          "Name": "Jazz"
+        }
+      ],
+      "Name": {
+        "type": "VARCHAR(120) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Rock",
+          "Jazz",
+          "Metal",
+          "Alternative & Punk",
+          "Rock And Roll",
+          "Blues",
+          "Latin",
+          "Reggae",
+          "Pop",
+          "Soundtrack",
+          "Bossa Nova",
+          "Easy Listening",
+          "Heavy Metal",
+          "R&B/Soul",
+          "Electronica/Dance"
+        ]
+      }
+    },
+    "chinook.invoice": {
+      "samples": [
+        {
+          "InvoiceId": 1,
+          "BillingAddress": "Theodor-Heuss-Stra??e 34",
+          "BillingCity": "Stuttgart",
+          "BillingState": null,
+          "BillingCountry": "Germany",
+          "BillingPostalCode": "70174",
+          "Total": "1.98"
+        },
+        {
+          "InvoiceId": 2,
+          "BillingAddress": "Ullev??lsveien 14",
+          "BillingCity": "Oslo",
+          "BillingState": null,
+          "BillingCountry": "Norway",
+          "BillingPostalCode": "0171",
+          "Total": "3.96"
+        }
+      ],
+      "BillingAddress": {
+        "type": "VARCHAR(70) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Theodor-Heuss-Stra??e 34",
+          "Ullev??lsveien 14",
+          "Gr??trystraat 63",
+          "8210 111 ST NW",
+          "69 Salem Street",
+          "Berger Stra??e 10",
+          "Barbarossastra??e 19",
+          "8, Rue Hanovre",
+          "9, Place Louis Barthou",
+          "3 Chatham Street",
+          "202 Hoxton Street",
+          "1600 Amphitheatre Parkway",
+          "1 Microsoft Way",
+          "1 Infinite Loop",
+          "801 W 4th Street"
+        ]
+      },
+      "BillingCity": {
+        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Berlin",
+          "Paris",
+          "London",
+          "Mountain View",
+          "Prague",
+          "S??o Paulo",
+          "Stuttgart",
+          "Oslo",
+          "Brussels",
+          "Edmonton",
+          "Boston",
+          "Frankfurt",
+          "Porto",
+          "Dublin",
+          "Redmond"
+        ]
+      },
+      "BillingState": {
+        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "CA",
+          "SP",
+          "ON",
+          "AB",
+          "MA",
+          "Dublin",
+          "WA",
+          "NV",
+          "WI",
+          "NS",
+          "NSW",
+          "NT",
+          "VV",
+          "RJ",
+          "DF"
+        ]
+      },
+      "BillingCountry": {
+        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "USA",
+          "Canada",
+          "France",
+          "Brazil",
+          "Germany",
+          "United Kingdom",
+          "Portugal",
+          "Czech Republic",
+          "India",
+          "Norway",
+          "Belgium",
+          "Ireland",
+          "Australia",
+          "Chile",
+          "Netherlands"
+        ]
+      },
+      "BillingPostalCode": {
+        "type": "VARCHAR(10) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "70174",
+          "0171",
+          "1000",
+          "T6G 2C7",
+          "2113",
+          "60316",
+          "10779",
+          "75002",
+          "33000",
+          "N1 5LH",
+          "94043-1351",
+          "98052-8300",
+          "95014",
+          "89503",
+          "53703"
+        ]
+      }
+    },
+    "chinook.invoiceline": {
+      "samples": [
+        {
+          "InvoiceLineId": 1,
+          "UnitPrice": "0.99",
+          "Quantity": 1
+        },
+        {
+          "InvoiceLineId": 2,
+          "UnitPrice": "0.99",
+          "Quantity": 1
+        }
+      ]
+    },
+    "chinook.mediatype": {
+      "samples": [
+        {
+          "MediaTypeId": 1,
+          "Name": "MPEG audio file"
+        },
+        {
+          "MediaTypeId": 2,
+          "Name": "Protected AAC audio file"
+        }
+      ],
+      "Name": {
+        "type": "VARCHAR(120) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "MPEG audio file",
+          "Protected AAC audio file",
+          "Protected MPEG-4 video file",
+          "Purchased AAC audio file",
+          "AAC audio file"
+        ]
+      }
+    },
+    "chinook.artist": {
+      "samples": [
+        {
+          "ArtistId": 1,
+          "Name": "AC/DC"
+        },
+        {
+          "ArtistId": 2,
+          "Name": "Accept"
+        }
+      ],
+      "Name": {
+        "type": "VARCHAR(120) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "AC/DC",
+          "Accept",
+          "Aerosmith",
+          "Alanis Morissette",
+          "Alice In Chains",
+          "Ant??nio Carlos Jobim",
+          "Apocalyptica",
+          "Audioslave",
+          "BackBeat",
+          "Billy Cobham",
+          "Black Label Society",
+          "Black Sabbath",
+          "Body Count",
+          "Bruce Dickinson",
+          "Buddy Guy"
+        ]
+      }
+    },
+    "chinook.playlisttrack": {
+      "samples": [
+        {
+          "PlaylistId": 1,
+          "TrackId": 1
+        },
+        {
+          "PlaylistId": 1,
+          "TrackId": 2
+        }
+      ]
+    },
+    "chinook.playlist": {
+      "samples": [
+        {
+          "PlaylistId": 1,
+          "Name": "Music"
+        },
+        {
+          "PlaylistId": 2,
+          "Name": "Movies"
+        }
+      ],
+      "Name": {
+        "type": "VARCHAR(120) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Music",
+          "Movies",
+          "TV Shows",
+          "Audiobooks",
+          "90???s Music",
+          "Music Videos",
+          "Brazilian Music",
+          "Classical",
+          "Classical 101 - Deep Cuts",
+          "Classical 101 - Next Steps",
+          "Classical 101 - The Basics",
+          "Grunge",
+          "Heavy Metal Classic",
+          "On-The-Go 1"
+        ]
+      }
+    },
+    "chinook.track": {
+      "samples": [
+        {
+          "TrackId": 1,
+          "Name": "For Those About To Rock (We Salute You)",
+          "Composer": "Angus Young, Malcolm Young, Brian Johnson",
+          "Milliseconds": 343719,
+          "Bytes": 11170334,
+          "UnitPrice": "0.99"
+        },
+        {
+          "TrackId": 2,
+          "Name": "Balls to the Wall",
+          "Composer": "U. Dirkschneider, W. Hoffmann, H. Frank, P. Baltes, S. Kaufmann, G. Hoffmann",
+          "Milliseconds": 342562,
+          "Bytes": 5510424,
+          "UnitPrice": "0.99"
+        }
+      ],
+      "Name": {
+        "type": "VARCHAR(200) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Iron Maiden",
+          "The Number Of The Beast",
+          "Hallowed Be Thy Name",
+          "The Trooper",
+          "Wrathchild",
+          "2 Minutes To Midnight",
+          "The Evil That Men Do",
+          "Dazed and Confused",
+          "Run To The Hills",
+          "Sanctuary",
+          "Running Free",
+          "Fear Of The Dark",
+          "Snowblind",
+          "Smoke On The Water",
+          "Believe"
+        ]
+      },
+      "Composer": {
+        "type": "VARCHAR(220) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Steve Harris",
+          "U2",
+          "Jagger/Richards",
+          "Billy Corgan",
+          "Kurt Cobain",
+          "Bill Berry-Peter Buck-Mike Mills-Michael Stipe",
+          "The Tea Party",
+          "Miles Davis",
+          "Chris Cornell",
+          "Gilberto Gil",
+          "Chico Science",
+          "Tit??s",
+          "Billie Joe Armstrong -Words Green Day -Music",
+          "Renato Russo",
+          "J.C. Fogerty"
+        ]
+      }
+    },
+    "chinook.employee": {
+      "samples": [
+        {
+          "EmployeeId": 1,
+          "LastName": "Adams",
+          "FirstName": "Andrew",
+          "Title": "General Manager",
+          "ReportsTo": null,
+          "Address": "11120 Jasper Ave NW",
+          "City": "Edmonton",
+          "State": "AB"
+        },
+        {
+          "EmployeeId": 2,
+          "LastName": "Edwards",
+          "FirstName": "Nancy",
+          "Title": "Sales Manager",
+          "ReportsTo": 1,
+          "Address": "825 8 Ave SW",
+          "City": "Calgary",
+          "State": "AB"
+        }
+      ],
+      "LastName": {
+        "type": "VARCHAR(20) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Adams",
+          "Edwards",
+          "Peacock",
+          "Park",
+          "Johnson",
+          "Mitchell",
+          "King",
+          "Callahan"
+        ]
+      },
+      "FirstName": {
+        "type": "VARCHAR(20) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Andrew",
+          "Nancy",
+          "Jane",
+          "Margaret",
+          "Steve",
+          "Michael",
+          "Robert",
+          "Laura"
+        ]
+      },
+      "Title": {
+        "type": "VARCHAR(30) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Sales Support Agent",
+          "IT Staff",
+          "General Manager",
+          "Sales Manager",
+          "IT Manager"
+        ]
+      },
+      "Address": {
+        "type": "VARCHAR(70) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "11120 Jasper Ave NW",
+          "825 8 Ave SW",
+          "1111 6 Ave SW",
+          "683 10 Street SW",
+          "7727B 41 Ave",
+          "5827 Bowness Road NW",
+          "590 Columbia Boulevard West",
+          "923 7 ST NW"
+        ]
+      },
+      "City": {
+        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Calgary",
+          "Lethbridge",
+          "Edmonton"
+        ]
+      },
+      "State": {
+        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "AB"
+        ]
+      },
+      "Country": {
+        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Canada"
+        ]
+      },
+      "PostalCode": {
+        "type": "VARCHAR(10) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "T5K 2N1",
+          "T2P 2T3",
+          "T2P 5M5",
+          "T2P 5G3",
+          "T3B 1Y7",
+          "T3B 0C5",
+          "T1K 5N8",
+          "T1H 1Y8"
+        ]
+      },
+      "Phone": {
+        "type": "VARCHAR(24) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "+1 (403) 262-3443",
+          "+1 (780) 428-9482",
+          "+1 (403) 263-4423",
+          "1 (780) 836-9987",
+          "+1 (403) 246-9887",
+          "+1 (403) 456-9986",
+          "+1 (403) 467-3351"
+        ]
+      },
+      "Fax": {
+        "type": "VARCHAR(24) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "+1 (780) 428-3457",
+          "+1 (403) 262-3322",
+          "+1 (403) 262-6712",
+          "+1 (403) 263-4289",
+          "1 (780) 836-9543",
+          "+1 (403) 246-9899",
+          "+1 (403) 456-8485",
+          "+1 (403) 467-8772"
+        ]
+      },
+      "Email": {
+        "type": "VARCHAR(60) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "andrew@chinookcorp.com",
+          "nancy@chinookcorp.com",
+          "jane@chinookcorp.com",
+          "margaret@chinookcorp.com",
+          "steve@chinookcorp.com",
+          "michael@chinookcorp.com",
+          "robert@chinookcorp.com",
+          "laura@chinookcorp.com"
+        ]
+      }
+    },
+    "chinook.customer": {
+      "samples": [
+        {
+          "CustomerId": 1,
+          "FirstName": "Lu??s",
+          "LastName": "Gon??alves",
+          "Company": "Embraer - Empresa Brasileira de Aeron??utica S.A.",
+          "Address": "Av. Brigadeiro Faria Lima, 2170",
+          "City": "S??o Jos?? dos Campos",
+          "State": "SP",
+          "Country": "Brazil"
+        },
+        {
+          "CustomerId": 2,
+          "FirstName": "Leonie",
+          "LastName": "K??hler",
+          "Company": null,
+          "Address": "Theodor-Heuss-Stra??e 34",
+          "City": "Stuttgart",
+          "State": null,
+          "Country": "Germany"
+        }
+      ],
+      "FirstName": {
+        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Mark",
+          "Frank",
+          "Lu??s",
+          "Leonie",
+          "Fran??ois",
+          "Bj??rn",
+          "Franti??ek",
+          "Helena",
+          "Astrid",
+          "Daan",
+          "Kara",
+          "Eduardo",
+          "Alexandre",
+          "Roberto",
+          "Fernanda"
+        ]
+      },
+      "LastName": {
+        "type": "VARCHAR(20) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Gon??alves",
+          "K??hler",
+          "Tremblay",
+          "Hansen",
+          "Wichterlov??",
+          "Hol??",
+          "Gruber",
+          "Peeters",
+          "Nielsen",
+          "Martins",
+          "Rocha",
+          "Almeida",
+          "Ramos",
+          "Philips",
+          "Peterson"
+        ]
+      },
+      "Company": {
+        "type": "VARCHAR(80) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Embraer - Empresa Brasileira de Aeron??utica S.A.",
+          "JetBrains s.r.o.",
+          "Woodstock Discos",
+          "Banco do Brasil S.A.",
+          "Riotur",
+          "Telus",
+          "Rogers Canada",
+          "Google Inc.",
+          "Microsoft Corporation",
+          "Apple Inc."
+        ]
+      },
+      "Address": {
+        "type": "VARCHAR(70) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Av. Brigadeiro Faria Lima, 2170",
+          "Theodor-Heuss-Stra??e 34",
+          "1498 rue B??langer",
+          "Ullev??lsveien 14",
+          "Klanova 9/506",
+          "Rilsk?? 3174/6",
+          "Rotenturmstra??e 4, 1010 Innere Stadt",
+          "Gr??trystraat 63",
+          "S??nder Boulevard 51",
+          "Rua Dr. Falc??o Filho, 155",
+          "Av. Paulista, 2022",
+          "Pra??a Pio X, 119",
+          "Qe 7 Bloco G",
+          "8210 111 ST NW",
+          "700 W Pender Street"
+        ]
+      },
+      "City": {
+        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "Prague",
+          "S??o Paulo",
+          "London",
+          "Mountain View",
+          "Paris",
+          "Berlin",
+          "S??o Jos?? dos Campos",
+          "Stuttgart",
+          "Bangalore",
+          "Oslo",
+          "Vienne",
+          "Brussels",
+          "Copenhagen",
+          "Bras??lia",
+          "Edmonton"
+        ]
+      },
+      "State": {
+        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "SP",
+          "CA",
+          "ON",
+          "QC",
+          "RJ",
+          "DF",
+          "AB",
+          "BC",
+          "WA",
+          "NY",
+          "NV",
+          "FL",
+          "MA",
+          "IL",
+          "WI"
+        ]
+      },
+      "Country": {
+        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "USA",
+          "Canada",
+          "Brazil",
+          "France",
+          "Germany",
+          "United Kingdom",
+          "Czech Republic",
+          "Portugal",
+          "India",
+          "Norway",
+          "Austria",
+          "Belgium",
+          "Denmark",
+          "Finland",
+          "Hungary"
+        ]
+      },
+      "PostalCode": {
+        "type": "VARCHAR(10) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "12227-000",
+          "70174",
+          "H2G 1A7",
+          "0171",
+          "14700",
+          "14300",
+          "1010",
+          "1000",
+          "1720",
+          "01007-010",
+          "01310-200",
+          "20040-020",
+          "71020-677",
+          "T6G 2C7",
+          "V6C 1G8"
+        ]
+      },
+      "Phone": {
+        "type": "VARCHAR(24) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "+55 (12) 3923-5555",
+          "+49 0711 2842222",
+          "+1 (514) 721-4711",
+          "+47 22 44 22 22",
+          "+420 2 4172 5555",
+          "+420 2 4177 0449",
+          "+43 01 5134505",
+          "+32 02 219 03 03",
+          "+453 3331 9991",
+          "+55 (11) 3033-5446",
+          "+55 (11) 3055-3278",
+          "+55 (21) 2271-7000",
+          "+55 (61) 3363-5547",
+          "+1 (780) 434-4554",
+          "+1 (604) 688-2255"
+        ]
+      },
+      "Fax": {
+        "type": "VARCHAR(24) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "+55 (12) 3923-5566",
+          "+420 2 4172 5555",
+          "+55 (11) 3033-4564",
+          "+55 (11) 3055-8131",
+          "+55 (21) 2271-7070",
+          "+55 (61) 3363-7855",
+          "+1 (780) 434-5565",
+          "+1 (604) 688-8756",
+          "+1 (650) 253-0000",
+          "+1 (425) 882-8081",
+          "+1 (212) 221-4679",
+          "+1 (408) 996-1011"
+        ]
+      },
+      "Email": {
+        "type": "VARCHAR(60) COLLATE \"utf8mb3_general_ci\"",
+        "values": [
+          "luisg@embraer.com.br",
+          "leonekohler@surfeu.de",
+          "ftremblay@gmail.com",
+          "bjorn.hansen@yahoo.no",
+          "frantisekw@jetbrains.com",
+          "hholy@gmail.com",
+          "astrid.gruber@apple.at",
+          "daan_peeters@apple.be",
+          "kara.nielsen@jubii.dk",
+          "eduardo@woodstock.com.br",
+          "alero@uol.com.br",
+          "roberto.almeida@riotur.gov.br",
+          "fernadaramos4@uol.com.br",
+          "mphilips12@shaw.ca",
+          "jenniferp@rogers.ca"
+        ]
+      }
+    }
+  },
+  "last_updated": "2026-03-06T20:42:25.023281"
+}

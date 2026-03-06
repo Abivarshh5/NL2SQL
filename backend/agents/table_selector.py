@@ -19,8 +19,8 @@ class TableSelector:
         """
         schema: dict output from SchemaExtractor.
         mode:   "v1" for keyword matching, "v2" for embedding-based semantic search.
-        kg:     Optional SchemaKnowledgeGraph instance. When provided, `get_pruned_schema`
-                delegates to kg.prune_schema() for Steiner-tree join paths and SQL hints.
+        kg:     Optional SchemaKnowledgeGraph instance. When provided, `get_retrieved_schema`
+                delegates to kg.retrieve_schema() for Steiner-tree join paths and SQL hints.
         """
         self.schema = schema
         self.mode = mode
@@ -62,22 +62,33 @@ class TableSelector:
 
         for table_name in self.table_names_list:
             info = self.tables[table_name]
-            cols_raw = info.get("columns", [])
-            if cols_raw and isinstance(cols_raw[0], dict):
-                cols = ", ".join([c["name"] for c in cols_raw])
-            else:
-                cols = ", ".join(cols_raw)
-
-            # Name Boosting: anchors the embedding to the table name
-            table_text = (
-                f"Table name: {table_name}. "
-                f"{table_name}. {table_name}. {table_name}. "
-                f"This table is called {table_name}. "
-                f"Columns: {cols}."
-            )
+            table_text = self._build_descriptor(table_name, info)
             corpus.append(table_text)
 
         self.table_embeddings = self.model.encode(corpus, show_progress_bar=False)
+
+    def _build_descriptor(self, table_name: str, info: dict) -> str:
+        """Create a rich, schema-aware string to embed instead of just the name."""
+        descriptor = [f"Table: {table_name}"]
+        if "description" in info:
+            descriptor.append(f"Description: {info['description']}")
+            
+        columns = info.get("columns", [])
+        if columns:
+            col_names = []
+            for c in columns:
+                if isinstance(c, dict):
+                    name = c.get("name", "")
+                    if c.get("primary_key"):
+                        name += " (PrimaryKey)"
+                    if c.get("foreign_key", False):
+                        name += " (ForeignKey)"
+                    col_names.append(name)
+                else:
+                    col_names.append(str(c))
+            descriptor.append(f"Columns: {', '.join(col_names)}")
+            
+        return " | ".join(descriptor)
 
     def select_tables(self, question: str, top_k: int = 5) -> list[str]:
         """
@@ -95,39 +106,51 @@ class TableSelector:
         return list(set(v1_results) | set(v2_results))
 
     def _select_v1(self, question: str, top_k: int = 5) -> list[str]:
-        """V1: Keyword and substring matching."""
+        """V1: Keyword and substring matching with simple plural handling."""
         q_lower = question.lower()
+        # Basic plural normalization: remove 's' at the end of tokens
         q_tokens = set(re.findall(r'\w+', q_lower))
+        norm_tokens = {t.rstrip('s') for t in q_tokens} | q_tokens
 
         scores = {}
-        for table_name, info in self.tables.items():
+        for table_full_name, info in self.tables.items():
             score = 0
-            t_name_lower = table_name.lower()
+            # Compare using just the table name part (after the dot)
+            t_name_part = table_full_name.lower().split(".")[-1]
+            t_name_norm = t_name_part.rstrip('s')
 
             cols_raw = info.get("columns", [])
             if cols_raw and isinstance(cols_raw[0], dict):
-                cols_lower = [c["name"].lower() for c in cols_raw]
+                cols_meta = [{"name": c["name"].lower(), "pk": c.get("primary_key", False)} for c in cols_raw]
             else:
-                cols_lower = [c.lower() for c in cols_raw]
+                cols_meta = [{"name": c.lower(), "pk": False} for c in cols_raw]
 
-            # Exact token matching
-            if t_name_lower in q_tokens:
+            # 1. Table Name Match
+            if t_name_part in norm_tokens or t_name_norm in norm_tokens:
+                score += 25  # Increased weight
+            
+            # 2. Column Token Match
+            for col in cols_meta:
+                c_name = col["name"]
+                c_name_norm = c_name.rstrip('s')
+                if c_name in norm_tokens or c_name_norm in norm_tokens:
+                    if "id" in c_name or col["pk"]:
+                        score += 10
+                    else:
+                        score += 5
+
+            # 3. Substring / Phrase Match
+            if t_name_part in q_lower:
                 score += 10
-            for col in cols_lower:
-                if col in q_tokens:
+            
+            for col in cols_meta:
+                if col["name"] in q_lower:
                     score += 5
 
-            # Fuzzy substring match (only when no exact match)
-            if score == 0:
-                if t_name_lower in q_lower or q_lower in t_name_lower:
-                    score += 2
-                for col in cols_lower:
-                    if col in q_lower or q_lower in col:
-                        score += 1
+            scores[table_full_name] = score
 
-            scores[table_name] = score
-
-        results = sorted([(t, s) for t, s in scores.items() if s >= 2],
+        # Filter noise
+        results = sorted([(t, s) for t, s in scores.items() if s >= 5],
                          key=lambda x: x[1], reverse=True)
         return [t for t, _ in results[:top_k]]
 
@@ -167,12 +190,12 @@ class TableSelector:
 
         return list(expanded)
 
-    def get_pruned_schema(self, question: str, top_k: int = 5) -> dict:
+    def get_retrieved_schema(self, question: str, top_k: int = 5) -> dict:
         """
-        Returns the pruned schema for the given question.
+        Returns the retrieved schema for the given question.
 
         If a KG is attached:
-          - Delegates to kg.prune_schema() which uses Steiner-tree join path
+          - Delegates to kg.retrieve_schema() which uses Steiner-tree join path
             computation to include intermediate tables and SQL join hints.
         Otherwise:
           - Falls back to simple FK parent expansion.
@@ -180,19 +203,19 @@ class TableSelector:
         selected = self.select_tables(question, top_k)
 
         if self.kg is not None:
-            # KG-based pruning: gives Steiner-tree join paths and SQL hints
-            return self.kg.prune_schema(selected)
+            # KG-based retrieval: gives Steiner-tree join paths and SQL hints
+            return self.kg.retrieve_schema(selected)
 
         # Fallback: simple FK parent expansion
         all_relevant = self._expand_foreign_keys(selected)
-        pruned_tables = {t: self.tables[t] for t in all_relevant if t in self.tables}
-        pruned_fks = [
+        retrieved_tables = {t: self.tables[t] for t in all_relevant if t in self.tables}
+        retrieved_fks = [
             fk for fk in self.all_foreign_keys
-            if fk.get("source_table") in pruned_tables and fk.get("target_table") in pruned_tables
+            if fk.get("source_table") in retrieved_tables and fk.get("target_table") in retrieved_tables
         ]
         return {
-            "tables": pruned_tables,
-            "foreign_keys": pruned_fks
+            "tables": retrieved_tables,
+            "foreign_keys": retrieved_fks
         }
 
 
@@ -287,12 +310,12 @@ if __name__ == "__main__":
                 print(summary)
                 continue
 
-            pruned = selector.get_pruned_schema(question, top_k=3)
-            print(f"\n  Tables:  {list(pruned['tables'].keys())}")
+            retrieved = selector.get_retrieved_schema(question, top_k=3)
+            print(f"\n  Tables:  {list(retrieved['tables'].keys())}")
 
-            if pruned.get("join_sql_hints"):
+            if retrieved.get("join_sql_hints"):
                 print("  Joins:")
-                for hint in pruned["join_sql_hints"]:
+                for hint in retrieved["join_sql_hints"]:
                     print(f"    {hint}")
             print()
 

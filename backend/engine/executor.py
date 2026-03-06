@@ -17,17 +17,27 @@ class SQLExecutor:
         Check if the query is safe to execute (read-only).
         Naively checks for SELECT and forbids INSERT/UPDATE/DELETE/DROP.
         """
-        q = query.strip().upper()
+        # Clean markdown code blocks if present
+        query = query.strip()
+        if query.startswith("```"):
+            query = re.sub(r"```(sql)?", "", query, flags=re.IGNORECASE).strip()
+            query = query.split("```")[0].strip()
+        
+        # Strip common LLM prefixes (like 'ite', 'SQL Query:', etc)
+        query = re.sub(r"^(ite|sql|query|sql query)[:\s\n]*", "", query, flags=re.IGNORECASE).strip()
+        
+        # Remove comments for checking
+        q_no_comments = re.sub(r"--.*?\n", "", query).strip()
+        q_upper = q_no_comments.upper()
+
         # Must start with SELECT (or WITH ... SELECT)
-        if not (q.startswith("SELECT") or q.startswith("WITH")):
+        if not (q_upper.startswith("SELECT") or q_upper.startswith("WITH") or q_upper.startswith("PRAGMA")):
             return False
         
         # forbidden keywords
         forbidden = ["INSERT", "UPDATE", "DELETE", "DROP", "ALTER", "TRUNCATE", "CREATE", "GRANT", "REVOKE"]
         for word in forbidden:
-            # Check for word boundaries to avoid false positives like "updated_at"
-            # Regex: \bWORD\b matches whole word only
-            if re.search(r'\b' + word + r'\b', q):
+            if re.search(r'\b' + word + r'\b', q_upper):
                 return False
                 
         return True
@@ -50,10 +60,19 @@ class SQLExecutor:
         Execute the query and return results or error.
         Format: {"success": bool, "data": list, "error": str, "columns": list}
         """
+        # Clean markdown code blocks if present
+        query = query.strip()
+        if query.startswith("```"):
+            query = re.sub(r"```(sql)?", "", query, flags=re.IGNORECASE).strip()
+            query = query.split("```")[0].strip()
+        
+        # Strip common LLM prefixes
+        query = re.sub(r"^(ite|sql|query|sql query)[:\s\n]*", "", query, flags=re.IGNORECASE).strip()
+
         if not self.is_safe_query(query):
             return {
                 "success": False,
-                "error": "Safety Check Failed: Only SELECT queries are allowed.",
+                "error": f"Safety Check Failed: Only SELECT queries are allowed. Got suspect input: {query[:50]}...",
                 "data": [],
                 "columns": []
             }

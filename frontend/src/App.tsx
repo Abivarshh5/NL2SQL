@@ -25,6 +25,9 @@ const App: React.FC = () => {
     const [refreshKey, setRefreshKey] = useState(0);
     const [query, setQuery] = useState('');
     const [isQuerying, setIsQuerying] = useState(false);
+    const [isSystemLoading, setIsSystemLoading] = useState(false);
+    const [currentResults, setCurrentResults] = useState<any[] | null>(null);
+    const [currentError, setCurrentError] = useState<string | null>(null);
     const [messages, setMessages] = useState<{
         type: 'user' | 'bot',
         text: string,
@@ -37,7 +40,30 @@ const App: React.FC = () => {
     const handleConfigSuccess = () => {
         setIsConnected(true);
         setRefreshKey(prev => prev + 1);
-        setMessages([{ type: 'bot', text: "Connection successful! I have built the Knowledge Graph. What would you like to know?" }]);
+        setMessages([{ type: 'bot', text: "Connection successful! What would you like to know?" }]);
+        setCurrentResults(null);
+        setCurrentError(null);
+
+        // Start polling for system ready status
+        pollSystemStatus();
+    };
+
+    const pollSystemStatus = async () => {
+        setIsSystemLoading(true);
+        const checkStatus = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8001/db/status');
+                if (response.data.status === 'ready') {
+                    setIsSystemLoading(false);
+                } else {
+                    setTimeout(checkStatus, 2000);
+                }
+            } catch (err) {
+                // If backend is restarting or unavailable, keep trying
+                setTimeout(checkStatus, 3000);
+            }
+        };
+        checkStatus();
     };
 
     const handleQuery = async () => {
@@ -51,15 +77,19 @@ const App: React.FC = () => {
         try {
             const response = await axios.post('http://127.0.0.1:8001/query', { question: userMsg });
             if (response.data.success) {
+                setCurrentResults(response.data.results || []);
+                setCurrentError(response.data.error || null);
                 setMessages(prev => [...prev, {
                     type: 'bot',
                     text: response.data.relevant_tables && response.data.relevant_tables.length > 0
-                        ? "I've analyzed the Knowledge Graph and generated the following SQL logic:"
+                        ? "I've analyzed your schema and generated the following SQL logic:"
                         : "I couldn't map that query to the schema, but I can attempt a general response:",
                     tables: response.data.relevant_tables,
                     sql: response.data.sql
                 }]);
             } else {
+                setCurrentError(response.data.error || 'Unknown error');
+                setCurrentResults(null);
                 setMessages(prev => [...prev, { type: 'bot', text: `Backend Logic Error: ${response.data.error || 'Unknown error'}` }]);
             }
         } catch (err: any) {
@@ -127,7 +157,7 @@ const App: React.FC = () => {
                         <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-accent-cyan to-accent-purple shadow-lg shadow-accent-cyan/20 flex items-center justify-center">
                             <Code2 className="w-5 h-5 text-white" />
                         </div>
-                        <h1 className="text-xl font-bold tracking-tight">AI Copilot</h1>
+                        <h1 className="text-xl font-bold tracking-tight">Chat with your data</h1>
                     </div>
                     <div className="flex items-center space-x-2 px-3 py-1 rounded-full bg-accent-cyan/10 border border-accent-cyan/20">
                         <div className="w-1.5 h-1.5 rounded-full bg-accent-cyan animate-pulse" />
@@ -185,7 +215,7 @@ const App: React.FC = () => {
                         {isQuerying && (
                             <div className="flex items-center space-x-3 text-white/30 text-[11px] font-medium p-2 italic bg-white/5 rounded-xl w-fit">
                                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                                <span>KG reasoning in progress...</span>
+                                <span>Reasoning in progress...</span>
                             </div>
                         )}
                     </div>
@@ -211,6 +241,26 @@ const App: React.FC = () => {
                         </div>
                     </div>
                 </div>
+
+                {/* Loading Overlay */}
+                <AnimatePresence>
+                    {isSystemLoading && (
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="absolute inset-0 bg-slate-950/80 backdrop-blur-md z-20 flex flex-col items-center justify-center pointer-events-none"
+                        >
+                            <Loader2 className="w-12 h-12 text-accent-cyan animate-spin mb-4" />
+                            <h2 className="text-xl font-bold tracking-widest text-white uppercase text-center max-w-xs">
+                                Please wait!
+                            </h2>
+                            <p className="text-accent-cyan/80 font-medium mt-2">
+                                System is loading...
+                            </p>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </aside>
 
             {/* Main Content */}
@@ -223,7 +273,7 @@ const App: React.FC = () => {
                             className={`flex items-center space-x-2 text-sm font-semibold transition-colors ${view === 'graph' ? 'text-accent-cyan' : 'text-white/40'}`}
                         >
                             <Network className="w-4 h-4" />
-                            <span>Knowledge Graph</span>
+                            <span>Results</span>
                         </button>
                         <button
                             onClick={() => setView('data')}
@@ -236,13 +286,60 @@ const App: React.FC = () => {
                 </header>
 
                 {/* Canvas Area */}
-                <div className="flex-1 relative overflow-hidden p-8">
-                    <div className="w-full h-full glass-card overflow-hidden flex items-center justify-center border-dashed border-2 border-white/5">
-                        <div className="text-center">
-                            <Network className="w-12 h-12 text-white/10 mx-auto mb-4" />
-                            <p className="text-white/20 text-sm font-medium">Visualization Canvas Ready</p>
+                <div className="flex-1 relative overflow-auto p-8">
+                    {currentError ? (
+                        <div className="p-6 bg-red-950/40 border border-red-500/30 rounded-xl max-w-3xl mx-auto mt-8">
+                            <h3 className="text-red-400 font-bold mb-2">Execute Error</h3>
+                            <pre className="text-red-300/80 text-sm whitespace-pre-wrap">{currentError}</pre>
                         </div>
-                    </div>
+                    ) : currentResults ? (
+                        <div className="w-full bg-slate-900/40 border border-white/10 rounded-xl overflow-hidden shadow-2xl">
+                            {currentResults.length === 0 ? (
+                                <div className="p-12 text-center text-white/50">
+                                    <DatabaseStatusCard key="empty" /> {/* Placeholder icon */}
+                                    <p>Query returned 0 rows.</p>
+                                </div>
+                            ) : (
+                                <div className="overflow-x-auto">
+                                    <table className="w-full text-sm text-left text-white/80">
+                                        <thead className="text-xs text-white uppercase bg-slate-800/80 border-b border-white/10">
+                                            <tr>
+                                                <th scope="col" className="px-6 py-3 font-semibold tracking-wider w-16">
+                                                    S.No
+                                                </th>
+                                                {Object.keys(currentResults[0] || {}).map((key) => (
+                                                    <th key={key} scope="col" className="px-6 py-3 font-semibold tracking-wider">
+                                                        {key}
+                                                    </th>
+                                                ))}
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {currentResults.map((row, idx) => (
+                                                <tr key={idx} className="border-b border-white/5 last:border-0 hover:bg-white/5 transition-colors">
+                                                    <td className="px-6 py-4 whitespace-nowrap text-white/50 font-mono text-xs">
+                                                        {idx + 1}
+                                                    </td>
+                                                    {Object.values(row).map((val: any, j) => (
+                                                        <td key={j} className="px-6 py-4 whitespace-nowrap">
+                                                            {val === null ? <span className="text-white/30 italic">null</span> : String(val)}
+                                                        </td>
+                                                    ))}
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        <div className="w-full h-full glass-card overflow-hidden flex items-center justify-center border-dashed border-2 border-white/5">
+                            <div className="text-center">
+                                <Search className="w-12 h-12 text-white/10 mx-auto mb-4" />
+                                <p className="text-white/20 text-sm font-medium">Results will appear here</p>
+                            </div>
+                        </div>
+                    )}
                 </div>
 
                 {/* SQL Inspector (Minimized) */}

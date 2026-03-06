@@ -59,7 +59,7 @@ def main():
 
     # 3. Initialize Agents
     try:
-        # Use TableSelector for pruning
+        # Use TableSelector for retrieval
         selector = TableSelector(schema_full, mode="v1") # Default to v1 for speed in CLI
         
         # Use gemma3:latest as requested
@@ -92,9 +92,9 @@ def main():
 
             print("...Thinking...")
 
-            # A. Prune Schema based on question
-            pruned = selector.get_pruned_schema(user_input, top_k=5)
-            schema_tables = pruned.get("tables", {})
+            # A. Retrieve Schema based on question
+            retrieved = selector.get_retrieved_schema(user_input, top_k=5)
+            schema_tables = retrieved.get("tables", {})
             
             # Simple prompt construction
             schema_str = format_schema_simple(schema_tables)

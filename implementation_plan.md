@@ -12,7 +12,7 @@
     *   Works across DBs.
 
 3.  **Knowledge Graph** (`backend/schema/knowledge_graph.py`)
-    *   Pathfinding & Schema Pruning logic.
+    *   Pathfinding & Schema Retrieval logic.
     *   Cross-DB compatibility (MySQL lowercasing).
     *   Visualization & Helpers.
 

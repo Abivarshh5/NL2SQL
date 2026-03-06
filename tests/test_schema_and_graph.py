@@ -129,18 +129,18 @@ def main():
     else:
         print("\n  No path found between Customer and Track")
 
-    # ── 5. Test Schema Pruning ──────────────────────────────
-    separator("SCHEMA PRUNING")
+    # ── 5. Test Schema Retrieval ──────────────────────────────
+    separator("SCHEMA RETRIEVAL")
 
     # "Show me artist names and their track names"
     relevant = ["Artist", "Track"]
-    pruned = kg.prune_schema(relevant)
+    retrieved = kg.retrieve_schema(relevant)
 
     print(f"\n  Query-relevant tables: {relevant}")
-    print(f"  Tables after pruning (incl. intermediates): "
-          f"{list(pruned['tables'].keys())}")
+    print(f"  Tables after retrieval (incl. intermediates): "
+          f"{list(retrieved['tables'].keys())}")
     print(f"\n  SQL Join Hints for LLM:")
-    for hint in pruned["join_sql_hints"]:
+    for hint in retrieved["join_sql_hints"]:
         print(f"     {hint}")
 
     # ── 6. Try visualization (optional) ─────────────────────

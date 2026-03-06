@@ -12,7 +12,7 @@ class SchemaKnowledgeGraph:
 
     This enables:
     1. Finding valid join paths between any two tables
-    2. Pruning irrelevant tables for a given query
+    2. Retrieving relevant tables for a given query
     3. Providing deterministic join conditions to the LLM
     """
 
@@ -234,9 +234,9 @@ class SchemaKnowledgeGraph:
                         visited_edges.add(edge_key)
         return all_joins
 
-    # ===== SCHEMA PRUNING =====
+    # ===== SCHEMA RETRIEVAL =====
 
-    def prune_schema(
+    def retrieve_schema(
         self,
         relevant_tables: List[str]
     ) -> dict:
@@ -267,8 +267,8 @@ class SchemaKnowledgeGraph:
                 all_needed_tables.add(join["from_table"])
                 all_needed_tables.add(join["to_table"])
 
-        # build pruned schema
-        pruned = {
+        # build retrieved schema
+        retrieved = {
             "tables": {},
             "joins": joins,
             "join_sql_hints": []
@@ -276,16 +276,16 @@ class SchemaKnowledgeGraph:
 
         for table in all_needed_tables:
             if table in self.schema_data["tables"]:
-                pruned["tables"][table] = self.schema_data["tables"][table]
+                retrieved["tables"][table] = self.schema_data["tables"][table]
 
         # generate SQL-ready join hints
         for join in joins:
             if isinstance(join, dict):
-                pruned["join_sql_hints"].append(
+                retrieved["join_sql_hints"].append(
                     f"JOIN {join['to_table']} ON {join['join_condition']}"
                 )
 
-        return pruned
+        return retrieved
 
     # ===== DEBUG / VISUALIZATION =====
 

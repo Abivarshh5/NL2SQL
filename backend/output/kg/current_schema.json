@@ -1,7 +1,7 @@
 {
     "nodes": [
         {
-            "id": "main.Album",
+            "id": "chinook.album",
             "node_type": "table",
             "columns": [
                 "AlbumId",
@@ -13,7 +13,7 @@
             ]
         },
         {
-            "id": "main.Artist",
+            "id": "chinook.artist",
             "node_type": "table",
             "columns": [
                 "ArtistId",
@@ -24,7 +24,7 @@
             ]
         },
         {
-            "id": "main.Customer",
+            "id": "chinook.customer",
             "node_type": "table",
             "columns": [
                 "CustomerId",
@@ -46,7 +46,7 @@
             ]
         },
         {
-            "id": "main.Employee",
+            "id": "chinook.employee",
             "node_type": "table",
             "columns": [
                 "EmployeeId",
@@ -70,7 +70,7 @@
             ]
         },
         {
-            "id": "main.Genre",
+            "id": "chinook.genre",
             "node_type": "table",
             "columns": [
                 "GenreId",
@@ -81,7 +81,7 @@
             ]
         },
         {
-            "id": "main.Invoice",
+            "id": "chinook.invoice",
             "node_type": "table",
             "columns": [
                 "InvoiceId",
@@ -99,7 +99,7 @@
             ]
         },
         {
-            "id": "main.InvoiceLine",
+            "id": "chinook.invoiceline",
             "node_type": "table",
             "columns": [
                 "InvoiceLineId",
@@ -113,7 +113,7 @@
             ]
         },
         {
-            "id": "main.MediaType",
+            "id": "chinook.mediatype",
             "node_type": "table",
             "columns": [
                 "MediaTypeId",
@@ -124,7 +124,7 @@
             ]
         },
         {
-            "id": "main.Playlist",
+            "id": "chinook.playlist",
             "node_type": "table",
             "columns": [
                 "PlaylistId",
@@ -135,7 +135,7 @@
             ]
         },
         {
-            "id": "main.PlaylistTrack",
+            "id": "chinook.playlisttrack",
             "node_type": "table",
             "columns": [
                 "PlaylistId",
@@ -147,7 +147,7 @@
             ]
         },
         {
-            "id": "main.Track",
+            "id": "chinook.track",
             "node_type": "table",
             "columns": [
                 "TrackId",
@@ -167,8 +167,8 @@
     ],
     "links": [
         {
-            "source": "main.Album",
-            "target": "main.Artist",
+            "source": "chinook.album",
+            "target": "chinook.artist",
             "relationship_type": "foreign_key",
             "source_columns": [
                 "ArtistId"
@@ -176,11 +176,11 @@
             "target_columns": [
                 "ArtistId"
             ],
-            "join_condition": "main.Album.ArtistId = main.Artist.ArtistId"
+            "join_condition": "chinook.album.ArtistId = chinook.artist.ArtistId"
         },
         {
-            "source": "main.Album",
-            "target": "main.Track",
+            "source": "chinook.album",
+            "target": "chinook.track",
             "relationship_type": "foreign_key",
             "source_columns": [
                 "AlbumId"
@@ -188,11 +188,11 @@
             "target_columns": [
                 "AlbumId"
             ],
-            "join_condition": "main.Track.AlbumId = main.Album.AlbumId"
+            "join_condition": "chinook.track.AlbumId = chinook.album.AlbumId"
         },
         {
-            "source": "main.Customer",
-            "target": "main.Employee",
+            "source": "chinook.customer",
+            "target": "chinook.employee",
             "relationship_type": "foreign_key",
             "source_columns": [
                 "SupportRepId"
@@ -200,11 +200,11 @@
             "target_columns": [
                 "EmployeeId"
             ],
-            "join_condition": "main.Customer.SupportRepId = main.Employee.EmployeeId"
+            "join_condition": "chinook.customer.SupportRepId = chinook.employee.EmployeeId"
         },
         {
-            "source": "main.Customer",
-            "target": "main.Invoice",
+            "source": "chinook.customer",
+            "target": "chinook.invoice",
             "relationship_type": "foreign_key",
             "source_columns": [
                 "CustomerId"
@@ -212,11 +212,11 @@
             "target_columns": [
                 "CustomerId"
             ],
-            "join_condition": "main.Invoice.CustomerId = main.Customer.CustomerId"
+            "join_condition": "chinook.invoice.CustomerId = chinook.customer.CustomerId"
         },
         {
-            "source": "main.Employee",
-            "target": "main.Employee",
+            "source": "chinook.employee",
+            "target": "chinook.employee",
             "relationship_type": "foreign_key",
             "source_columns": [
                 "ReportsTo"
@@ -224,11 +224,11 @@
             "target_columns": [
                 "EmployeeId"
             ],
-            "join_condition": "main.Employee.ReportsTo = main.Employee.EmployeeId"
+            "join_condition": "chinook.employee.ReportsTo = chinook.employee.EmployeeId"
         },
         {
-            "source": "main.Genre",
-            "target": "main.Track",
+            "source": "chinook.genre",
+            "target": "chinook.track",
             "relationship_type": "foreign_key",
             "source_columns": [
                 "GenreId"
@@ -236,11 +236,11 @@
             "target_columns": [
                 "GenreId"
             ],
-            "join_condition": "main.Track.GenreId = main.Genre.GenreId"
+            "join_condition": "chinook.track.GenreId = chinook.genre.GenreId"
         },
         {
-            "source": "main.Invoice",
-            "target": "main.InvoiceLine",
+            "source": "chinook.invoice",
+            "target": "chinook.invoiceline",
             "relationship_type": "foreign_key",
             "source_columns": [
                 "InvoiceId"
@@ -248,11 +248,11 @@
             "target_columns": [
                 "InvoiceId"
             ],
-            "join_condition": "main.InvoiceLine.InvoiceId = main.Invoice.InvoiceId"
+            "join_condition": "chinook.invoiceline.InvoiceId = chinook.invoice.InvoiceId"
         },
         {
-            "source": "main.InvoiceLine",
-            "target": "main.Track",
+            "source": "chinook.invoiceline",
+            "target": "chinook.track",
             "relationship_type": "foreign_key",
             "source_columns": [
                 "TrackId"
@@ -260,11 +260,11 @@
             "target_columns": [
                 "TrackId"
             ],
-            "join_condition": "main.InvoiceLine.TrackId = main.Track.TrackId"
+            "join_condition": "chinook.invoiceline.TrackId = chinook.track.TrackId"
         },
         {
-            "source": "main.MediaType",
-            "target": "main.Track",
+            "source": "chinook.mediatype",
+            "target": "chinook.track",
             "relationship_type": "foreign_key",
             "source_columns": [
                 "MediaTypeId"
@@ -272,11 +272,11 @@
             "target_columns": [
                 "MediaTypeId"
             ],
-            "join_condition": "main.Track.MediaTypeId = main.MediaType.MediaTypeId"
+            "join_condition": "chinook.track.MediaTypeId = chinook.mediatype.MediaTypeId"
         },
         {
-            "source": "main.Playlist",
-            "target": "main.PlaylistTrack",
+            "source": "chinook.playlist",
+            "target": "chinook.playlisttrack",
             "relationship_type": "foreign_key",
             "source_columns": [
                 "PlaylistId"
@@ -284,11 +284,11 @@
             "target_columns": [
                 "PlaylistId"
             ],
-            "join_condition": "main.PlaylistTrack.PlaylistId = main.Playlist.PlaylistId"
+            "join_condition": "chinook.playlisttrack.PlaylistId = chinook.playlist.PlaylistId"
         },
         {
-            "source": "main.PlaylistTrack",
-            "target": "main.Track",
+            "source": "chinook.playlisttrack",
+            "target": "chinook.track",
             "relationship_type": "foreign_key",
             "source_columns": [
                 "TrackId"
@@ -296,7 +296,7 @@
             "target_columns": [
                 "TrackId"
             ],
-            "join_condition": "main.PlaylistTrack.TrackId = main.Track.TrackId"
+            "join_condition": "chinook.playlisttrack.TrackId = chinook.track.TrackId"
         }
     ]
 }

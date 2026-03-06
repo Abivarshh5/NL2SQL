@@ -4,3 +4,4 @@ matplotlib
 psycopg2-binary
 mysql-connector-python
 pytest
+sqlglot>=20.0

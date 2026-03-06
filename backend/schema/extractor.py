@@ -106,6 +106,40 @@ class SchemaExtractor:
         except Exception as e:
             return []
 
+    def get_table_samples(self, table_name: str, schema: str = None, limit: int = 3) -> list:
+        """Fetch sample rows for a table. Limits columns to avoid prompt blowup."""
+        try:
+            # We first fetch column names to limit the SELECT
+            # This is safer than SELECT * for massive tables
+            full_table_path = f'"{schema}"."{table_name}"' if schema else f'"{table_name}"'
+            
+            # Get just the first 5 columns to keep prompt length sane
+            cols = self.get_columns(table_name, schema=schema)
+            if not cols:
+                return []
+            
+            subset_cols = [f'"{c["name"]}"' for c in cols[:5]]
+            col_trigger = ", ".join(subset_cols)
+            
+            query = f"SELECT {col_trigger} FROM {full_table_path} LIMIT {limit}"
+            results = self.connector.execute_query(query)
+            return results
+        except Exception as e:
+            print(f"[ERROR] Could not fetch samples for {table_name}: {e}")
+            return []
+
+    def get_table_samples_v2(self, table_name: str, columns: list, schema: str = None, limit: int = 3) -> list:
+        """Fetch sample rows for specific columns only. Much faster and smaller."""
+        try:
+            full_table_path = f'"{schema}"."{table_name}"' if schema else f'"{table_name}"'
+            col_string = ", ".join([f'"{c}"' for c in columns])
+            
+            query = f"SELECT {col_string} FROM {full_table_path} LIMIT {limit}"
+            return self.connector.execute_query(query)
+        except Exception as e:
+            print(f"[ERROR] Could not fetch v2 samples for {table_name}: {e}")
+            return []
+
     def extract_full_schema(self) -> dict:
         """
         Extract complete schema metadata across all schemas.
