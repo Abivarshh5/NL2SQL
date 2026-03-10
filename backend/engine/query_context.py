@@ -18,6 +18,7 @@ from backend.schema.sampler import DataSampler
 from backend.agents.table_selector import TableSelector
 from backend.agents.llm_client import LLMFactory
 from backend.engine.executor import SQLExecutor
+from backend.value_indexer import ValueIndexer
 
 logger = logging.getLogger(__name__)
 
@@ -35,9 +36,11 @@ class QueryContext:
         self.kg: Optional[SchemaKnowledgeGraph] = None
         self.table_selector: Optional[TableSelector] = None
         self.data_sampler: Optional[DataSampler] = None
+        self.value_indexer: Optional[ValueIndexer] = None
         self.llm_client = None
         self.join_path_cache: dict = {}
 
+        self.history = None
         self._initialized = False
 
     def initialize(self):
@@ -65,12 +68,18 @@ class QueryContext:
         self.kg.build_from_schema(self.schema_data)
         logger.info("Knowledge graph built")
 
+        # Persist KG outputs so they reflect the currently connected DB
+        from pathlib import Path
+        kg_output_dir = str(Path(__file__).resolve().parents[2] / "backend" / "output" / "kg")
+        self.kg.save_outputs(kg_output_dir, name="current_schema")
+        logger.info(f"KG outputs saved to {kg_output_dir}")
+
         # 3. Table selector with precomputed embeddings (once)
         self.table_selector = TableSelector(self.schema_data, mode="v2", kg=self.kg)
         logger.info("Table selector ready")
 
         # 4. LLM client (once)
-        self.llm_client = LLMFactory.get_client(provider="ollama", model="gemma3:latest")
+        self.llm_client = LLMFactory.get_client(provider="llama_server")
 
         # 5. Offline Data Sampler (once)
         self.data_sampler = DataSampler(self.engine, self.schema_data)
@@ -79,6 +88,16 @@ class QueryContext:
         t = threading.Thread(target=self.data_sampler.build_cache)
         t.start()
         
+        # 6. Value Indexer (once)
+        self.value_indexer = ValueIndexer()
+        self.value_indexer.index_database(self.connector, self.schema_data)
+        
+        # 6. Query history logger
+        from backend.session_history import SessionHistoryManager
+        self.history = SessionHistoryManager()
+        self.history.initialize()
+        logger.info("Session history logger ready")
+
         self._initialized = True
         logger.info(f"QueryContext initialized in {time.time() - start:.1f}s")
 
@@ -123,7 +142,7 @@ class QueryContext:
 
     # ── Prompt Assembly ──
 
-    def _build_compact_schema(self, table_name: str, is_primary: bool) -> str:
+    def _build_compact_schema(self, table_name: str, is_primary: bool, strategy: str = "baseline") -> str:
         """Compact schema format instead of full DDL."""
         table_meta = self.schema_data["tables"].get(table_name, {})
         columns = table_meta.get("columns", [])
@@ -156,32 +175,51 @@ class QueryContext:
                 fk = col_cons["foreign_key"]
                 fk_ref = f"{fk['schema']}.{fk['table']}" if fk.get("schema") else fk["table"]
                 flags.append(f"FK→{fk_ref}.{fk['column']}")
+            
+            # Format graphrag dependencies specifically if needed
+            if strategy == "graphrag" and flags:
+                # GraphRAG topological link representation
+                pass  # We could format edges differently here, but standard FK links are often fine for LLMs
+
             if flags:
                 parts.append(",".join(flags))
 
             col_parts.append(" ".join(parts))
 
-        schema_line = f"{table_name}: " + " | ".join(col_parts)
+        if strategy == "graphrag":
+            schema_line = f"Node [{table_name}]: " + " | ".join(col_parts)
+        else:
+            schema_line = f"{table_name}: " + " | ".join(col_parts)
         return schema_line
 
     def _build_prompt(self, question: str, primary_tables: list,
-                      bridge_tables: list, join_clauses: list) -> str:
+                      bridge_tables: list, join_clauses: list, strategy: str = "baseline") -> str:
         """Assemble the full structured single-pass prompt."""
         
         # Build schema_text
         schema_sections = []
         for t in primary_tables:
-            schema_sections.append(self._build_compact_schema(t, is_primary=True))
+            schema_sections.append(self._build_compact_schema(t, is_primary=True, strategy=strategy))
         for t in bridge_tables:
-            schema_sections.append(self._build_compact_schema(t, is_primary=False))
+            schema_sections.append(self._build_compact_schema(t, is_primary=False, strategy=strategy))
+        
+        if strategy == "graphrag":
+            schema_sections.insert(0, "Sub-Graph Topology:")
+            
         schema_text = "\n".join(schema_sections).strip()
 
         # Build join_hints_text
         join_hints_text = ""
-        if join_clauses:
-            join_hints_text = "\n".join([f"  {jc}" for jc in join_clauses])
+        if strategy == "graphrag":
+            if join_clauses:
+                join_hints_text = "\n".join([f"  Edge: {jc}" for jc in join_clauses])
+            else:
+                join_hints_text = "No edges (single node query)."
         else:
-            join_hints_text = "None needed."
+            if join_clauses:
+                join_hints_text = "\n".join([f"  {jc}" for jc in join_clauses])
+            else:
+                join_hints_text = "None needed."
 
         # Build samples_text
         sample_sections = []
@@ -204,25 +242,33 @@ class QueryContext:
                         sample_sections.append(f"    {json.dumps(row, default=str)}")
         samples_text = "\n".join(sample_sections).strip() if sample_sections else "None available."
 
+        # Add ValueRAG Hint if strategy is applied
+        value_hints_text = ""
+        if strategy == "valuerag" and self.value_indexer:
+            value_hints = self.value_indexer.get_hint(question)
+            if value_hints:
+                value_hints_text = f"\n\nValue RAG Hints:\n{value_hints}"
+
         # Final User Prompt Assembly
-        prompt = f"""You are an expert SQL generator. Your only task is to write the simplest possible correct SELECT query.
+        prompt = f"""You are an expert SQL generator. Think step-by-step before writing SQL.
 
-Think step-by-step before generating SQL:
-1. Identify exactly which tables and columns the question actually needs.
-2. Determine if any joins are required — only if the question cannot be answered from a single table.
-3. Use the minimal join path from the provided hints if necessary.
-4. Choose correct literal values using the data samples when filtering.
-5. Keep the query as simple as possible.
+CRITICAL RULES — YOU MUST FOLLOW THESE:
 
-Strict rules — you MUST follow all of them:
+1. Negation handling:
+   - For "do not have", "without", "not", use NOT EXISTS or LEFT JOIN + IS NULL.
+   - Never ignore the word "not" or "do not".
 
-- Use ONLY tables and columns that appear in the provided schema. Never invent anything.
-- Include ONLY the tables that are strictly necessary. Do NOT add extra joins just because they are listed in the join hints.
-- Prefer the minimal query: no unnecessary JOINs, subqueries, CTEs, DISTINCT, ORDER BY, GROUP BY or LIMIT unless the question clearly requires them.
-- Use exact table/column names from the schema (case-sensitive).
-- Use table aliases only when required (self-join or very long names).
-- Output ONLY the raw SQL query — no explanations, no markdown, no ```sql fences, no comments, nothing else.
-- ONLY generate SELECT statements (or WITH ... SELECT if needed). NEVER generate INSERT, UPDATE, DELETE, CREATE, DROP, etc.
+2. Counting:
+   - Always use COUNT() with proper GROUP BY.
+   - Make sure the join path is correct — never invent columns.
+
+3. Output rules:
+   - Generate ONLY the SQL query — nothing else.
+   - Keep the query short and minimal (maximum 12 lines).
+   - Use exact column names from the schema only.
+
+Use ONLY the provided schema and join hints.
+If a column does not exist, do NOT invent it.
 
 Schema (relevant tables only):
 {schema_text}
@@ -231,7 +277,7 @@ Join hints (use ONLY if necessary):
 {join_hints_text}
 
 Data samples (use for correct literal values):
-{samples_text}
+{samples_text}{value_hints_text}
 
 Current question:
 {question}
@@ -240,7 +286,7 @@ Current question:
 
     # ── Main Query Pipeline ──
 
-    def answer_query(self, question: str) -> dict:
+    def answer_query(self, question: str, strategy: str = "baseline") -> dict:
         """Full pipeline: select → join → prompt → generate → validate → execute."""
         if not self._initialized:
             self.initialize()
@@ -251,6 +297,7 @@ Current question:
         t0 = time.time()
         selected_tables = self.table_selector.select_tables(question)
         timings["table_selection"] = time.time() - t0
+        logger.info(f"Table selection took {timings['table_selection']:.2f} seconds")
         logger.info(f"Selected tables: {selected_tables}")
 
         if not selected_tables:
@@ -262,10 +309,14 @@ Current question:
                 "relevant_tables": [],
             }
 
-        # Stage 2: KG join retrieval
+        # Stage 2: KG join retrieval — only needed if 2+ tables selected
         t0 = time.time()
-        join_clauses = self.get_join_paths(set(selected_tables))
+        if len(selected_tables) > 1:
+            join_clauses = self.get_join_paths(set(selected_tables))
+        else:
+            join_clauses = []
         timings["join_retrieval"] = time.time() - t0
+        logger.info(f"KG join retrieval took {timings['join_retrieval']:.2f} seconds")
 
         # Separate primary vs bridge tables
         primary_tables = list(selected_tables)
@@ -291,14 +342,15 @@ Current question:
 
         # Stage 3: Prompt assembly
         t0 = time.time()
-        prompt = self._build_prompt(question, primary_tables, bridge_tables, formatted_joins)
+        prompt = self._build_prompt(question, primary_tables, bridge_tables, formatted_joins, strategy=strategy)
         timings["prompt_assembly"] = time.time() - t0
-        logger.info(f"Prompt length: {len(prompt)} chars")
+        logger.info(f"Prompt assembly took {timings['prompt_assembly']:.2f} seconds | prompt length: {len(prompt)} chars")
 
         # Stage 4: SQL generation
         t0 = time.time()
         raw_sql = self.llm_client.generate(prompt)
         timings["llm_generation"] = time.time() - t0
+        logger.info(f"LLM inference took {timings['llm_generation']:.2f} seconds")
         logger.info(f"Generated SQL: {raw_sql}")
 
         # Stage 5: Validation + execution
@@ -321,6 +373,14 @@ Current question:
             timings["execution"] = time.time() - t0
             
             if exec_result["success"]:
+                row_count = len(exec_result.get("data") or [])
+                if self.history:
+                    self.history.save_interaction(
+                        session_id="server",
+                        user_query=question,
+                        generated_sql=cleaned_sql,
+                        result_summary=f"{row_count} rows returned"
+                    )
                 return {
                     "sql": cleaned_sql,
                     "results": exec_result["data"],
@@ -329,6 +389,13 @@ Current question:
                     "relevant_tables": primary_tables + bridge_tables,
                 }
             else:
+                if self.history:
+                    self.history.save_interaction(
+                        session_id="server",
+                        user_query=question,
+                        generated_sql=cleaned_sql,
+                        result_summary=f"ERROR: {exec_result['error']}"
+                    )
                 return {
                     "sql": cleaned_sql,
                     "results": None,

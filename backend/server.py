@@ -7,8 +7,18 @@ import uvicorn
 import os
 import sys
 import asyncio
+import time
+import logging
 from typing import Optional
 from pathlib import Path
+
+# Setup basic logging
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+    handlers=[logging.StreamHandler()]
+)
+logger = logging.getLogger(__name__)
 
 # Fix import path
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,6 +115,7 @@ def get_schema_graph():
 @app.post("/query", response_model=QueryResponse)
 async def process_query(payload: QueryRequest):
     global ctx
+    start_total = time.time()
     if not payload.question:
         raise HTTPException(status_code=400, detail="No question provided")
         
@@ -113,6 +124,9 @@ async def process_query(payload: QueryRequest):
 
     loop = asyncio.get_event_loop()
     result = await loop.run_in_executor(None, ctx.answer_query, payload.question)
+    
+    total_time = time.time() - start_total
+    logger.info(f"Total request time: {total_time:.2f} seconds")
     
     return QueryResponse(
         success=result.get("error") is None,

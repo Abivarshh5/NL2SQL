@@ -1,10 +1,13 @@
 # backend/agents/llm_client.py
 
 import os
+import time
+import logging
 from typing import Optional
 from abc import ABC, abstractmethod
-import ollama
 import backoff
+
+logger = logging.getLogger(__name__)
 
 class LLMEngine(ABC):
     """Abstract base class for LLM engines."""
@@ -13,6 +16,58 @@ class LLMEngine(ABC):
     def generate(self, prompt: str, system_prompt: Optional[str] = None) -> str:
         """Generate text from a prompt."""
         pass
+
+
+class LlamaCppClient(LLMEngine):
+    """
+    Client for local LLMs via llama-cpp-python.
+    Loads a .gguf model file directly — faster cold start than Ollama.
+    """
+
+    def __init__(
+        self,
+        model_path: str = r"C:\Users\avant\models\qwen2.5-coder-7b-instruct-q5_k_m.gguf",
+        n_ctx: int = 4096,
+        n_gpu_layers: int = 0,   # 0 = CPU only; set > 0 to offload layers to GPU
+        verbose: bool = False,
+    ):
+        from llama_cpp import Llama
+        logger.info(f"Loading llama.cpp model from: {model_path}")
+        t0 = time.time()
+        self.llm = Llama(
+            model_path=model_path,
+            n_ctx=n_ctx,
+            n_gpu_layers=n_gpu_layers,
+            verbose=verbose,
+        )
+        logger.info(f"Model loaded in {time.time() - t0:.2f} seconds")
+        self.model_path = model_path
+
+    def generate(self, prompt: str, system_prompt: Optional[str] = None) -> str:
+        """
+        Generate SQL using llama.cpp in chat-completion mode.
+        """
+        t0 = time.time()
+        messages = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": prompt})
+
+        try:
+            response = self.llm.create_chat_completion(
+                messages=messages,
+                max_tokens=256,
+                temperature=0.0,
+                stop=[";", "\n\n"],
+            )
+            sql = response["choices"][0]["message"]["content"].strip()
+        except Exception as e:
+            logger.error(f"llama.cpp error: {e}")
+            raise e
+
+        took = time.time() - t0
+        logger.info(f"llama.cpp inference took {took:.2f} seconds | prompt tokens: ~{len(prompt)//4}")
+        return sql
 
 
 class OllamaClient(LLMEngine):
@@ -24,43 +79,84 @@ class OllamaClient(LLMEngine):
     def __init__(self, model: str = "qwen2.5-coder:7b-instruct", host: str = "http://localhost:11434"):
         self.model = model
         self.host = host
-        # Ensure the client points to the right host if needed
-        # (ollama python library uses OLLAMA_HOST env var usually, 
-        # but we can set it explicitly if the lib supports client instantiation - 
-        # currently the official lib is a simple wrapper, so we rely on env or default)
-        
+
     @backoff.on_exception(backoff.expo, Exception, max_tries=3)
     def generate(self, prompt: str, system_prompt: Optional[str] = None) -> str:
-        """
-        Generate response using Ollama.
-        """
+        import ollama
+        t0 = time.time()
         try:
             messages = []
             if system_prompt:
                 messages.append({"role": "system", "content": system_prompt})
-            
             messages.append({"role": "user", "content": prompt})
-
             response = ollama.chat(
                 model=self.model,
-                messages=messages
+                messages=messages,
+                options={"num_predict": 256, "temperature": 0.0}
             )
-            
-            return response['message']['content']
-
+            sql = response['message']['content'].strip()
         except Exception as e:
-            # We log or re-raise. Backoff will catch this.
-            print(f"Error calling Ollama: {e}")
+            logger.error(f"Ollama error: {e}")
             raise e
 
+        took = time.time() - t0
+        logger.info(f"Ollama call took {took:.2f} seconds | prompt tokens: ~{len(prompt)//4}")
+        return sql
+
+
+class LlamaServerClient(LLMEngine):
+    """
+    Client for llama.cpp server using the OpenAI-compatible API.
+    Expects llama-server.exe to be running on localhost:8080.
+    """
+
+    def __init__(self, host: str = "http://localhost:8080/v1", model: str = "local-model"):
+        self.host = host
+        self.model = model
+
+    @backoff.on_exception(backoff.expo, Exception, max_tries=3)
+    def generate(self, prompt: str, system_prompt: Optional[str] = None) -> str:
+        from openai import OpenAI
+        
+        client = OpenAI(
+            base_url=self.host,
+            api_key="not-needed"
+        )
+        
+        t0 = time.time()
+        messages = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": prompt})
+        
+        try:
+            response = client.chat.completions.create(
+                model=self.model,
+                messages=messages,
+                temperature=0.0,
+                max_tokens=256,
+                stop=[";", "\n\n"]
+            )
+            sql = response.choices[0].message.content.strip()
+        except Exception as e:
+            logger.error(f"LlamaServer error: {e}")
+            raise e
+
+        took = time.time() - t0
+        logger.info(f"LlamaServer inference took {took:.2f} seconds | prompt tokens: ~{len(prompt)//4}")
+        return sql
 
 
 class LLMFactory:
     """Factory to get the appropriate LLM client."""
-    
+
     @staticmethod
-    def get_client(provider: str = "ollama", **kwargs) -> LLMEngine:
-        if provider == "ollama":
+    def get_client(provider: str = "llama_cpp", **kwargs) -> LLMEngine:
+        if provider == "llama_cpp":
+            return LlamaCppClient(**kwargs)
+        elif provider == "llama_server":
+            return LlamaServerClient(**kwargs)
+        elif provider == "ollama":
             return OllamaClient(**kwargs)
         else:
             raise ValueError(f"Unsupported provider: {provider}")

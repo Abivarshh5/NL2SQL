@@ -1,742 +1,903 @@
 {
   "tables": {
-    "chinook.album": {
+    "main.airlines": {
       "samples": [
         {
-          "AlbumId": 1,
-          "Title": "For Those About To Rock We Salute You"
-        },
-        {
-          "AlbumId": 2,
-          "Title": "Balls to the Wall"
+          "uid": 1
         }
       ],
-      "Title": {
-        "type": "VARCHAR(160) COLLATE \"utf8mb3_general_ci\"",
+      "Airline": {
+        "type": "TEXT",
         "values": [
-          "For Those About To Rock We Salute You",
-          "Balls to the Wall",
-          "Restless and Wild",
-          "Let There Be Rock",
-          "Big Ones",
-          "Jagged Little Pill",
-          "Facelift",
-          "Warner 25 Anos",
-          "Plays Metallica By Four Cellos",
-          "Audioslave",
-          "Out Of Exile",
-          "BackBeat Soundtrack",
-          "The Best Of Billy Cobham",
-          "Alcohol Fueled Brewtality Live! [Disc 1]",
-          "Alcohol Fueled Brewtality Live! [Disc 2]"
-        ]
-      }
-    },
-    "chinook.genre": {
-      "samples": [
-        {
-          "GenreId": 1,
-          "Name": "Rock"
-        },
-        {
-          "GenreId": 2,
-          "Name": "Jazz"
-        }
-      ],
-      "Name": {
-        "type": "VARCHAR(120) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "Rock",
-          "Jazz",
-          "Metal",
-          "Alternative & Punk",
-          "Rock And Roll",
-          "Blues",
-          "Latin",
-          "Reggae",
-          "Pop",
-          "Soundtrack",
-          "Bossa Nova",
-          "Easy Listening",
-          "Heavy Metal",
-          "R&B/Soul",
-          "Electronica/Dance"
-        ]
-      }
-    },
-    "chinook.invoice": {
-      "samples": [
-        {
-          "InvoiceId": 1,
-          "BillingAddress": "Theodor-Heuss-Stra??e 34",
-          "BillingCity": "Stuttgart",
-          "BillingState": null,
-          "BillingCountry": "Germany",
-          "BillingPostalCode": "70174",
-          "Total": "1.98"
-        },
-        {
-          "InvoiceId": 2,
-          "BillingAddress": "Ullev??lsveien 14",
-          "BillingCity": "Oslo",
-          "BillingState": null,
-          "BillingCountry": "Norway",
-          "BillingPostalCode": "0171",
-          "Total": "3.96"
-        }
-      ],
-      "BillingAddress": {
-        "type": "VARCHAR(70) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "Theodor-Heuss-Stra??e 34",
-          "Ullev??lsveien 14",
-          "Gr??trystraat 63",
-          "8210 111 ST NW",
-          "69 Salem Street",
-          "Berger Stra??e 10",
-          "Barbarossastra??e 19",
-          "8, Rue Hanovre",
-          "9, Place Louis Barthou",
-          "3 Chatham Street",
-          "202 Hoxton Street",
-          "1600 Amphitheatre Parkway",
-          "1 Microsoft Way",
-          "1 Infinite Loop",
-          "801 W 4th Street"
+          "Virgin America",
+          "United Airlines",
+          "US Airways",
+          "Southwest Airlines",
+          "Northwest Airlines"
         ]
       },
-      "BillingCity": {
-        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+      "Abbreviation": {
+        "type": "TEXT",
         "values": [
-          "Berlin",
-          "Paris",
-          "London",
-          "Mountain View",
-          "Prague",
-          "S??o Paulo",
-          "Stuttgart",
-          "Oslo",
-          "Brussels",
-          "Edmonton",
-          "Boston",
-          "Frankfurt",
-          "Porto",
-          "Dublin",
-          "Redmond"
+          "Virgin",
+          "USAir",
+          "UAL",
+          "Southwest",
+          "Northwest"
         ]
       },
-      "BillingState": {
-        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+      "Country": {
+        "type": "TEXT",
         "values": [
-          "CA",
-          "SP",
-          "ON",
-          "AB",
-          "MA",
-          "Dublin",
-          "WA",
-          "NV",
-          "WI",
-          "NS",
-          "NSW",
-          "NT",
-          "VV",
-          "RJ",
-          "DF"
-        ]
-      },
-      "BillingCountry": {
-        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "USA",
-          "Canada",
-          "France",
-          "Brazil",
-          "Germany",
-          "United Kingdom",
-          "Portugal",
-          "Czech Republic",
-          "India",
-          "Norway",
-          "Belgium",
-          "Ireland",
-          "Australia",
-          "Chile",
-          "Netherlands"
-        ]
-      },
-      "BillingPostalCode": {
-        "type": "VARCHAR(10) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "70174",
-          "0171",
-          "1000",
-          "T6G 2C7",
-          "2113",
-          "60316",
-          "10779",
-          "75002",
-          "33000",
-          "N1 5LH",
-          "94043-1351",
-          "98052-8300",
-          "95014",
-          "89503",
-          "53703"
+          "USA"
         ]
       }
     },
-    "chinook.invoiceline": {
+    "main.airports": {
       "samples": [
         {
-          "InvoiceLineId": 1,
-          "UnitPrice": "0.99",
-          "Quantity": 1
-        },
-        {
-          "InvoiceLineId": 2,
-          "UnitPrice": "0.99",
-          "Quantity": 1
-        }
-      ]
-    },
-    "chinook.mediatype": {
-      "samples": [
-        {
-          "MediaTypeId": 1,
-          "Name": "MPEG audio file"
-        },
-        {
-          "MediaTypeId": 2,
-          "Name": "Protected AAC audio file"
+          "AirportCode": "APG",
+          "AirportName": "Phillips AAF "
         }
       ],
-      "Name": {
-        "type": "VARCHAR(120) COLLATE \"utf8mb3_general_ci\"",
+      "City": {
+        "type": "TEXT",
         "values": [
-          "MPEG audio file",
-          "Protected AAC audio file",
-          "Protected MPEG-4 video file",
-          "Purchased AAC audio file",
-          "AAC audio file"
-        ]
-      }
-    },
-    "chinook.artist": {
-      "samples": [
-        {
-          "ArtistId": 1,
-          "Name": "AC/DC"
-        },
-        {
-          "ArtistId": 2,
-          "Name": "Accept"
-        }
-      ],
-      "Name": {
-        "type": "VARCHAR(120) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "AC/DC",
-          "Accept",
-          "Aerosmith",
-          "Alanis Morissette",
-          "Alice In Chains",
-          "Ant??nio Carlos Jobim",
-          "Apocalyptica",
-          "Audioslave",
-          "BackBeat",
-          "Billy Cobham",
-          "Black Label Society",
-          "Black Sabbath",
-          "Body Count",
-          "Bruce Dickinson",
-          "Buddy Guy"
-        ]
-      }
-    },
-    "chinook.playlisttrack": {
-      "samples": [
-        {
-          "PlaylistId": 1,
-          "TrackId": 1
-        },
-        {
-          "PlaylistId": 1,
-          "TrackId": 2
-        }
-      ]
-    },
-    "chinook.playlist": {
-      "samples": [
-        {
-          "PlaylistId": 1,
-          "Name": "Music"
-        },
-        {
-          "PlaylistId": 2,
-          "Name": "Movies"
-        }
-      ],
-      "Name": {
-        "type": "VARCHAR(120) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "Music",
-          "Movies",
-          "TV Shows",
-          "Audiobooks",
-          "90???s Music",
-          "Music Videos",
-          "Brazilian Music",
-          "Classical",
-          "Classical 101 - Deep Cuts",
-          "Classical 101 - Next Steps",
-          "Classical 101 - The Basics",
-          "Grunge",
-          "Heavy Metal Classic",
-          "On-The-Go 1"
-        ]
-      }
-    },
-    "chinook.track": {
-      "samples": [
-        {
-          "TrackId": 1,
-          "Name": "For Those About To Rock (We Salute You)",
-          "Composer": "Angus Young, Malcolm Young, Brian Johnson",
-          "Milliseconds": 343719,
-          "Bytes": 11170334,
-          "UnitPrice": "0.99"
-        },
-        {
-          "TrackId": 2,
-          "Name": "Balls to the Wall",
-          "Composer": "U. Dirkschneider, W. Hoffmann, H. Frank, P. Baltes, S. Kaufmann, G. Hoffmann",
-          "Milliseconds": 342562,
-          "Bytes": 5510424,
-          "UnitPrice": "0.99"
-        }
-      ],
-      "Name": {
-        "type": "VARCHAR(200) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "Iron Maiden",
-          "The Number Of The Beast",
-          "Hallowed Be Thy Name",
-          "The Trooper",
-          "Wrathchild",
-          "2 Minutes To Midnight",
-          "The Evil That Men Do",
-          "Dazed and Confused",
-          "Run To The Hills",
-          "Sanctuary",
-          "Running Free",
-          "Fear Of The Dark",
-          "Snowblind",
-          "Smoke On The Water",
-          "Believe"
+          "Albany ",
+          "Athens ",
+          "Anchorage ",
+          "Ardmore ",
+          "Anniston "
         ]
       },
-      "Composer": {
-        "type": "VARCHAR(220) COLLATE \"utf8mb3_general_ci\"",
+      "AirportName": {
+        "type": "TEXT",
         "values": [
-          "Steve Harris",
-          "U2",
-          "Jagger/Richards",
-          "Billy Corgan",
-          "Kurt Cobain",
-          "Bill Berry-Peter Buck-Mike Mills-Michael Stipe",
-          "The Tea Party",
-          "Miles Davis",
-          "Chris Cornell",
-          "Gilberto Gil",
-          "Chico Science",
-          "Tit??s",
-          "Billie Joe Armstrong -Words Green Day -Music",
-          "Renato Russo",
-          "J.C. Fogerty"
+          "Municipal ",
+          "Zahns ",
+          "Virginia Highlands ",
+          "USN Heliport ",
+          "US Army Heliport "
+        ]
+      },
+      "Country": {
+        "type": "TEXT",
+        "values": [
+          "United States "
+        ]
+      },
+      "CountryAbbrev": {
+        "type": "TEXT",
+        "values": [
+          "US",
+          "US "
         ]
       }
     },
-    "chinook.employee": {
+    "main.flights": {
       "samples": [
         {
-          "EmployeeId": 1,
-          "LastName": "Adams",
-          "FirstName": "Andrew",
-          "Title": "General Manager",
-          "ReportsTo": null,
-          "Address": "11120 Jasper Ave NW",
-          "City": "Edmonton",
-          "State": "AB"
-        },
-        {
-          "EmployeeId": 2,
-          "LastName": "Edwards",
-          "FirstName": "Nancy",
-          "Title": "Sales Manager",
-          "ReportsTo": 1,
-          "Address": "825 8 Ave SW",
-          "City": "Calgary",
-          "State": "AB"
+          "Airline": 1,
+          "FlightNo": 28
         }
       ],
-      "LastName": {
-        "type": "VARCHAR(20) COLLATE \"utf8mb3_general_ci\"",
+      "SourceAirport": {
+        "type": "TEXT",
         "values": [
-          "Adams",
-          "Edwards",
-          "Peacock",
-          "Park",
-          "Johnson",
-          "Mitchell",
-          "King",
-          "Callahan"
+          " AXG",
+          " AAF",
+          " CAK",
+          " ASY",
+          " ARB"
         ]
       },
-      "FirstName": {
-        "type": "VARCHAR(20) COLLATE \"utf8mb3_general_ci\"",
+      "DestAirport": {
+        "type": "TEXT",
         "values": [
-          "Andrew",
-          "Nancy",
-          "Jane",
-          "Margaret",
-          "Steve",
+          " AXG",
+          " AAF",
+          " CAK",
+          " ASY",
+          " ARB"
+        ]
+      }
+    },
+    "main.Has_Pet": {
+      "samples": []
+    },
+    "main.Pets": {
+      "samples": [
+        {
+          "PetID": 2001,
+          "PetType": "cat",
+          "pet_age": 3
+        }
+      ],
+      "PetType": {
+        "type": "VARCHAR(20)",
+        "values": [
+          "dog",
+          "cat"
+        ]
+      }
+    },
+    "main.Student": {
+      "samples": [
+        {
+          "StuID": 1001,
+          "LName": "Smith",
+          "Fname": "Linda",
+          "Age": 18,
+          "Sex": "F",
+          "Major": 600,
+          "Advisor": 1121,
+          "city_code": "BAL"
+        }
+      ],
+      "LName": {
+        "type": "VARCHAR(12)",
+        "values": [
+          "Smith",
+          "Pang",
+          "Lee",
+          "Woods",
+          "Wilson"
+        ]
+      },
+      "Fname": {
+        "type": "VARCHAR(12)",
+        "values": [
+          "Eric",
+          "Sarah",
+          "Paul",
           "Michael",
-          "Robert",
-          "Laura"
+          "Mark"
         ]
       },
-      "Title": {
-        "type": "VARCHAR(30) COLLATE \"utf8mb3_general_ci\"",
+      "Sex": {
+        "type": "VARCHAR(1)",
         "values": [
-          "Sales Support Agent",
-          "IT Staff",
-          "General Manager",
-          "Sales Manager",
-          "IT Manager"
+          "M",
+          "F"
         ]
       },
-      "Address": {
-        "type": "VARCHAR(70) COLLATE \"utf8mb3_general_ci\"",
+      "city_code": {
+        "type": "VARCHAR(3)",
         "values": [
-          "11120 Jasper Ave NW",
-          "825 8 Ave SW",
-          "1111 6 Ave SW",
-          "683 10 Street SW",
-          "7727B 41 Ave",
-          "5827 Bowness Road NW",
-          "590 Columbia Boulevard West",
-          "923 7 ST NW"
-        ]
-      },
-      "City": {
-        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "Calgary",
-          "Lethbridge",
-          "Edmonton"
-        ]
-      },
-      "State": {
-        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "AB"
-        ]
-      },
-      "Country": {
-        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "Canada"
-        ]
-      },
-      "PostalCode": {
-        "type": "VARCHAR(10) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "T5K 2N1",
-          "T2P 2T3",
-          "T2P 5M5",
-          "T2P 5G3",
-          "T3B 1Y7",
-          "T3B 0C5",
-          "T1K 5N8",
-          "T1H 1Y8"
-        ]
-      },
-      "Phone": {
-        "type": "VARCHAR(24) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "+1 (403) 262-3443",
-          "+1 (780) 428-9482",
-          "+1 (403) 263-4423",
-          "1 (780) 836-9987",
-          "+1 (403) 246-9887",
-          "+1 (403) 456-9986",
-          "+1 (403) 467-3351"
-        ]
-      },
-      "Fax": {
-        "type": "VARCHAR(24) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "+1 (780) 428-3457",
-          "+1 (403) 262-3322",
-          "+1 (403) 262-6712",
-          "+1 (403) 263-4289",
-          "1 (780) 836-9543",
-          "+1 (403) 246-9899",
-          "+1 (403) 456-8485",
-          "+1 (403) 467-8772"
-        ]
-      },
-      "Email": {
-        "type": "VARCHAR(60) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "andrew@chinookcorp.com",
-          "nancy@chinookcorp.com",
-          "jane@chinookcorp.com",
-          "margaret@chinookcorp.com",
-          "steve@chinookcorp.com",
-          "michael@chinookcorp.com",
-          "robert@chinookcorp.com",
-          "laura@chinookcorp.com"
+          "PIT",
+          "BAL",
+          "WAS",
+          "PHL",
+          "NYC"
         ]
       }
     },
-    "chinook.customer": {
+    "main.Courses": {
       "samples": [
         {
-          "CustomerId": 1,
-          "FirstName": "Lu??s",
-          "LastName": "Gon??alves",
-          "Company": "Embraer - Empresa Brasileira de Aeron??utica S.A.",
-          "Address": "Av. Brigadeiro Faria Lima, 2170",
-          "City": "S??o Jos?? dos Campos",
-          "State": "SP",
-          "Country": "Brazil"
-        },
-        {
-          "CustomerId": 2,
-          "FirstName": "Leonie",
-          "LastName": "K??hler",
-          "Company": null,
-          "Address": "Theodor-Heuss-Stra??e 34",
-          "City": "Stuttgart",
-          "State": null,
-          "Country": "Germany"
+          "course_id": 1,
+          "course_name": "ds",
+          "course_description": "p",
+          "other_details": null
         }
       ],
-      "FirstName": {
-        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+      "course_name": {
+        "type": "VARCHAR(255)",
         "values": [
-          "Mark",
-          "Frank",
-          "Lu??s",
-          "Leonie",
-          "Fran??ois",
-          "Bj??rn",
-          "Franti??ek",
-          "Helena",
-          "Astrid",
-          "Daan",
-          "Kara",
-          "Eduardo",
-          "Alexandre",
-          "Roberto",
-          "Fernanda"
+          "rs",
+          "pl",
+          "os",
+          "oop",
+          "nlp"
         ]
       },
-      "LastName": {
-        "type": "VARCHAR(20) COLLATE \"utf8mb3_general_ci\"",
+      "course_description": {
+        "type": "VARCHAR(255)",
         "values": [
-          "Gon??alves",
-          "K??hler",
-          "Tremblay",
-          "Hansen",
-          "Wichterlov??",
-          "Hol??",
-          "Gruber",
-          "Peeters",
-          "Nielsen",
-          "Martins",
-          "Rocha",
-          "Almeida",
-          "Ramos",
-          "Philips",
-          "Peterson"
+          "q",
+          "v",
+          "p",
+          "l",
+          "w"
+        ]
+      }
+    },
+    "main.Departments": {
+      "samples": [
+        {
+          "department_id": 1,
+          "department_name": "computer science",
+          "department_description": "error",
+          "other_details": null
+        }
+      ],
+      "department_name": {
+        "type": "VARCHAR(255)",
+        "values": [
+          "statistics",
+          "medical",
+          "math",
+          "management",
+          "linguistic"
         ]
       },
-      "Company": {
-        "type": "VARCHAR(80) COLLATE \"utf8mb3_general_ci\"",
+      "department_description": {
+        "type": "VARCHAR(255)",
         "values": [
-          "Embraer - Empresa Brasileira de Aeron??utica S.A.",
-          "JetBrains s.r.o.",
-          "Woodstock Discos",
-          "Banco do Brasil S.A.",
-          "Riotur",
-          "Telus",
-          "Rogers Canada",
-          "Google Inc.",
-          "Microsoft Corporation",
-          "Apple Inc."
+          "nihil",
+          "consequatur",
+          "nostrum",
+          "non",
+          "nisi"
+        ]
+      }
+    },
+    "main.Degree_Programs": {
+      "samples": [
+        {
+          "degree_program_id": 1,
+          "degree_summary_name": "Master",
+          "degree_summary_description": "architecto",
+          "other_details": null
+        }
+      ],
+      "degree_summary_name": {
+        "type": "VARCHAR(255)",
+        "values": [
+          "Bachelor",
+          "Master",
+          "PHD"
         ]
       },
-      "Address": {
-        "type": "VARCHAR(70) COLLATE \"utf8mb3_general_ci\"",
+      "degree_summary_description": {
+        "type": "VARCHAR(255)",
         "values": [
-          "Av. Brigadeiro Faria Lima, 2170",
-          "Theodor-Heuss-Stra??e 34",
-          "1498 rue B??langer",
-          "Ullev??lsveien 14",
-          "Klanova 9/506",
-          "Rilsk?? 3174/6",
-          "Rotenturmstra??e 4, 1010 Innere Stadt",
-          "Gr??trystraat 63",
-          "S??nder Boulevard 51",
-          "Rua Dr. Falc??o Filho, 155",
-          "Av. Paulista, 2022",
-          "Pra??a Pio X, 119",
-          "Qe 7 Bloco G",
-          "8210 111 ST NW",
-          "700 W Pender Street"
+          "aut",
+          "voluptas",
+          "unde",
+          "qui",
+          "quam"
+        ]
+      }
+    },
+    "main.Sections": {
+      "samples": [
+        {
+          "section_id": 1,
+          "section_name": "a",
+          "section_description": "non",
+          "other_details": null
+        }
+      ],
+      "section_name": {
+        "type": "VARCHAR(255)",
+        "values": [
+          "y",
+          "u",
+          "p",
+          "o",
+          "l"
+        ]
+      },
+      "section_description": {
+        "type": "VARCHAR(255)",
+        "values": [
+          "qui",
+          "et",
+          "voluptatem",
+          "voluptas",
+          "reprehenderit"
+        ]
+      }
+    },
+    "main.Student_Enrolment_Courses": {
+      "samples": [
+        {
+          "student_course_id": 0
+        }
+      ]
+    },
+    "main.Semesters": {
+      "samples": [
+        {
+          "semester_id": 1,
+          "semester_name": "spring 2010",
+          "semester_description": "x",
+          "other_details": null
+        }
+      ],
+      "semester_name": {
+        "type": "VARCHAR(255)",
+        "values": [
+          "spring 2018",
+          "winter 2018",
+          "winter 2010",
+          "summer 2010",
+          "spring 2019"
+        ]
+      },
+      "semester_description": {
+        "type": "VARCHAR(255)",
+        "values": [
+          "x",
+          "g",
+          "c",
+          "y",
+          "w"
+        ]
+      }
+    },
+    "main.Transcript_Contents": {
+      "samples": []
+    },
+    "main.Addresses": {
+      "samples": [
+        {
+          "address_id": 1,
+          "line_1": "2294 Grant Square Apt. 235",
+          "line_2": "Apt. 370",
+          "line_3": null,
+          "city": "Port Chelsea",
+          "zip_postcode": "148",
+          "state_province_county": "Virginia",
+          "country": "Iceland"
+        }
+      ],
+      "line_1": {
+        "type": "VARCHAR(255)",
+        "values": [
+          "979 Haag Shores Suite 656",
+          "9283 Schulist Falls Apt. 037",
+          "858 Peggie Bypass Suite 212",
+          "74046 Metz Walk Apt. 113",
+          "7081 Eda Center"
+        ]
+      },
+      "line_2": {
+        "type": "VARCHAR(255)",
+        "values": [
+          "Suite 865",
+          "Suite 830",
+          "Suite 703",
+          "Suite 674",
+          "Suite 383"
+        ]
+      },
+      "city": {
+        "type": "VARCHAR(255)",
+        "values": [
+          "South Palma",
+          "Rutherfordtown",
+          "Prohaskafort",
+          "Port Oceane",
+          "Port Evanston"
+        ]
+      },
+      "zip_postcode": {
+        "type": "VARCHAR(20)",
+        "values": [
+          "943",
+          "902",
+          "895",
+          "847",
+          "839"
+        ]
+      },
+      "state_province_county": {
+        "type": "VARCHAR(255)",
+        "values": [
+          "Kentucky",
+          "Wyoming",
+          "WestVirginia",
+          "Washington",
+          "Virginia"
+        ]
+      },
+      "country": {
+        "type": "VARCHAR(255)",
+        "values": [
+          "Saudi Arabia",
+          "Samoa",
+          "Norfolk Island",
+          "New Caledonia",
+          "Lesotho"
+        ]
+      }
+    },
+    "main.Student_Enrolment": {
+      "samples": [
+        {
+          "student_enrolment_id": 1,
+          "other_details": null
+        }
+      ]
+    },
+    "main.Transcripts": {
+      "samples": [
+        {
+          "transcript_id": 1,
+          "other_details": null
+        }
+      ]
+    },
+    "main.Students": {
+      "samples": [
+        {
+          "student_id": 1,
+          "first_name": "Timmothy",
+          "last_name": "Ward",
+          "cell_mobile_number": "(096)889-8954x524",
+          "email_address": "erwin.zboncak@example.com",
+          "ssn": "965",
+          "other_student_details": "quia"
+        }
+      ],
+      "first_name": {
+        "type": "VARCHAR(80)",
+        "values": [
+          "Warren",
+          "Timmothy",
+          "Stanford",
+          "Reva",
+          "Orrin"
+        ]
+      },
+      "last_name": {
+        "type": "VARCHAR(40)",
+        "values": [
+          "Weimann",
+          "Ward",
+          "Schuppe",
+          "Rogahn",
+          "Rempel"
+        ]
+      },
+      "cell_mobile_number": {
+        "type": "VARCHAR(40)",
+        "values": [
+          "877.549.9067x8723",
+          "677.401.9382",
+          "436.613.7683",
+          "171-642-5684",
+          "1-879-796-8987x164"
+        ]
+      },
+      "email_address": {
+        "type": "VARCHAR(40)",
+        "values": [
+          "swift.kolby@example.com",
+          "skassulke@example.net",
+          "qo'kon@example.com",
+          "nya.lesch@example.net",
+          "nbruen@example.org"
+        ]
+      },
+      "ssn": {
+        "type": "VARCHAR(40)",
+        "values": [
+          "965",
+          "68095",
+          "668",
+          "6274274",
+          "494"
+        ]
+      },
+      "other_student_details": {
+        "type": "VARCHAR(255)",
+        "values": [
+          "omnis",
+          "voluptatem",
+          "rerum",
+          "quia",
+          "qui"
+        ]
+      }
+    },
+    "main.death": {
+      "samples": [
+        {
+          "id": 1,
+          "killed": 8,
+          "injured": 0
+        }
+      ],
+      "note": {
+        "type": "TEXT",
+        "values": [
+          "Dantewada, Chhattisgarh",
+          "WestMidnapore, West Bengal",
+          "Sundargarh, Odisha",
+          "Kanker, Chhattisgarh",
+          "Gajapati, Odisha"
+        ]
+      }
+    },
+    "main.battle": {
+      "samples": [
+        {
+          "id": 1,
+          "name": "Battle of Adrianople"
+        }
+      ],
+      "name": {
+        "type": "TEXT",
+        "values": [
+          "Siege of Constantinople",
+          "Battle of Serres",
+          "Battle of Rusion",
+          "Battle of Rodosto",
+          "Battle of Philippopolis"
+        ]
+      },
+      "bulgarian_commander": {
+        "type": "TEXT",
+        "values": [
+          "Kaloyan",
+          "Boril",
+          "Unknown",
+          "Ivan Asen II"
+        ]
+      },
+      "latin_commander": {
+        "type": "TEXT",
+        "values": [
+          "Unknown",
+          "Henry I",
+          "Thierry de Termond",
+          "John of Brienne",
+          "Boniface of Montferrat"
+        ]
+      },
+      "result": {
+        "type": "TEXT",
+        "values": [
+          "Bulgarian victory",
+          "Two Year Truce",
+          "Latin victory"
+        ]
+      }
+    },
+    "main.ship": {
+      "samples": [
+        {
+          "lost_in_battle": 8,
+          "id": 1,
+          "name": "Lettice",
+          "ship_type": "Brig"
+        }
+      ],
+      "name": {
+        "type": "TEXT",
+        "values": [
+          "Three Brothers",
+          "Mary",
+          "Lettice",
+          "HMS Avon",
+          "HMS Atalanta"
+        ]
+      },
+      "tonnage": {
+        "type": "TEXT",
+        "values": [
+          "t",
+          "391",
+          "225"
+        ]
+      },
+      "ship_type": {
+        "type": "TEXT",
+        "values": [
+          "Brig",
+          "8 gun Brig",
+          "18-gun Brig"
+        ]
+      },
+      "location": {
+        "type": "TEXT",
+        "values": [
+          "English Channel",
+          "SW Approaches",
+          "Mid-Atlantic"
+        ]
+      },
+      "disposition_of_ship": {
+        "type": "TEXT",
+        "values": [
+          "Captured",
+          "Wrecked",
+          "Scuttled",
+          "Sank"
+        ]
+      }
+    },
+    "main.evaluation": {
+      "samples": [
+        {
+          "Employee_ID": "1",
+          "Year_awarded": "2011"
+        }
+      ]
+    },
+    "main.hiring": {
+      "samples": [
+        {
+          "Employee_ID": 1
+        }
+      ],
+      "Start_from": {
+        "type": "TEXT",
+        "values": [
+          "2013",
+          "2012",
+          "2011",
+          "2010",
+          "2009"
+        ]
+      }
+    },
+    "main.employee": {
+      "samples": [
+        {
+          "Employee_ID": 1,
+          "Name": "George Chuter",
+          "Age": 23
+        }
+      ],
+      "Name": {
+        "type": "TEXT",
+        "values": [
+          "Tim Payne",
+          "Steve Borthwick",
+          "Phil Vickery",
+          "Matt Stevens",
+          "Mark Regan"
         ]
       },
       "City": {
-        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+        "type": "TEXT",
         "values": [
-          "Prague",
-          "S??o Paulo",
-          "London",
-          "Mountain View",
-          "Paris",
-          "Berlin",
-          "S??o Jos?? dos Campos",
-          "Stuttgart",
-          "Bangalore",
-          "Oslo",
-          "Vienne",
-          "Brussels",
-          "Copenhagen",
-          "Bras??lia",
-          "Edmonton"
+          "Bristol",
+          "Bath",
+          "Wasps",
+          "Sale",
+          "Leicester"
+        ]
+      }
+    },
+    "main.shop": {
+      "samples": [
+        {
+          "Shop_ID": 1,
+          "Name": "FC Haka",
+          "Number_products": 3516,
+          "Manager_name": "Olli Huttunen"
+        }
+      ],
+      "Name": {
+        "type": "TEXT",
+        "values": [
+          "KuPS",
+          "IFK Mariehamn",
+          "HJK",
+          "FF Jaro",
+          "FC Lahti"
         ]
       },
-      "State": {
-        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+      "Location": {
+        "type": "TEXT",
         "values": [
-          "SP",
-          "CA",
-          "ON",
-          "QC",
-          "RJ",
-          "DF",
-          "AB",
-          "BC",
-          "WA",
-          "NY",
-          "NV",
-          "FL",
-          "MA",
-          "IL",
-          "WI"
+          "Valkeakoski",
+          "Turku",
+          "Mariehamn",
+          "Lahti",
+          "Kuopio"
+        ]
+      },
+      "District": {
+        "type": "TEXT",
+        "values": [
+          "Wikl\u00f6f Holding Arena",
+          "Veritas Stadion",
+          "Tehtaan kentt\u00e4",
+          "Tapiolan Urheilupuisto",
+          "Magnum Areena"
+        ]
+      },
+      "Manager_name": {
+        "type": "TEXT",
+        "values": [
+          "Tommi Kautonen",
+          "Pekka Lyyski",
+          "Olli Huttunen",
+          "Mika Lehkosuo",
+          "Mika Laurikainen"
+        ]
+      }
+    },
+    "main.car_makers": {
+      "samples": [
+        {
+          "Id": 1,
+          "FullName": "American Motor Company"
+        }
+      ],
+      "Maker": {
+        "type": "TEXT",
+        "values": [
+          "volvo",
+          "volkswagen",
+          "triumph",
+          "toyota",
+          "subaru"
+        ]
+      },
+      "FullName": {
+        "type": "TEXT",
+        "values": [
+          "Volvo",
+          "Volkswagen",
+          "Triumph",
+          "Toyota",
+          "Subaru"
         ]
       },
       "Country": {
-        "type": "VARCHAR(40) COLLATE \"utf8mb3_general_ci\"",
+        "type": "TEXT",
         "values": [
-          "USA",
-          "Canada",
-          "Brazil",
-          "France",
-          "Germany",
-          "United Kingdom",
-          "Czech Republic",
-          "Portugal",
-          "India",
-          "Norway",
-          "Austria",
-          "Belgium",
-          "Denmark",
-          "Finland",
-          "Hungary"
-        ]
-      },
-      "PostalCode": {
-        "type": "VARCHAR(10) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "12227-000",
-          "70174",
-          "H2G 1A7",
-          "0171",
-          "14700",
-          "14300",
-          "1010",
-          "1000",
-          "1720",
-          "01007-010",
-          "01310-200",
-          "20040-020",
-          "71020-677",
-          "T6G 2C7",
-          "V6C 1G8"
-        ]
-      },
-      "Phone": {
-        "type": "VARCHAR(24) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "+55 (12) 3923-5555",
-          "+49 0711 2842222",
-          "+1 (514) 721-4711",
-          "+47 22 44 22 22",
-          "+420 2 4172 5555",
-          "+420 2 4177 0449",
-          "+43 01 5134505",
-          "+32 02 219 03 03",
-          "+453 3331 9991",
-          "+55 (11) 3033-5446",
-          "+55 (11) 3055-3278",
-          "+55 (21) 2271-7000",
-          "+55 (61) 3363-5547",
-          "+1 (780) 434-4554",
-          "+1 (604) 688-2255"
-        ]
-      },
-      "Fax": {
-        "type": "VARCHAR(24) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "+55 (12) 3923-5566",
-          "+420 2 4172 5555",
-          "+55 (11) 3033-4564",
-          "+55 (11) 3055-8131",
-          "+55 (21) 2271-7070",
-          "+55 (61) 3363-7855",
-          "+1 (780) 434-5565",
-          "+1 (604) 688-8756",
-          "+1 (650) 253-0000",
-          "+1 (425) 882-8081",
-          "+1 (212) 221-4679",
-          "+1 (408) 996-1011"
-        ]
-      },
-      "Email": {
-        "type": "VARCHAR(60) COLLATE \"utf8mb3_general_ci\"",
-        "values": [
-          "luisg@embraer.com.br",
-          "leonekohler@surfeu.de",
-          "ftremblay@gmail.com",
-          "bjorn.hansen@yahoo.no",
-          "frantisekw@jetbrains.com",
-          "hholy@gmail.com",
-          "astrid.gruber@apple.at",
-          "daan_peeters@apple.be",
-          "kara.nielsen@jubii.dk",
-          "eduardo@woodstock.com.br",
-          "alero@uol.com.br",
-          "roberto.almeida@riotur.gov.br",
-          "fernadaramos4@uol.com.br",
-          "mphilips12@shaw.ca",
-          "jenniferp@rogers.ca"
+          "4",
+          "2",
+          "1",
+          "3",
+          "8"
         ]
       }
+    },
+    "main.countries": {
+      "samples": [
+        {
+          "CountryId": 1,
+          "CountryName": "usa",
+          "Continent": 1
+        }
+      ],
+      "CountryName": {
+        "type": "TEXT",
+        "values": [
+          "usa",
+          "uk",
+          "sweden",
+          "russia",
+          "nigeria"
+        ]
+      }
+    },
+    "main.car_names": {
+      "samples": [
+        {
+          "MakeId": 1
+        }
+      ],
+      "Model": {
+        "type": "TEXT",
+        "values": [
+          "ford",
+          "chevrolet",
+          "plymouth",
+          "amc",
+          "dodge"
+        ]
+      },
+      "Make": {
+        "type": "TEXT",
+        "values": [
+          "ford pinto",
+          "toyota corolla",
+          "ford maverick",
+          "amc matador",
+          "toyota corona"
+        ]
+      }
+    },
+    "main.cars_data": {
+      "samples": [
+        {
+          "Id": 1,
+          "Cylinders": 8,
+          "Weight": 3504,
+          "Year": 1970
+        }
+      ],
+      "MPG": {
+        "type": "TEXT",
+        "values": [
+          "13",
+          "14",
+          "18",
+          "15",
+          "26"
+        ]
+      },
+      "Horsepower": {
+        "type": "TEXT",
+        "values": [
+          "150",
+          "90",
+          "88",
+          "110",
+          "100"
+        ]
+      }
+    },
+    "main.continents": {
+      "samples": [
+        {
+          "ContId": 1
+        }
+      ],
+      "Continent": {
+        "type": "TEXT",
+        "values": [
+          "europe",
+          "australia",
+          "asia",
+          "america",
+          "africa"
+        ]
+      }
+    },
+    "main.model_list": {
+      "samples": [
+        {
+          "ModelId": 1,
+          "Maker": 1
+        }
+      ],
+      "Model": {
+        "type": "TEXT",
+        "values": [
+          "amc",
+          "audi",
+          "bmw",
+          "buick",
+          "cadillac"
+        ]
+      }
+    },
+    "main.Highschooler": {
+      "samples": [
+        {
+          "ID": 1510,
+          "name": "Jordan",
+          "grade": 9
+        }
+      ],
+      "name": {
+        "type": "TEXT",
+        "values": [
+          "Jordan",
+          "Gabriel",
+          "Tiffany",
+          "Logan",
+          "Kyle"
+        ]
+      }
+    },
+    "main.Likes": {
+      "samples": [
+        {
+          "student_id": 1689,
+          "liked_id": 1709
+        }
+      ]
+    },
+    "main.Friend": {
+      "samples": [
+        {
+          "student_id": 1510,
+          "friend_id": 1381
+        }
+      ]
     }
   },
-  "last_updated": "2026-03-06T20:42:25.023281"
+  "last_updated": "2026-03-10T22:17:05.201891"
 }

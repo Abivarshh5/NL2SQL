@@ -1,0 +1,20 @@
+no,question,gold_sql,pred_sql,correct,time_sec,db_id,error
+1,Give the code of the airport with the least flights.,SELECT T1.AirportCode FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport OR T1.AirportCode  =  T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) LIMIT 1,"SELECT a.AirportName, a.City, a.Country, a.CountryAbbrev, COUNT(f.FlightNo) AS FlightCount
+FROM main.airports a
+LEFT JOIN main.flights f ON a.AirportCode = f.SourceAirport
+GROUP BY a.AirportName, a.City, a.Country, a.CountryAbbrev
+ORDER BY FlightCount ASC
+LIMIT 1",False,147.98,flight_2,
+2,Find number of pets owned by students who are older than 20.,SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20,"SELECT COUNT(main.Pets.PetID)
+FROM main.Has_Pet
+JOIN main.Pets ON main.Has_Pet.PetID = main.Pets.PetID
+JOIN main.Student ON main.Has_Pet.StuID = main.Student.StuID
+WHERE main.Student.Age > 20",True,101.91,pets_1,
+3,"On average, when were the transcripts printed?",SELECT avg(transcript_date) FROM Transcripts,"SELECT AVG(transcript_date) AS average_transcript_date
+FROM main.Transcripts
+LIMIT 100",True,63.19,student_transcripts_tracking,
+4,What are the distinct battle names which are between bulgarian commander 'Kaloyan' and latin commander 'Baldwin I'?,SELECT name FROM battle WHERE bulgarian_commander  =  'Kaloyan' AND latin_commander  =  'Baldwin I',"SELECT DISTINCT name
+FROM main.battle
+WHERE bulgarian_commander = 'Kaloyan'
+  AND latin_commander = 'Baldwin I'
+LIMIT 100",True,77.96,battle_death,

@@ -86,7 +86,7 @@ class DataSampler:
             
         return False
 
-    def _get_distinct_values(self, table_name: str, col_name: str, limit: int = 15) -> list:
+    def _get_distinct_values(self, table_name: str, col_name: str, limit: int = 5) -> list:
         """Tier 2: Run GROUP BY to get top frequent values."""
         # Determine dialect quote char
         q = '"'
@@ -122,7 +122,7 @@ class DataSampler:
             logger.debug(f"Tier 2 sampling failed for {table_name}.{col_name}: {e}")
             return []
 
-    def _get_semantic_row_samples(self, table_name: str, table_meta: dict, limit: int = 2) -> list[dict]:
+    def _get_semantic_row_samples(self, table_name: str, table_meta: dict, limit: int = 1) -> list[dict]:
         """Tier 3: Pull rows using only semantic columns."""
         semantic_cols = []
         skip_patterns = ["id", "_id", "date", "modified", "created", "rowguid", "_guid", "password"]

@@ -1,0 +1,63 @@
+no,question,gold_sql,pred_sql,correct,time_sec,db_id,error
+1,Give the code of the airport with the least flights.,SELECT T1.AirportCode FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport OR T1.AirportCode  =  T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) LIMIT 1,"SELECT a.AirportName, a.City, a.Country, a.CountryAbbrev, COUNT(f.FlightNo) AS FlightCount
+FROM main.airports a
+LEFT JOIN main.flights f ON a.AirportCode = f.SourceAirport
+GROUP BY a.AirportName, a.City, a.Country, a.CountryAbbrev
+ORDER BY FlightCount ASC
+LIMIT 1",False,27.93,flight_2,
+2,How many flights arriving in Aberdeen city?,"SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.DestAirport  =  T2.AirportCode WHERE T2.City  =  ""Aberdeen""","SELECT COUNT(*) 
+FROM main.flights f
+JOIN main.airports a ON f.DestAirport = a.AirportCode
+WHERE a.City = 'Aberdeen'",True,45.32,flight_2,
+3,Find number of pets owned by students who are older than 20.,SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20,"SELECT COUNT(main.Pets.PetID)
+FROM main.Has_Pet
+JOIN main.Pets ON main.Has_Pet.PetID = main.Pets.PetID
+JOIN main.Student ON main.Has_Pet.StuID = main.Student.StuID
+WHERE main.Student.Age > 20",True,17.79,pets_1,
+4,Find the first name and age of students who have a dog but do not have a cat as a pet.,"SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' AND T1.stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')","SELECT s.Fname, s.Age
+FROM main.Student s
+JOIN main.Has_Pet hp ON s.StuID = hp.StuID
+JOIN main.Pets p ON hp.PetID = p.PetID
+WHERE p.PetType = 'dog'
+AND NOT EXISTS (
+    SELECT 1
+    FROM main.Has_Pet hp2
+    JOIN main.Pets p2 ON hp2.PetID = p2.PetID
+    WHERE hp2.StuID = s.StuID
+    AND p2.PetType = 'cat'
+)
+LIMIT 100",True,61.89,pets_1,
+5,"On average, when were the transcripts printed?",SELECT avg(transcript_date) FROM Transcripts,"SELECT AVG(transcript_date) AS average_transcript_date
+FROM main.Transcripts
+LIMIT 100",True,72.26,student_transcripts_tracking,
+6,What are the distinct battle names which are between bulgarian commander 'Kaloyan' and latin commander 'Baldwin I'?,SELECT name FROM battle WHERE bulgarian_commander  =  'Kaloyan' AND latin_commander  =  'Baldwin I',"SELECT DISTINCT b.name
+FROM main.battle b
+WHERE b.bulgarian_commander = 'Kaloyan'
+  AND b.latin_commander = 'Baldwin I'
+LIMIT 100",True,68.12,battle_death,
+7,Find the name of the shops that do not hire any employee.,SELECT name FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM hiring),"SELECT Name 
+FROM main.shop 
+WHERE NOT EXISTS (
+    SELECT 1 
+    FROM main.hiring 
+    WHERE main.hiring.Shop_ID = main.shop.Shop_ID
+)
+LIMIT 100",True,96.12,employee_hire_evaluation,
+8,What are the ids and names of all countries that either have more than 3 car makers or produce fiats?,"SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId  =  T2.Country GROUP BY T1.countryId HAVING count(*)  >  3 UNION SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId  =  T2.Country JOIN MODEL_LIST AS T3 ON T2.Id  =  T3.Maker WHERE T3.Model  =  'fiat';","SELECT c.CountryId, c.CountryName
+FROM main.countries c
+WHERE EXISTS (
+    SELECT 1
+    FROM main.car_makers cm
+    WHERE cm.Country = c.CountryId
+    GROUP BY cm.Country
+    HAVING COUNT(cm.Id) > 3
+)
+OR EXISTS (
+    SELECT 1
+    FROM main.car_names cn
+    JOIN main.model_list ml ON cn.Model = ml.Model
+    WHERE ml.Maker = 5 AND cn.Make = 'fiat'
+)",False,158.72,car_1,
+9,Show the names and grades of each high schooler.,"SELECT name ,  grade FROM Highschooler","SELECT name, grade 
+FROM main.Highschooler
+LIMIT 100",True,36.15,network_1,

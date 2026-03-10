@@ -1,302 +1,88 @@
 {
     "nodes": [
         {
-            "id": "chinook.album",
+            "id": "main.Friend",
             "node_type": "table",
             "columns": [
-                "AlbumId",
-                "Title",
-                "ArtistId"
+                "student_id",
+                "friend_id"
             ],
             "primary_keys": [
-                "AlbumId"
+                "student_id",
+                "friend_id"
             ]
         },
         {
-            "id": "chinook.artist",
+            "id": "main.Highschooler",
             "node_type": "table",
             "columns": [
-                "ArtistId",
-                "Name"
+                "ID",
+                "name",
+                "grade"
             ],
             "primary_keys": [
-                "ArtistId"
+                "ID"
             ]
         },
         {
-            "id": "chinook.customer",
+            "id": "main.Likes",
             "node_type": "table",
             "columns": [
-                "CustomerId",
-                "FirstName",
-                "LastName",
-                "Company",
-                "Address",
-                "City",
-                "State",
-                "Country",
-                "PostalCode",
-                "Phone",
-                "Fax",
-                "Email",
-                "SupportRepId"
+                "student_id",
+                "liked_id"
             ],
             "primary_keys": [
-                "CustomerId"
-            ]
-        },
-        {
-            "id": "chinook.employee",
-            "node_type": "table",
-            "columns": [
-                "EmployeeId",
-                "LastName",
-                "FirstName",
-                "Title",
-                "ReportsTo",
-                "BirthDate",
-                "HireDate",
-                "Address",
-                "City",
-                "State",
-                "Country",
-                "PostalCode",
-                "Phone",
-                "Fax",
-                "Email"
-            ],
-            "primary_keys": [
-                "EmployeeId"
-            ]
-        },
-        {
-            "id": "chinook.genre",
-            "node_type": "table",
-            "columns": [
-                "GenreId",
-                "Name"
-            ],
-            "primary_keys": [
-                "GenreId"
-            ]
-        },
-        {
-            "id": "chinook.invoice",
-            "node_type": "table",
-            "columns": [
-                "InvoiceId",
-                "CustomerId",
-                "InvoiceDate",
-                "BillingAddress",
-                "BillingCity",
-                "BillingState",
-                "BillingCountry",
-                "BillingPostalCode",
-                "Total"
-            ],
-            "primary_keys": [
-                "InvoiceId"
-            ]
-        },
-        {
-            "id": "chinook.invoiceline",
-            "node_type": "table",
-            "columns": [
-                "InvoiceLineId",
-                "InvoiceId",
-                "TrackId",
-                "UnitPrice",
-                "Quantity"
-            ],
-            "primary_keys": [
-                "InvoiceLineId"
-            ]
-        },
-        {
-            "id": "chinook.mediatype",
-            "node_type": "table",
-            "columns": [
-                "MediaTypeId",
-                "Name"
-            ],
-            "primary_keys": [
-                "MediaTypeId"
-            ]
-        },
-        {
-            "id": "chinook.playlist",
-            "node_type": "table",
-            "columns": [
-                "PlaylistId",
-                "Name"
-            ],
-            "primary_keys": [
-                "PlaylistId"
-            ]
-        },
-        {
-            "id": "chinook.playlisttrack",
-            "node_type": "table",
-            "columns": [
-                "PlaylistId",
-                "TrackId"
-            ],
-            "primary_keys": [
-                "PlaylistId",
-                "TrackId"
-            ]
-        },
-        {
-            "id": "chinook.track",
-            "node_type": "table",
-            "columns": [
-                "TrackId",
-                "Name",
-                "AlbumId",
-                "MediaTypeId",
-                "GenreId",
-                "Composer",
-                "Milliseconds",
-                "Bytes",
-                "UnitPrice"
-            ],
-            "primary_keys": [
-                "TrackId"
+                "student_id",
+                "liked_id"
             ]
         }
     ],
     "links": [
         {
-            "source": "chinook.album",
-            "target": "chinook.artist",
+            "source": "main.Friend",
+            "target": "main.Highschooler",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "ArtistId"
+                "student_id"
             ],
             "target_columns": [
-                "ArtistId"
+                "ID"
             ],
-            "join_condition": "chinook.album.ArtistId = chinook.artist.ArtistId"
+            "join_condition": "main.Friend.student_id = main.Highschooler.ID",
+            "extra_fk_conditions": [
+                {
+                    "source_columns": [
+                        "friend_id"
+                    ],
+                    "target_columns": [
+                        "ID"
+                    ],
+                    "join_condition": "main.Friend.friend_id = main.Highschooler.ID"
+                }
+            ]
         },
         {
-            "source": "chinook.album",
-            "target": "chinook.track",
+            "source": "main.Highschooler",
+            "target": "main.Likes",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "AlbumId"
+                "liked_id"
             ],
             "target_columns": [
-                "AlbumId"
+                "ID"
             ],
-            "join_condition": "chinook.track.AlbumId = chinook.album.AlbumId"
-        },
-        {
-            "source": "chinook.customer",
-            "target": "chinook.employee",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "SupportRepId"
-            ],
-            "target_columns": [
-                "EmployeeId"
-            ],
-            "join_condition": "chinook.customer.SupportRepId = chinook.employee.EmployeeId"
-        },
-        {
-            "source": "chinook.customer",
-            "target": "chinook.invoice",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "CustomerId"
-            ],
-            "target_columns": [
-                "CustomerId"
-            ],
-            "join_condition": "chinook.invoice.CustomerId = chinook.customer.CustomerId"
-        },
-        {
-            "source": "chinook.employee",
-            "target": "chinook.employee",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "ReportsTo"
-            ],
-            "target_columns": [
-                "EmployeeId"
-            ],
-            "join_condition": "chinook.employee.ReportsTo = chinook.employee.EmployeeId"
-        },
-        {
-            "source": "chinook.genre",
-            "target": "chinook.track",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "GenreId"
-            ],
-            "target_columns": [
-                "GenreId"
-            ],
-            "join_condition": "chinook.track.GenreId = chinook.genre.GenreId"
-        },
-        {
-            "source": "chinook.invoice",
-            "target": "chinook.invoiceline",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "InvoiceId"
-            ],
-            "target_columns": [
-                "InvoiceId"
-            ],
-            "join_condition": "chinook.invoiceline.InvoiceId = chinook.invoice.InvoiceId"
-        },
-        {
-            "source": "chinook.invoiceline",
-            "target": "chinook.track",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "TrackId"
-            ],
-            "target_columns": [
-                "TrackId"
-            ],
-            "join_condition": "chinook.invoiceline.TrackId = chinook.track.TrackId"
-        },
-        {
-            "source": "chinook.mediatype",
-            "target": "chinook.track",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "MediaTypeId"
-            ],
-            "target_columns": [
-                "MediaTypeId"
-            ],
-            "join_condition": "chinook.track.MediaTypeId = chinook.mediatype.MediaTypeId"
-        },
-        {
-            "source": "chinook.playlist",
-            "target": "chinook.playlisttrack",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "PlaylistId"
-            ],
-            "target_columns": [
-                "PlaylistId"
-            ],
-            "join_condition": "chinook.playlisttrack.PlaylistId = chinook.playlist.PlaylistId"
-        },
-        {
-            "source": "chinook.playlisttrack",
-            "target": "chinook.track",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "TrackId"
-            ],
-            "target_columns": [
-                "TrackId"
-            ],
-            "join_condition": "chinook.playlisttrack.TrackId = chinook.track.TrackId"
+            "join_condition": "main.Likes.liked_id = main.Highschooler.ID",
+            "extra_fk_conditions": [
+                {
+                    "source_columns": [
+                        "student_id"
+                    ],
+                    "target_columns": [
+                        "ID"
+                    ],
+                    "join_condition": "main.Likes.student_id = main.Highschooler.ID"
+                }
+            ]
         }
     ]
 }

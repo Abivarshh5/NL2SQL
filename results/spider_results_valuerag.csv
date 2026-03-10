@@ -1,0 +1,153 @@
+no,question,gold_sql,pred_sql,correct,time_sec,db_id,error
+1,Give the code of the airport with the least flights.,SELECT T1.AirportCode FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport OR T1.AirportCode  =  T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) LIMIT 1,"SELECT a.AirportName, a.City, a.Country, a.CountryAbbrev, COUNT(f.FlightNo) AS FlightCount
+FROM main.airports a
+LEFT JOIN main.flights f ON a.AirportCode = f.SourceAirport
+GROUP BY a.AirportName, a.City, a.Country, a.CountryAbbrev
+ORDER BY FlightCount ASC
+LIMIT 1",False,24.64,flight_2,
+2,How many flights arriving in Aberdeen city?,"SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.DestAirport  =  T2.AirportCode WHERE T2.City  =  ""Aberdeen""","SELECT COUNT(*) 
+FROM main.flights f
+JOIN main.airports a ON f.DestAirport = a.AirportCode
+WHERE a.City = 'Aberdeen'",True,12.26,flight_2,
+3,How many flights do we have?,SELECT count(*) FROM FLIGHTS,"SELECT COUNT(*) AS TotalFlights
+FROM main.flights",True,4.99,flight_2,
+4,How many airports do we have?,SELECT count(*) FROM AIRPORTS,"SELECT COUNT(AirportCode) AS TotalAirports
+FROM main.airports",True,29.0,flight_2,
+5,Give the city and country for the Alton airport.,"SELECT City ,  Country FROM AIRPORTS WHERE AirportName  =  ""Alton""","SELECT City, Country 
+FROM main.airports 
+WHERE AirportName = 'Alton'
+LIMIT 100",True,47.16,flight_2,
+6,Find number of pets owned by students who are older than 20.,SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20,"SELECT COUNT(main.Pets.PetID)
+FROM main.Has_Pet
+JOIN main.Student ON main.Has_Pet.StuID = main.Student.StuID
+WHERE main.Student.Age > 20",False,11.25,pets_1,"(sqlite3.OperationalError) no such column: main.Pets.PetID
+[SQL: SELECT COUNT(main.Pets.PetID)
+FROM main.Has_Pet
+JOIN main.Student ON main.Has_Pet.StuID = main.Student.StuID
+WHERE main.Student.Age > 20 LIMIT 100;]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)"
+7,Find the first name and age of students who have a dog but do not have a cat as a pet.,"SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' AND T1.stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')","SELECT s.Fname, s.Age
+FROM main.Student s
+JOIN main.Has_Pet hp ON s.StuID = hp.StuID
+JOIN main.Pets p ON hp.PetID = p.PetID
+WHERE p.PetType = 'dog'
+AND NOT EXISTS (
+    SELECT 1
+    FROM main.Has_Pet hp2
+    JOIN main.Pets p2 ON hp2.PetID = p2.PetID
+    WHERE hp2.StuID = s.StuID
+    AND p2.PetType = 'cat'
+)
+LIMIT 100",True,30.48,pets_1,
+8,Find the major and age of students who do not have a cat pet.,"SELECT major ,  age FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')","SELECT major, age
+FROM main.Student
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM main.Has_Pet
+    JOIN main.Pets ON main.Has_Pet.PetID = main.Pets.PetID
+    WHERE main.Has_Pet.StuID = main.Student.StuID
+      AND main.Pets.PetType = 'cat'
+)
+LIMIT 100",True,20.17,pets_1,
+9,How many dog pets are raised by female students?,SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T2.petid  =  T3.petid WHERE T1.sex  =  'F' AND T3.pettype  =  'dog',"SELECT COUNT(main.Pets.PetID)
+FROM main.Pets
+JOIN main.Has_Pet ON main.Has_Pet.PetID = main.Pets.PetID
+JOIN main.Student ON main.Has_Pet.StuID = main.Student.StuID
+WHERE main.Pets.PetType = 'dog' AND main.Student.Sex = 'F'",True,19.85,pets_1,
+10,"On average, when were the transcripts printed?",SELECT avg(transcript_date) FROM Transcripts,"SELECT AVG(transcript_date) AS average_transcript_date
+FROM main.Transcripts
+LIMIT 100",True,13.78,student_transcripts_tracking,
+11,What is the last transcript release date?,SELECT transcript_date FROM Transcripts ORDER BY transcript_date DESC LIMIT 1,"SELECT MAX(transcript_date) AS last_transcript_release_date
+FROM main.Transcripts
+LIMIT 100",True,6.56,student_transcripts_tracking,
+12,What are the distinct battle names which are between bulgarian commander 'Kaloyan' and latin commander 'Baldwin I'?,SELECT name FROM battle WHERE bulgarian_commander  =  'Kaloyan' AND latin_commander  =  'Baldwin I',"SELECT DISTINCT b.name
+FROM main.battle b
+WHERE b.bulgarian_commander = 'Kaloyan'
+  AND b.latin_commander = 'Baldwin I'
+LIMIT 100",True,58.09,battle_death,
+13,Find the name of the shops that do not hire any employee.,SELECT name FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM hiring),"SELECT Name
+FROM main.shop
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM main.hiring
+    WHERE main.hiring.Shop_ID = main.shop.Shop_ID
+)
+LIMIT 100",True,9.02,employee_hire_evaluation,
+14,What are the ids and names of all countries that either have more than 3 car makers or produce fiats?,"SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId  =  T2.Country GROUP BY T1.countryId HAVING count(*)  >  3 UNION SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId  =  T2.Country JOIN MODEL_LIST AS T3 ON T2.Id  =  T3.Maker WHERE T3.Model  =  'fiat';","SELECT c.CountryId, c.CountryName
+FROM main.countries c
+WHERE EXISTS (
+    SELECT 1
+    FROM main.car_makers cm
+    WHERE cm.Country = c.CountryId
+    GROUP BY cm.Country
+    HAVING COUNT(cm.Id) > 3
+)
+OR EXISTS (
+    SELECT 1
+    FROM main.car_makers cm
+    JOIN main.model_list ml ON cm.Id = ml.Maker
+    JOIN main.car_names cn ON ml.Model = cn.Model
+    JOIN main.cars_data cd ON cn.MakeId = cd.Id
+    WHERE cm.FullName = 'Fiat'
+)",False,29.72,car_1,
+15,Show the names and grades of each high schooler.,"SELECT name ,  grade FROM Highschooler","SELECT name, grade
+FROM main.Highschooler
+LIMIT 100",True,16.2,network_1,
+16,What are the names and grades for each high schooler?,"SELECT name ,  grade FROM Highschooler","SELECT name, grade FROM main.Highschooler
+LIMIT 100",True,5.41,network_1,
+17,Show names of teachers that teach at least two courses.,SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID  =  T2.Teacher_ID GROUP BY T2.Name HAVING COUNT(*)  >=  2,"SELECT T2.Name
+FROM main.course_arrange AS T1
+JOIN main.teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID
+GROUP BY T2.Name
+HAVING COUNT(T1.Course_ID) >= 2",True,43.68,course_teach,
+18,Count the number of orchestras that have CD or DVD as their record format.,"SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format  =  ""CD"" OR Major_Record_Format  =  ""DVD""","SELECT COUNT(*) 
+FROM main.orchestra 
+WHERE Major_Record_Format IN ('CD', 'DVD')",True,6.16,orchestra,
+19,Find the states where both owners and professionals live.,SELECT state FROM Owners INTERSECT SELECT state FROM Professionals,"SELECT DISTINCT o.state AS state
+FROM main.Owners o
+JOIN main.Professionals p ON o.state = p.state
+LIMIT 100",True,302.84,dog_kennels,
+20,What are all the song names by singers who are older than average?,SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer),"SELECT Song_Name
+FROM main.singer
+WHERE Age > (SELECT AVG(Age) FROM main.singer)
+LIMIT 100",True,62.15,concert_singer,
+21,Count the number of templates of the type CV.,"SELECT count(*) FROM Templates WHERE template_type_code  =  ""CV""","SELECT COUNT(Template_ID) 
+FROM main.Templates 
+WHERE Template_Type_Code = 'CV'",True,6.4,cre_Doc_Template_Mgt,
+22,Count the number of templates.,SELECT count(*) FROM Templates,"SELECT COUNT(*) AS Total_Templates
+FROM main.Templates",True,5.21,cre_Doc_Template_Mgt,
+23,What are the number of votes from state 'NY' or 'CA'?,SELECT count(*) FROM votes WHERE state  =  'NY' OR state  =  'CA',"SELECT COUNT(*) 
+FROM main.VOTES 
+WHERE state IN ('NY', 'CA')",True,7.0,voter_1,
+24,"List the vote ids, phone numbers and states of all votes.","SELECT vote_id ,  phone_number ,  state FROM votes","SELECT vote_id, phone_number, state
+FROM main.VOTES
+LIMIT 100",True,6.41,voter_1,
+25,What are the country codes for countries that do not speak English?,"SELECT CountryCode FROM countrylanguage EXCEPT SELECT CountryCode FROM countrylanguage WHERE LANGUAGE  =  ""English""","SELECT Code
+FROM main.country
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM main.countrylanguage
+    WHERE main.countrylanguage.CountryCode = main.country.Code
+      AND main.countrylanguage.Language = 'English'
+)
+LIMIT 100",False,16.74,world_1,
+no,question,gold_sql,pred_sql,correct,time_sec,db_id,error
+1,Give the code of the airport with the least flights.,SELECT T1.AirportCode FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport OR T1.AirportCode  =  T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) LIMIT 1,"SELECT a.AirportName, a.City, a.Country, a.CountryAbbrev, COUNT(f.FlightNo) AS FlightCount
+FROM main.airports a
+LEFT JOIN main.flights f ON a.AirportCode = f.SourceAirport
+GROUP BY a.AirportName, a.City, a.Country, a.CountryAbbrev
+ORDER BY FlightCount ASC
+LIMIT 1",False,37.77,flight_2,
+2,Find number of pets owned by students who are older than 20.,SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20,"SELECT COUNT(main.Pets.PetID)
+FROM main.Has_Pet
+JOIN main.Pets ON main.Has_Pet.PetID = main.Pets.PetID
+JOIN main.Student ON main.Has_Pet.StuID = main.Student.StuID
+WHERE main.Student.Age > 20",True,33.06,pets_1,
+3,"On average, when were the transcripts printed?",SELECT avg(transcript_date) FROM Transcripts,"SELECT AVG(transcript_date) AS average_transcript_date
+FROM main.Transcripts
+LIMIT 100",True,12.8,student_transcripts_tracking,
+4,What are the distinct battle names which are between bulgarian commander 'Kaloyan' and latin commander 'Baldwin I'?,SELECT name FROM battle WHERE bulgarian_commander  =  'Kaloyan' AND latin_commander  =  'Baldwin I',"SELECT DISTINCT b.name
+FROM main.battle b
+WHERE b.bulgarian_commander = 'Kaloyan'
+  AND b.latin_commander = 'Baldwin I'
+LIMIT 100",True,61.88,battle_death,

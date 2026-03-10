@@ -92,7 +92,8 @@ class TableSelector:
 
     def select_tables(self, question: str, top_k: int = 5) -> list[str]:
         """
-        Union Mode: runs both keyword and semantic search and unions results.
+        Union Mode: runs keyword first, adds semantic results.
+        If V1 is highly confident, we still add V2 just in case of synonyms (like song -> track).
         """
         if not self.tables:
             return []
@@ -102,8 +103,10 @@ class TableSelector:
         v2_results = []
         if self.mode == "v2" and self.model is not None:
             v2_results = self._select_v2(question, top_k)
-
-        return list(set(v1_results) | set(v2_results))
+            
+        # Combine and deduplicate, preserving V1 priority
+        combined = list(dict.fromkeys(v1_results + v2_results))
+        return combined[:top_k]
 
     def _select_v1(self, question: str, top_k: int = 5) -> list[str]:
         """V1: Keyword and substring matching with simple plural handling."""
@@ -159,9 +162,10 @@ class TableSelector:
         q_embedding = self.model.encode([question], show_progress_bar=False)
         sims = self.np.dot(self.table_embeddings, q_embedding.T).flatten()
 
+        # Lower threshold slightly (0.35) to catch synonyms like "song" -> "track"
         scores = [
             (self.table_names_list[i], float(sim))
-            for i, sim in enumerate(sims) if sim > 0.3
+            for i, sim in enumerate(sims) if sim > 0.35
         ]
         scores.sort(key=lambda x: x[1], reverse=True)
         return [t for t, _ in scores[:top_k]]
