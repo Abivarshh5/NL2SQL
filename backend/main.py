@@ -64,9 +64,9 @@ def main():
         # Pass the KG to enable Steiner-tree join paths
         selector = TableSelector(schema_full, mode="v1", kg=kg)
         
-        # Use gemma3:latest as requested
-        llm_client = LLMFactory.get_client(provider="ollama", model="gemma3:latest")
-        print(f"LLM Client initialized (Model: {llm_client.model})")
+        # Use llama.cpp for local inference
+        llm_client = LLMFactory.get_client(provider="llama_cpp")
+        print(f"LLM Client initialized (llama.cpp with Qwen2.5-Coder)")
     except Exception as e:
         print(f"Error: Failed to initialize LLM: {e}")
         return

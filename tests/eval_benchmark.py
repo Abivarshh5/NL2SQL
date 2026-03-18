@@ -75,7 +75,7 @@ def run_evaluation():
 
     print(f"{Fore.CYAN}Initializing QueryContext...")
     start_init = time.time()
-    ctx = QueryContext(config)
+    ctx = QueryContext(config, auto_limit=False)
     try:
         ctx.initialize()
     except Exception as e:

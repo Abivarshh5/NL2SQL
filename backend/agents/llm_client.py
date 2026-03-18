@@ -26,7 +26,7 @@ class LlamaCppClient(LLMEngine):
 
     def __init__(
         self,
-        model_path: str = r"C:\Users\avant\models\qwen2.5-coder-7b-instruct-q5_k_m.gguf",
+        model_path: str = r"C:\Users\avant\models\qwen2.5-coder-7b-instruct-q4_k_m.gguf",
         n_ctx: int = 4096,
         n_gpu_layers: int = 0,   # 0 = CPU only; set > 0 to offload layers to GPU
         verbose: bool = False,

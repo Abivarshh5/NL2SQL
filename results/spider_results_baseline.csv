@@ -61,3 +61,55 @@ OR EXISTS (
 9,Show the names and grades of each high schooler.,"SELECT name ,  grade FROM Highschooler","SELECT name, grade 
 FROM main.Highschooler
 LIMIT 100",True,36.15,network_1,
+no,question,gold_sql,pred_sql,correct,time_sec,db_id,error
+1,Give the code of the airport with the least flights.,SELECT T1.AirportCode FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport OR T1.AirportCode  =  T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) LIMIT 1,"SELECT a.AirportCode, a.AirportName, a.City, a.Country, a.CountryAbbrev, COUNT(f.FlightNo) AS FlightCount
+FROM main.airports a
+LEFT JOIN main.flights f ON a.AirportCode = f.SourceAirport
+GROUP BY a.AirportCode, a.AirportName, a.City, a.Country, a.CountryAbbrev
+ORDER BY FlightCount ASC
+LIMIT 1",False,48.46,flight_2,
+2,How many flights arriving in Aberdeen city?,"SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.DestAirport  =  T2.AirportCode WHERE T2.City  =  ""Aberdeen""","SELECT COUNT(*) 
+FROM main.flights 
+JOIN main.airports ON main.flights.DestAirport = main.airports.AirportCode 
+WHERE main.airports.City = 'Aberdeen'",True,19.4,flight_2,
+3,Find number of pets owned by students who are older than 20.,SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20,"SELECT COUNT(main.Pets.PetID)
+FROM main.Has_Pet
+JOIN main.Pets ON main.Has_Pet.PetID = main.Pets.PetID
+JOIN main.Student ON main.Has_Pet.StuID = main.Student.StuID
+WHERE main.Student.Age > 20",True,53.66,pets_1,
+4,Find the first name and age of students who have a dog but do not have a cat as a pet.,"SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' AND T1.stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')","SELECT main.Student.Fname, main.Student.Age
+FROM main.Student
+JOIN main.Has_Pet ON main.Student.StuID = main.Has_Pet.StuID
+JOIN main.Pets ON main.Has_Pet.PetID = main.Pets.PetID
+WHERE main.Pets.PetType = 'dog'
+AND NOT EXISTS (
+    SELECT 1
+    FROM main.Has_Pet AS hp
+    JOIN main.Pets AS p ON hp.PetID = p.PetID
+    WHERE hp.StuID = main.Student.StuID
+    AND p.PetType = 'cat'
+)",True,50.33,pets_1,
+5,"On average, when were the transcripts printed?",SELECT avg(transcript_date) FROM Transcripts,"SELECT AVG(transcript_date) AS average_transcript_date
+FROM main.Transcripts",True,20.98,student_transcripts_tracking,
+6,What are the distinct battle names which are between bulgarian commander 'Kaloyan' and latin commander 'Baldwin I'?,SELECT name FROM battle WHERE bulgarian_commander  =  'Kaloyan' AND latin_commander  =  'Baldwin I',"SELECT DISTINCT name
+FROM main.battle
+WHERE bulgarian_commander = 'Kaloyan'
+  AND latin_commander = 'Baldwin I'",True,55.51,battle_death,
+7,Find the name of the shops that do not hire any employee.,SELECT name FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM hiring),"SELECT Name 
+FROM main.shop 
+WHERE NOT EXISTS (
+    SELECT 1 
+    FROM main.hiring 
+    WHERE main.hiring.Shop_ID = main.shop.Shop_ID
+)",True,52.1,employee_hire_evaluation,
+8,What are the ids and names of all countries that either have more than 3 car makers or produce fiats?,"SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId  =  T2.Country GROUP BY T1.countryId HAVING count(*)  >  3 UNION SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId  =  T2.Country JOIN MODEL_LIST AS T3 ON T2.Id  =  T3.Maker WHERE T3.Model  =  'fiat';","SELECT c.CountryId, c.CountryName
+FROM main.countries c
+WHERE (
+    SELECT COUNT(*) FROM main.car_makers cm WHERE cm.Country = c.CountryId
+) > 3
+OR EXISTS (
+    SELECT 1 FROM main.car_names cn 
+    JOIN main.model_list ml ON cn.Model = ml.Model 
+    WHERE cn.Make = 'fiat' AND ml.Maker = c.CountryId
+)",False,70.39,car_1,
+9,Show the names and grades of each high schooler.,"SELECT name ,  grade FROM Highschooler","SELECT name, grade FROM main.Highschooler",True,32.35,network_1,

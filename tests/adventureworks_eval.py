@@ -84,7 +84,7 @@ def run_eval():
     selector = TableSelector(schema_full, mode="v2", kg=kg)
     
     print(f"{Fore.WHITE}[4/4] Connecting to LLM and Executor...")
-    llm_client = LLMFactory.get_client(provider="ollama", model="gemma3:latest")
+    llm_client = LLMFactory.get_client(provider="llama_cpp")
     executor = SQLExecutor(connector)
 
     # 3. Test Cases (Hard Mode)

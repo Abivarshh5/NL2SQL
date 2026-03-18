@@ -65,10 +65,10 @@ def get_db_status():
         "error": None
     }
 
-def background_init(config: DatabaseConfig):
+def background_init(config: DatabaseConfig, auto_limit: bool):
     global ctx
     try:
-        new_ctx = QueryContext(config)
+        new_ctx = QueryContext(config, use_history=True, history_limit=3, auto_limit=auto_limit)
         new_ctx.initialize()
         ctx = new_ctx
         print("[BG-INIT] Initialization complete. All agents ready.\n")
@@ -97,8 +97,9 @@ async def connect_db(config_data: dict, background_tasks: BackgroundTasks):
         test_conn = DatabaseConnector(config)
         if test_conn.connect():
             # Set uninitialized ctx so status knows we are working
-            ctx = QueryContext(config)
-            background_tasks.add_task(background_init, config)
+            auto_limit = bool(config_data.get("auto_limit", True))
+            ctx = QueryContext(config, use_history=True, history_limit=3, auto_limit=auto_limit)
+            background_tasks.add_task(background_init, config, auto_limit)
             return {"success": True, "message": "Connected! Initializing in background."}
         else:
             return {"success": False, "error": "Connection failed."}

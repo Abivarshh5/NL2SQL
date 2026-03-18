@@ -1,86 +1,68 @@
 {
     "nodes": [
         {
-            "id": "main.Friend",
+            "id": "main.airlines",
             "node_type": "table",
             "columns": [
-                "student_id",
-                "friend_id"
+                "uid",
+                "Airline",
+                "Abbreviation",
+                "Country"
             ],
             "primary_keys": [
-                "student_id",
-                "friend_id"
+                "uid"
             ]
         },
         {
-            "id": "main.Highschooler",
+            "id": "main.airports",
             "node_type": "table",
             "columns": [
-                "ID",
-                "name",
-                "grade"
+                "City",
+                "AirportCode",
+                "AirportName",
+                "Country",
+                "CountryAbbrev"
             ],
             "primary_keys": [
-                "ID"
+                "AirportCode"
             ]
         },
         {
-            "id": "main.Likes",
+            "id": "main.flights",
             "node_type": "table",
             "columns": [
-                "student_id",
-                "liked_id"
+                "Airline",
+                "FlightNo",
+                "SourceAirport",
+                "DestAirport"
             ],
             "primary_keys": [
-                "student_id",
-                "liked_id"
+                "Airline",
+                "FlightNo"
             ]
         }
     ],
     "links": [
         {
-            "source": "main.Friend",
-            "target": "main.Highschooler",
+            "source": "main.airports",
+            "target": "main.flights",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "student_id"
+                "SourceAirport"
             ],
             "target_columns": [
-                "ID"
+                "AirportCode"
             ],
-            "join_condition": "main.Friend.student_id = main.Highschooler.ID",
+            "join_condition": "main.flights.SourceAirport = main.airports.AirportCode",
             "extra_fk_conditions": [
                 {
                     "source_columns": [
-                        "friend_id"
+                        "DestAirport"
                     ],
                     "target_columns": [
-                        "ID"
+                        "AirportCode"
                     ],
-                    "join_condition": "main.Friend.friend_id = main.Highschooler.ID"
-                }
-            ]
-        },
-        {
-            "source": "main.Highschooler",
-            "target": "main.Likes",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "liked_id"
-            ],
-            "target_columns": [
-                "ID"
-            ],
-            "join_condition": "main.Likes.liked_id = main.Highschooler.ID",
-            "extra_fk_conditions": [
-                {
-                    "source_columns": [
-                        "student_id"
-                    ],
-                    "target_columns": [
-                        "ID"
-                    ],
-                    "join_condition": "main.Likes.student_id = main.Highschooler.ID"
+                    "join_condition": "main.flights.DestAirport = main.airports.AirportCode"
                 }
             ]
         }

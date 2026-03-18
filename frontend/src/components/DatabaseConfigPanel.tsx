@@ -28,6 +28,7 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState(false);
+    const [autoLimit, setAutoLimit] = useState(true);
 
     const [config, setConfig] = useState({
         database: '',
@@ -51,7 +52,8 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
             const payload = {
                 db_type: dbType,
                 ...config,
-                port: config.port ? parseInt(config.port) : undefined
+                port: config.port ? parseInt(config.port) : undefined,
+                auto_limit: autoLimit
             };
 
             const response = await axios.post('http://127.0.0.1:8001/db/connect', payload);
@@ -203,6 +205,24 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                                 </div>
                             </>
                         )}
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/5">
+                        <div className="space-y-1">
+                            <div className="text-xs font-bold uppercase tracking-widest text-white/60">Auto LIMIT Results</div>
+                            <div className="text-[11px] text-white/40">Adds LIMIT 100 to non-COUNT queries</div>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setAutoLimit(!autoLimit)}
+                            className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all ${
+                                autoLimit
+                                    ? 'bg-accent-cyan text-slate-950'
+                                    : 'bg-white/10 text-white/50'
+                            }`}
+                        >
+                            {autoLimit ? 'On' : 'Off'}
+                        </button>
                     </div>
 
                     <AnimatePresence>

@@ -12,7 +12,11 @@ class ValueIndexer:
     def __init__(self):
         # Maps value (lowercase) -> Set of (table_name, column_name)
         self.index: Dict[str, Set[Tuple[str, str]]] = {}
-        # Strategy: only index columns that look like names, titles, categories
+        # Maps numeric column (table.col) -> (min, max, avg) for range hints
+        self.numeric_ranges: Dict[str, Tuple[float, float, float]] = {}
+        # Maps date column (table.col) -> (min_date, max_date) for temporal hints
+        self.date_ranges: Dict[str, Tuple[str, str]] = {}
+        # Strategy: index columns that look like names, titles, categories, PLUS numeric/date columns
         self.targeted_patterns = [
             r'name', r'title', r'label', r'category', r'type', r'genre', r'artist', r'track', r'band', r'city', r'country'
         ]
@@ -34,9 +38,19 @@ class ValueIndexer:
                 col_name = column["name"]
                 col_type = str(column["type"]).lower()
 
-                # Only index string-like columns that match our patterns
+                # Index string-like columns that match our patterns
                 is_string = any(t in col_type for t in ["varchar", "text", "string", "char", "ntext", "nvarchar"])
                 matches_pattern = any(re.search(pat, col_name, re.IGNORECASE) for pat in self.targeted_patterns)
+
+                # Index numeric columns for range hints (price, salary, quantity, etc.)
+                is_numeric = any(t in col_type for t in ["int", "bigint", "smallint", "decimal", "numeric", "float", "double", "real"])
+                is_numeric_col = is_numeric and any(re.search(pat, col_name, re.IGNORECASE) 
+                                                    for pat in [r'price', r'salary', r'quantity', r'count', r'amount', r'rate', r'cost', r'value', r'total'])
+                
+                # Index date columns for temporal hints (date, created, modified, etc.)
+                is_date = any(t in col_type for t in ["date", "datetime", "timestamp", "time"])
+                is_date_col = is_date and any(re.search(pat, col_name, re.IGNORECASE)
+                                             for pat in [r'date', r'created', r'modified', r'start', r'end', r'from', r'to'])
 
                 if is_string and matches_pattern:
                     try:
@@ -64,6 +78,48 @@ class ValueIndexer:
                     except Exception as e:
                         print(f"  - Error indexing {table_name}.{col_name}: {e}")
                         pass
+                
+                # Index numeric ranges for WHERE clauses (price > 100, salary between X and Y)
+                elif is_numeric_col:
+                    try:
+                        if "." in table_name:
+                            parts = table_name.split(".")
+                            quoted_table = ".".join([f'"{p}"' for p in parts])
+                        else:
+                            quoted_table = f'"{table_name}"'
+                        
+                        query = f"SELECT MIN(\"{col_name}\"), MAX(\"{col_name}\"), AVG(\"{col_name}\") FROM {quoted_table} WHERE \"{col_name}\" IS NOT NULL"
+                        rows = connector.execute_query(query)
+                        if rows:
+                            row = rows[0]
+                            min_val = float(row[list(row.keys())[0]]) if row[list(row.keys())[0]] is not None else 0
+                            max_val = float(row[list(row.keys())[1]]) if row[list(row.keys())[1]] is not None else 0
+                            avg_val = float(row[list(row.keys())[2]]) if row[list(row.keys())[2]] is not None else 0
+                            col_key = f"{table_name}.{col_name}"
+                            self.numeric_ranges[col_key] = (min_val, max_val, avg_val)
+                    except Exception as e:
+                        pass  # Silently skip if numeric extraction fails
+                
+                # Index date ranges for temporal queries (date > '2020-01-01', created between ...)
+                elif is_date_col:
+                    try:
+                        if "." in table_name:
+                            parts = table_name.split(".")
+                            quoted_table = ".".join([f'"{p}"' for p in parts])
+                        else:
+                            quoted_table = f'"{table_name}"'
+                        
+                        query = f"SELECT MIN(\"{col_name}\"), MAX(\"{col_name}\") FROM {quoted_table} WHERE \"{col_name}\" IS NOT NULL"
+                        rows = connector.execute_query(query)
+                        if rows:
+                            row = rows[0]
+                            min_date = str(row[list(row.keys())[0]]) if row[list(row.keys())[0]] is not None else None
+                            max_date = str(row[list(row.keys())[1]]) if row[list(row.keys())[1]] is not None else None
+                            if min_date and max_date:
+                                col_key = f"{table_name}.{col_name}"
+                                self.date_ranges[col_key] = (min_date, max_date)
+                    except Exception as e:
+                        pass  # Silently skip if date extraction fails
         
         print(f"Indexed {len(self.index)} unique values across targeted columns.")
 
@@ -111,25 +167,64 @@ class ValueIndexer:
 
         return matches
 
-    def get_hint(self, query_text: str) -> str:
+    def get_hint(self, query_text: str, allowed_tables: Set[str] = None) -> str:
         """
         Returns a formatted string containing hints for the LLM.
+        Includes string values, numeric ranges, and date ranges.
         """
         matches = self.lookup(query_text)
-        if not matches:
-            return ""
-
-        hints = ["Database Value Hints:"]
-        # Group by table/column for cleaner display
-        grouped = {}
-        for m in matches:
-            key = (m["table"], m["column"])
-            if key not in grouped:
-                grouped[key] = []
-            grouped[key].append(m["word"])
-
-        for (table, col), vals in grouped.items():
-            vals_str = ", ".join([f"'{v}'" for v in vals[:5]]) # show top 5 matches
-            hints.append(f"- Identified {vals_str} likely in column '{col}' of table '{table}'")
-
-        return "\n".join(hints)
+        allowed_tables = {t.lower() for t in allowed_tables} if allowed_tables else None
+        if allowed_tables:
+            filtered = []
+            for m in matches:
+                t = m.get("table", "").lower()
+                short = t.split(".")[-1] if t else ""
+                if t in allowed_tables or short in allowed_tables:
+                    filtered.append(m)
+            matches = filtered
+        hints = []
+        
+        # String entity hints
+        if matches:
+            hints.append("Database Value Hints:")
+            grouped = {}
+            for m in matches:
+                key = (m["table"], m["column"])
+                if key not in grouped:
+                    grouped[key] = []
+                grouped[key].append(m["word"])
+            for (table, col), vals in grouped.items():
+                vals_str = ", ".join([f"'{v}'" for v in vals[:5]])  # show top 5 matches
+                hints.append(f"- String values in column '{col}' of table '{table}': {vals_str}")
+        
+        # Numeric range hints
+        query_lower = query_text.lower()
+        numeric_keywords = ['price', 'salary', 'amount', 'quantity', 'cost', 'rate', 'total', 'value']
+        for col_key, (min_val, max_val, avg_val) in self.numeric_ranges.items():
+            # Only include if keyword mentioned in query
+            col_short = col_key.split('.')[-1].lower()
+            if any(kw in query_lower for kw in numeric_keywords) or col_short in query_lower:
+                if allowed_tables:
+                    table_part = ".".join(col_key.split(".")[:-1]).lower()
+                    short_table = table_part.split(".")[-1] if table_part else ""
+                    if table_part not in allowed_tables and short_table not in allowed_tables:
+                        continue
+                if not hints:
+                    hints.append("Database Value Hints:")
+                hints.append(f"- Numeric column {col_key}: range [{min_val:.2f}, {max_val:.2f}], avg {avg_val:.2f}")
+        
+        # Date range hints
+        date_keywords = ['date', 'before', 'after', 'between', 'created', 'modified', 'start', 'end']
+        for col_key, (min_date, max_date) in self.date_ranges.items():
+            col_short = col_key.split('.')[-1].lower()
+            if any(kw in query_lower for kw in date_keywords) or col_short in query_lower:
+                if allowed_tables:
+                    table_part = ".".join(col_key.split(".")[:-1]).lower()
+                    short_table = table_part.split(".")[-1] if table_part else ""
+                    if table_part not in allowed_tables and short_table not in allowed_tables:
+                        continue
+                if not hints:
+                    hints.append("Database Value Hints:")
+                hints.append(f"- Date column {col_key}: range [{min_date}, {max_date}]")
+        
+        return "\n".join(hints) if hints else ""

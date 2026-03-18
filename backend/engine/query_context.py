@@ -187,7 +187,12 @@ class QueryContext:
             col_parts.append(" ".join(parts))
 
         if strategy == "graphrag":
-            schema_line = f"Node [{table_name}]: " + " | ".join(col_parts)
+            # GraphRAG: Enhanced graph representation
+            col_str = " | ".join(col_parts)
+            schema_line = f"[Node:{table_name}] {col_str}"
+            # Add brief role if available
+            if is_primary:
+                schema_line += " [PRIMARY]"
         else:
             schema_line = f"{table_name}: " + " | ".join(col_parts)
         return schema_line
@@ -212,9 +217,16 @@ class QueryContext:
         join_hints_text = ""
         if strategy == "graphrag":
             if join_clauses:
-                join_hints_text = "\n".join([f"  Edge: {jc}" for jc in join_clauses])
+                # GraphRAG: Enhanced edge representation with directionality
+                edges = []
+                for jc in join_clauses:
+                    # Format: "JOIN target ON source.col = target.col"
+                    # Extract direction for visualization
+                    edges.append(f"  └─ {jc}")
+                join_hints_text = "\n".join(edges)
+                join_hints_text = "Edges (join paths):\n" + join_hints_text
             else:
-                join_hints_text = "No edges (single node query)."
+                join_hints_text = "[Single node - no edges needed]"
         else:
             if join_clauses:
                 join_hints_text = "\n".join([f"  {jc}" for jc in join_clauses])
@@ -247,7 +259,7 @@ class QueryContext:
         if strategy == "valuerag" and self.value_indexer:
             value_hints = self.value_indexer.get_hint(question)
             if value_hints:
-                value_hints_text = f"\n\nValue RAG Hints:\n{value_hints}"
+                value_hints_text = f"\n\n=== Value RAG Hints ===\n{value_hints}"
 
         # Final User Prompt Assembly
         prompt = f"""You are an expert SQL generator. Think step-by-step before writing SQL.

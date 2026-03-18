@@ -11,6 +11,7 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))
 
 from backend.db.config import DatabaseConfig, DBType
 from backend.engine.query_context import QueryContext
+from backend.agents.llm_client import LLMFactory
 
 def run_evaluation(num_questions=30, strategy="baseline"):
     # Ensure correct path to spider dev.json
@@ -53,7 +54,9 @@ def run_evaluation(num_questions=30, strategy="baseline"):
             db_type=DBType.SQLITE,
             database=str(db_path)
         )
-        ctx = QueryContext(config)
+        ctx = QueryContext(config, auto_limit=False)
+        # Use llama.cpp instead of Ollama
+        ctx.llm_client = LLMFactory.get_client(provider="llama_cpp")
         ctx.initialize()
         
         for item in questions:
