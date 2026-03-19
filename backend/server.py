@@ -27,6 +27,7 @@ if str(ROOT) not in sys.path:
 
 from backend.db.config import DatabaseConfig, DBType
 from backend.engine.query_context import QueryContext
+from backend.engine.visualization_agent import visualize_sql_result
 
 app = FastAPI(title="Text-to-SQL Sidecar API")
 
@@ -50,6 +51,10 @@ class QueryResponse(BaseModel):
     error: Optional[str] = None
     relevant_tables: Optional[list] = None
     message: Optional[str] = None
+    chart_type: Optional[str] = None
+    chart_data: Optional[dict] = None
+    explanation: Optional[str] = None
+    column_types: Optional[dict] = None  # {col_name: "numeric"|"categorical"|"time"}
 
 @app.get("/health")
 def health_check():
@@ -125,6 +130,66 @@ async def process_query(payload: QueryRequest):
 
     loop = asyncio.get_event_loop()
     result = await loop.run_in_executor(None, ctx.answer_query, payload.question)
+
+    # Helper to convert numpy types to native Python for JSON serialization
+    def sanitize_for_json(obj):
+        import numpy as np
+        if isinstance(obj, dict):
+            return {k: sanitize_for_json(v) for k, v in obj.items()}
+        elif isinstance(obj, list):
+            return [sanitize_for_json(v) for v in obj]
+        elif isinstance(obj, (np.integer,)):
+            return int(obj)
+        elif isinstance(obj, (np.floating,)):
+            return float(obj)
+        elif isinstance(obj, np.ndarray):
+            return obj.tolist()
+        return obj
+
+    # Generate visualization if results are present
+    viz_data = {"chart_type": "table", "chart_data": None, "explanation": None}
+    if result.get("results") and not result.get("error"):
+        try:
+            if result['results']:
+                columns = list(result['results'][0].keys())
+                rows = [list(r.values()) for r in result['results']]
+                viz_result = visualize_sql_result(columns, rows)
+                chart_data = sanitize_for_json(viz_result.get("chart_data", {}))
+                viz_data = {
+                    "chart_type": viz_result.get("chart_type", "table"),
+                    "chart_data": chart_data,
+                    "explanation": viz_result.get("explanation", "")
+                }
+                print(f"[VIZ] chart_type={viz_data['chart_type']}, chart_data_keys={list(chart_data.keys()) if chart_data else 'None'}")
+        except Exception as e:
+            import traceback
+            print(f"[VIZ] Visualization error: {e}")
+            traceback.print_exc()
+
+    # Compute column types for the frontend explorer
+    column_types = None
+    if result.get("results") and not result.get("error") and result["results"]:
+        _TIME_KW = {"year","date","month","time","day","quarter","week","period","timestamp","datetime","created","updated"}
+        col_types = {}
+        first_row = result["results"][0]
+        for col_name in first_row.keys():
+            # Check time heuristic first
+            if any(kw in col_name.lower() for kw in _TIME_KW):
+                col_types[col_name] = "time"
+            else:
+                # Sample values to determine type
+                numeric_count = 0
+                sample_size = min(len(result["results"]), 20)
+                for row in result["results"][:sample_size]:
+                    val = row.get(col_name)
+                    if val is not None:
+                        try:
+                            float(val)
+                            numeric_count += 1
+                        except (ValueError, TypeError):
+                            pass
+                col_types[col_name] = "numeric" if numeric_count > sample_size * 0.5 else "categorical"
+        column_types = col_types
     
     total_time = time.time() - start_total
     logger.info(f"Total request time: {total_time:.2f} seconds")
@@ -135,7 +200,11 @@ async def process_query(payload: QueryRequest):
         results=result.get("results"),
         error=result.get("error"),
         relevant_tables=result.get("relevant_tables", []), 
-        message="SQL generated successfully" if not result.get("error") else "Failed to generate SQL"
+        message="SQL generated successfully" if not result.get("error") else "Failed to generate SQL",
+        chart_type=viz_data["chart_type"],
+        chart_data=viz_data["chart_data"],
+        explanation=viz_data["explanation"],
+        column_types=column_types
     )
 
 if __name__ == "__main__":
