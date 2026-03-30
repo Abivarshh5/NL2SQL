@@ -1,0 +1,11528 @@
+{
+  "index": {
+    "for those about to rock we salute you": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "balls to the wall": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "restless and wild": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "let there be rock": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "big ones": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "jagged little pill": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "facelift": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "warner 25 anos": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "plays metallica by four cellos": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "audioslave": [
+      [
+        "main.Album",
+        "Title"
+      ],
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "out of exile": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "backbeat soundtrack": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the best of billy cobham": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "alcohol fueled brewtality live! [disc 1]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "alcohol fueled brewtality live! [disc 2]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "black sabbath": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ],
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "black sabbath vol. 4 (remaster)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "body count": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ],
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "chemical wedding": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the best of buddy guy - the millenium collection": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "prenda minha": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "sozinho remix ao vivo": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "minha historia": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "afrociberdelia": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "da lama ao caos": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "ac\u00fastico mtv [live]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "cidade negra - hits": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "na pista": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "ax\u00e9 bahia 2001": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "bbc sessions [disc 1] [live]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "bongo fury": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "carnaval 2001": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "chill: brazil (disc 1)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "chill: brazil (disc 2)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "garage inc. (disc 1)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "greatest hits ii": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "greatest kiss": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "heart of the night": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "international superhits": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "into the light": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "meus momentos": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "minha hist\u00f3ria": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "mk iii the final concerts [disc 1]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "physical graffiti [disc 1]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "sambas de enredo 2001": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "supernatural": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the best of ed motta": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the essential miles davis [disc 1]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the essential miles davis [disc 2]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the final concerts (disc 2)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "up an' atom": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "vin\u00edcius de moraes - sem limite": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "vozes do mpb": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "chronicle, vol. 1": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "chronicle, vol. 2": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "c\u00e1ssia eller - cole\u00e7\u00e3o sem limite [disc 2]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "c\u00e1ssia eller - sem limite [disc 1]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "come taste the band": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "deep purple in rock": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "fireball": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "knocking at your back door: the best of deep purple in the 80's": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "machine head": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "purpendicular": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "slaves and masters": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "stormbringer": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the battle rages on": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "vault: def leppard's greatest hits": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "outbreak": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "djavan ao vivo - vol. 02": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "djavan ao vivo - vol. 1": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "elis regina-minha hist\u00f3ria": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the cream of clapton": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "unplugged": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "album of the year": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "angel dust": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "king for a day fool for a lifetime": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the real thing": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "deixa entrar": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "in your honor [disc 1]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "in your honor [disc 2]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "one by one": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the colour and the shape": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "my way: the best of frank sinatra [disc 1]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "roda de funk": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "as can\u00e7\u00f5es de eu tu eles": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "quanta gente veio ver (live)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "quanta gente veio ver--b\u00f4nus de carnaval": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "faceless": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "american idiot": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "appetite for destruction": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "use your illusion i": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "use your illusion ii": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "blue moods": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "a matter of life and death": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "a real dead one": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "a real live one": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "brave new world": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "dance of death": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "fear of the dark": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "iron maiden": [
+      [
+        "main.Album",
+        "Title"
+      ],
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "killers": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "live after death": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "live at donington 1992 (disc 1)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "live at donington 1992 (disc 2)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "no prayer for the dying": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "piece of mind": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "powerslave": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "rock in rio [cd1]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "rock in rio [cd2]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "seventh son of a seventh son": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "somewhere in time": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the number of the beast": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the x factor": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "virtual xi": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "sex machine": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "emergency on planet earth": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "synkronized": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the return of the space cowboy": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "get born": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "are you experienced?": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "surfing with the alien (remastered)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "jorge ben jor 25 anos": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "jota quest-1995": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "cafezinho": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "living after midnight": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "unplugged [live]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "bbc sessions [disc 2] [live]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "coda": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "houses of the holy": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "in through the out door": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "iv": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "led zeppelin i": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "led zeppelin ii": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "led zeppelin iii": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "physical graffiti [disc 2]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "presence": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the song remains the same (disc 1)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the song remains the same (disc 2)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "a tempestadetempestade ou o livro dos dias": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "mais do mesmo": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "greatest hits": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "lulu santos - rca 100 anos de m\u00fasica - \u00e1lbum 01": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "lulu santos - rca 100 anos de m\u00fasica - \u00e1lbum 02": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "misplaced childhood": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "barulhinho bom": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "seek and shall find: more of the best (1963-1981)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the best of men at work": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "black album": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "garage inc. (disc 2)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "kill 'em all": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "load": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "master of puppets": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "reload": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "ride the lightning": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "st. anger": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "...and justice for all": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "miles ahead": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "milton nascimento ao vivo": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "minas": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "ace of spades": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "demorou...": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "motley crue greatest hits": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "from the muddy banks of the wishkah [live]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "nevermind": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "compositores": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "olodum": [
+      [
+        "main.Album",
+        "Title"
+      ],
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "ac\u00fastico mtv": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "arquivo ii": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "arquivo os paralamas do sucesso": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "bark at the moon (remastered)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "blizzard of ozz": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "diary of a madman (remastered)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "no more tears (remastered)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "tribute": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "walking into clarksdale": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "original soundtracks 1": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the beast live": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "live on two legs [live]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "pearl jam": [
+      [
+        "main.Album",
+        "Title"
+      ],
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "riot act": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "ten": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "vs.": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "dark side of the moon": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "os c\u00e3es ladram mas a caravana n\u00e3o p\u00e1ra": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "greatest hits i": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "news of the world": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "out of time": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "green": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "new adventures in hi-fi": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the best of r.e.m.: the irs years": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "cesta b\u00e1sica": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "raul seixas": [
+      [
+        "main.Album",
+        "Title"
+      ],
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "blood sugar sex magik": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "by the way": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "californication": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "retrospective i (1974-1980)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "santana - as years go by": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "santana live": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "maquinarama": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "o samba pocon\u00e9": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "judas 0: b-sides and rarities": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "rotten apples: greatest hits": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "a-sides": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "morning dance": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "in step": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "core": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "mezmerize": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "[1997] black light syndrome": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "live [disc 1]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "live [disc 2]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the singles": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "beyond good and evil": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "pure cult: the best of the cult (for rockers, ravers, lovers & sinners) [uk]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the doors": [
+      [
+        "main.Album",
+        "Title"
+      ],
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the police greatest hits": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "hot rocks, 1964-1971 (disc 1)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "no security": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "voodoo lounge": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "tangents": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "transmission": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "my generation - the very best of the who": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "serie sem limite (disc 1)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "serie sem limite (disc 2)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "ac\u00fastico": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "volume dois": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "battlestar galactica: the story so far": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "battlestar galactica, season 3": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "heroes, season 1": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "lost, season 3": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "lost, season 1": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "lost, season 2": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "achtung baby": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "all that you can't leave behind": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "b-sides 1980-1990": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "how to dismantle an atomic bomb": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "pop": [
+      [
+        "main.Album",
+        "Title"
+      ],
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "rattle and hum": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the best of 1980-1990": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "war": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "zooropa": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "ub40 the best of - volume two [uk]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "diver down": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the best of van halen, vol. i": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "van halen": [
+      [
+        "main.Album",
+        "Title"
+      ],
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "van halen iii": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "contraband": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "vinicius de moraes": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "ao vivo [import]": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the office, season 1": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the office, season 2": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the office, season 3": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "un-led-ed": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "battlestar galactica (classic), season 1": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "aquaman": [
+      [
+        "main.Album",
+        "Title"
+      ],
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "instant karma: the amnesty international campaign to save darfur": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "speak of the devil": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "20th century masters - the millennium collection: the best of scorpions": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "house of pain": [
+      [
+        "main.Album",
+        "Title"
+      ],
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "radio brasil (o som da jovem vanguarda) - seleccao de henrique amaro": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "cake: b-sides and rarities": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "lost, season 4": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "quiet songs": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "muso ko": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "realize": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "every kind of light": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "duos ii": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "worlds": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the best of beethoven": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "temple of the dog": [
+      [
+        "main.Album",
+        "Title"
+      ],
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "carry on": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "revelations": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "adorate deum: gregorian chant from the proper of the mass": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "allegri: miserere": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "pachelbel: canon & gigue": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "vivaldi: the four seasons": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "bach: violin concertos": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "bach: goldberg variations": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "bach: the cello suites": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "handel: the messiah (highlights)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the world of classical favourites": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "sir neville marriner: a celebration": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "mozart: wind concertos": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "haydn: symphonies 99 - 104": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "beethoven: symhonies nos. 5 & 6": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "a soprano inspired": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "great opera choruses": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "wagner: favourite overtures": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "faur\u00e9: requiem, ravel: pavane & others": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "tchaikovsky: the nutcracker": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the last night of the proms": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "puccini: madama butterfly - highlights": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "holst: the planets, op. 32 & vaughan williams: fantasies": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "pavarotti's opera made easy": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "great performances - barber's adagio and other romantic favorites for strings": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "carmina burana": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "a copland celebration, vol. i": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "bach: toccata & fugue in d minor": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "prokofiev: symphony no.1": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "scheherazade": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "bach: the brandenburg concertos": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "chopin: piano concertos nos. 1 & 2": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "mascagni: cavalleria rusticana": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "sibelius: finlandia": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "beethoven piano sonatas: moonlight & pastorale": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "great recordings of the century - mahler: das lied von der erde": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "elgar: cello concerto & vaughan williams: fantasias": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "adams, john: the chairman dances": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "tchaikovsky: 1812 festival overture, op.49, capriccio italien & beethoven: wellington's victory": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "palestrina: missa papae marcelli & allegri: miserere": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "prokofiev: romeo & juliet": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "strauss: waltzes": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "berlioz: symphonie fantastique": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "bizet: carmen highlights": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "english renaissance": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "handel: music for the royal fireworks (original version 1749)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "grieg: peer gynt suites & sibelius: pell\u00e9as et m\u00e9lisande": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "mozart gala: famous arias": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "scriabin: vers la flamme": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "armada: music from the courts of england and spain": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "mozart: symphonies nos. 40 & 41": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "back to black": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "frank": [
+      [
+        "main.Customer",
+        "FirstName"
+      ],
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "carried to dust (bonus track version)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "beethoven: symphony no. 6 'pastoral' etc.": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "bartok: violin & viola concertos": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "mendelssohn: a midsummer night's dream": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "bach: orchestral suites nos. 1 - 4": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "charpentier: divertissements, airs & concerts": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "south american getaway": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "g\u00f3recki: symphony no. 3": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "purcell: the fairy queen": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "the ultimate relexation album": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "purcell: music for the queen mary": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "weill: the seven deadly sins": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "j.s. bach: chaconne, suite in e minor, partita in e major & prelude, fugue and allegro": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "prokofiev: symphony no.5 & stravinksy: le sacre du printemps": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "szymanowski: piano works, vol. 1": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "nielsen: the six symphonies": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "great recordings of the century: paganini's 24 caprices": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "liszt - 12 \u00e9tudes d'execution transcendante": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "great recordings of the century - shubert: schwanengesang, 4 lieder": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "locatelli: concertos for violin, strings and continuo, vol. 3": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "respighi:pines of rome": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "schubert: the late string quartets & string quintet (3 cd's)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "monteverdi: l'orfeo": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "mozart: chamber music": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "koyaanisqatsi (soundtrack from the motion picture)": [
+      [
+        "main.Album",
+        "Title"
+      ]
+    ],
+    "ac/dc": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "accept": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "aerosmith": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "alanis morissette": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "alice in chains": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "ant\u00f4nio carlos jobim": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "apocalyptica": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "backbeat": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "billy cobham": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "black label society": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "bruce dickinson": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "buddy guy": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "caetano veloso": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "chico buarque": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "chico science & na\u00e7\u00e3o zumbi": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "cidade negra": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "cl\u00e1udio zoli": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "various artists": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "led zeppelin": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "frank zappa & captain beefheart": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "marcos valle": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "milton nascimento & bebeto": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "azymuth": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "gilberto gil": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "jo\u00e3o gilberto": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "bebel gilberto": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "jorge vercilo": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "baby consuelo": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "ney matogrosso": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "luiz melodia": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "nando reis": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "pedro lu\u00eds & a parede": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "o rappa": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "ed motta": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "banda black rio": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "fernanda porto": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "os cariocas": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "elis regina": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "milton nascimento": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "a cor do som": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "kid abelha": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "sandra de s\u00e1": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "jorge ben": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "hermeto pascoal": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "bar\u00e3o vermelho": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "edson, dj marky & dj patife featuring fernanda porto": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "metallica": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "queen": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "kiss": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "spyro gyra": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "green day": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "david coverdale": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "gonzaguinha": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "os mutantes": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "deep purple": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "santana": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "santana feat. dave matthews": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "santana feat. everlast": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "santana feat. rob thomas": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "santana feat. lauryn hill & cee-lo": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "santana feat. the project g&b": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "santana feat. man\u00e1": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "santana feat. eagle-eye cherry": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "santana feat. eric clapton": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "miles davis": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "gene krupa": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "toquinho & vin\u00edcius": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "vin\u00edcius de moraes & baden powell": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "vin\u00edcius de moraes": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "vin\u00edcius e qurteto em cy": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "vin\u00edcius e odette lara": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "vinicius, toquinho & quarteto em cy": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "creedence clearwater revival": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "c\u00e1ssia eller": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "def leppard": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "dennis chambers": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "djavan": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "eric clapton": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "faith no more": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "falamansa": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "foo fighters": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "frank sinatra": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "funk como le gusta": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "godsmack": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "guns n' roses": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "incognito": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "james brown": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "jamiroquai": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "jet": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "jimi hendrix": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "joe satriani": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "jota quest": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "jo\u00e3o suplicy": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "judas priest": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "legi\u00e3o urbana": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "lenny kravitz": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "lulu santos": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "marillion": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "marisa monte": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "marvin gaye": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "men at work": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "mot\u00f6rhead": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "mot\u00f6rhead & girlschool": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "m\u00f4nica marianno": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "m\u00f6tley cr\u00fce": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "nirvana": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "o ter\u00e7o": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "os paralamas do sucesso": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "ozzy osbourne": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "page & plant": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "passengers": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "paul d'ianno": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "peter tosh": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "pink floyd": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "planet hemp": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "r.e.m. feat. kate pearson": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "r.e.m. feat. krs-one": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "r.e.m.": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "raimundos": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "red hot chili peppers": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "rush": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "simply red": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "skank": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "smashing pumpkins": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "soundgarden": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "stevie ray vaughan & double trouble": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "stone temple pilots": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "system of a down": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "terry bozzio, tony levin & steve stevens": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the black crowes": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the clash": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the cult": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the police": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the rolling stones": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the tea party": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the who": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "tim maia": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "tit\u00e3s": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "battlestar galactica": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "heroes": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "lost": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "u2": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "ub40": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "velvet revolver": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "whitesnake": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "zeca pagodinho": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the office": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "dread zeppelin": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "battlestar galactica (classic)": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "christina aguilera featuring bigelf": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "aerosmith & sierra leone's refugee allstars": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "los lonely boys": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "corinne bailey rae": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "dhani harrison & jakob dylan": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "jackson browne": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "avril lavigne": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "big & rich": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "youssou n'dour": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "black eyed peas": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "jack johnson": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "ben harper": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "snow patrol": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "matisyahu": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the postal service": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "jaguares": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the flaming lips": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "jack's mannequin & mick fleetwood": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "regina spektor": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "scorpions": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "xis": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "nega gizza": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "gustavo & andres veiga & salazar": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "rodox": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "charlie brown jr.": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "pedro lu\u00eds e a parede": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "los hermanos": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "mundo livre s/a": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "otto": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "instituto": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "na\u00e7\u00e3o zumbi": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "dj dolores & orchestra santa massa": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "seu jorge": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "sabotage e instituto": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "stereo maracana": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "cake": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "aisha duo": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "habib koit\u00e9 and bamada": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "karsh kale": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the posies": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "luciana souza/romero lubambo": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "aaron goldberg": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "nicolaus esterhazy sinfonia": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "chris cornell": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "alberto turco & nova schola gregoriana": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "richard marlow & the choir of trinity college, cambridge": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "english concert & trevor pinnock": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "anne-sophie mutter, herbert von karajan & wiener philharmoniker": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "hilary hahn, jeffrey kahane, los angeles chamber orchestra & margaret batjer": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "wilhelm kempff": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "yo-yo ma": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "scholars baroque ensemble": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "academy of st. martin in the fields & sir neville marriner": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "academy of st. martin in the fields chamber ensemble & sir neville marriner": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "berliner philharmoniker, claudio abbado & sabine meyer": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "royal philharmonic orchestra & sir thomas beecham": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "orchestre r\u00e9volutionnaire et romantique & john eliot gardiner": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "britten sinfonia, ivor bolton & lesley garrett": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "chicago symphony chorus, chicago symphony orchestra & sir georg solti": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "sir georg solti & wiener philharmoniker": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "academy of st. martin in the fields, john birch, sir neville marriner & sylvia mcnair": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "london symphony orchestra & sir charles mackerras": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "barry wordsworth & bbc concert orchestra": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "herbert von karajan, mirella freni & wiener philharmoniker": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "eugene ormandy": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "luciano pavarotti": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "leonard bernstein & new york philharmonic": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "boston symphony orchestra & seiji ozawa": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "aaron copland & london symphony orchestra": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "ton koopman": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "sergei prokofiev & yuri temirkanov": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "chicago symphony orchestra & fritz reiner": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "orchestra of the age of enlightenment": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "emanuel ax, eugene ormandy & philadelphia orchestra": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "james levine": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "berliner philharmoniker & hans rosbaud": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "maurizio pollini": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "academy of st. martin in the fields, sir neville marriner & william bennett": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "gustav mahler": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "felix schmidt, london symphony orchestra & rafael fr\u00fchbeck de burgos": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "edo de waart & san francisco symphony": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "antal dor\u00e1ti & london symphony orchestra": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "choir of westminster abbey & simon preston": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "michael tilson thomas & san francisco symphony": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "chor der wiener staatsoper, herbert von karajan & wiener philharmoniker": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the king's singers": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "berliner philharmoniker & herbert von karajan": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "sir georg solti, sumi jo & wiener philharmoniker": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "christopher o'riley": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "fretwork": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "amy winehouse": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "calexico": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "otto klemperer & philharmonia orchestra": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "yehudi menuhin": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "philharmonia orchestra & sir neville marriner": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "academy of st. martin in the fields, sir neville marriner & thurston dart": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "les arts florissants & william christie": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "the 12 cellists of the berlin philharmonic": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "adrian leaper & doreen de feis": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "roger norrington, london classical players": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "charles dutoit & l'orchestre symphonique de montr\u00e9al": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "equale brass ensemble, john eliot gardiner & munich monteverdi orchestra and choir": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "kent nagano and orchestre de l'op\u00e9ra de lyon": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "julian bream": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "martin roscoe": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "g\u00f6teborgs symfoniker & neeme j\u00e4rvi": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "itzhak perlman": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "michele campanella": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "gerald moore": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "mela tenenbaum, pro musica prague & richard kapp": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "emerson string quartet": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "c. monteverdi, nigel rogers - chiaroscuro; london baroque; london cornett & sackbu": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "nash ensemble": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "philip glass ensemble": [
+      [
+        "main.Artist",
+        "Name"
+      ]
+    ],
+    "lu\u00eds": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "leonie": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "fran\u00e7ois": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "bj\u00f8rn": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "franti\u0161ek": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "helena": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "astrid": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "daan": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "kara": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "eduardo": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "alexandre": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "roberto": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "fernanda": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "mark": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "jennifer": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "jack": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "michelle": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "tim": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "dan": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "kathy": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "heather": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "john": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "victor": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "richard": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "patrick": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "julia": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "robert": [
+      [
+        "main.Customer",
+        "FirstName"
+      ],
+      [
+        "main.Employee",
+        "FirstName"
+      ]
+    ],
+    "edward": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "martha": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "aaron": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "ellie": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "jo\u00e3o": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "madalena": [
+      [
+        "main.Track",
+        "Name"
+      ],
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "hannah": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "fynn": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "niklas": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "camille": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "dominique": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "marc": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "wyatt": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "isabelle": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "terhi": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "ladislav": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "hugh": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "lucas": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "johannes": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "stanis\u0142aw": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "enrique": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "joakim": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "emma": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "phil": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "steve": [
+      [
+        "main.Customer",
+        "FirstName"
+      ],
+      [
+        "main.Employee",
+        "FirstName"
+      ]
+    ],
+    "diego": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "luis": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "manoj": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "puja": [
+      [
+        "main.Customer",
+        "FirstName"
+      ]
+    ],
+    "gon\u00e7alves": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "k\u00f6hler": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "tremblay": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "hansen": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "wichterlov\u00e1": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "hol\u00fd": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "gruber": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "peeters": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "nielsen": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "martins": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "rocha": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "almeida": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "ramos": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "philips": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "peterson": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "harris": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "smith": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "brooks": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "goyer": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "miller": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "chase": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "leacock": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "gordon": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "ralston": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "stevens": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "cunningham": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "gray": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "barnett": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "brown": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "francis": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "silk": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "mitchell": [
+      [
+        "main.Employee",
+        "LastName"
+      ],
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "sullivan": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "fernandes": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "sampaio": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "schneider": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "zimmermann": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "schr\u00f6der": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "bernard": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "lefebvre": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "dubois": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "girard": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "mercier": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "h\u00e4m\u00e4l\u00e4inen": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "kov\u00e1cs": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "o'reilly": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "mancini": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "van der berg": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "w\u00f3jcik": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "mu\u00f1oz": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "johansson": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "jones": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "hughes": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "murray": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "taylor": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "guti\u00e9rrez": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "rojas": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "pareek": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "srivastava": [
+      [
+        "main.Customer",
+        "LastName"
+      ]
+    ],
+    "s\u00e3o jos\u00e9 dos campos": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "stuttgart": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "montr\u00e9al": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "oslo": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "prague": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "vienne": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "brussels": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "copenhagen": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "s\u00e3o paulo": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "rio de janeiro": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "bras\u00edlia": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "edmonton": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ],
+      [
+        "main.Employee",
+        "City"
+      ]
+    ],
+    "vancouver": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "mountain view": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "redmond": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "new york": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "cupertino": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "reno": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "orlando": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "boston": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "chicago": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "madison": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "fort worth": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "tucson": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "salt lake city": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "toronto": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "ottawa": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "halifax": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "winnipeg": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "yellowknife": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "lisbon": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "porto": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "berlin": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "frankfurt": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "paris": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "lyon": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "bordeaux": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "dijon": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "helsinki": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "budapest": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "dublin": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "rome": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "amsterdam": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "warsaw": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "madrid": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "stockholm": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "london": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "edinburgh": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "sidney": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "buenos aires": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "santiago": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "delhi": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "bangalore": [
+      [
+        "main.Invoice",
+        "BillingCity"
+      ],
+      [
+        "main.Customer",
+        "City"
+      ]
+    ],
+    "brazil": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "germany": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "canada": [
+      [
+        "main.Employee",
+        "Country"
+      ],
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "norway": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "czech republic": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "austria": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "belgium": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "denmark": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "usa": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "portugal": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "france": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "finland": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "hungary": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "ireland": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "italy": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "netherlands": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "poland": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "spain": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "sweden": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "united kingdom": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "australia": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "argentina": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "chile": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "india": [
+      [
+        "main.Invoice",
+        "BillingCountry"
+      ],
+      [
+        "main.Customer",
+        "Country"
+      ]
+    ],
+    "adams": [
+      [
+        "main.Employee",
+        "LastName"
+      ]
+    ],
+    "edwards": [
+      [
+        "main.Employee",
+        "LastName"
+      ]
+    ],
+    "peacock": [
+      [
+        "main.Employee",
+        "LastName"
+      ]
+    ],
+    "park": [
+      [
+        "main.Employee",
+        "LastName"
+      ]
+    ],
+    "johnson": [
+      [
+        "main.Employee",
+        "LastName"
+      ]
+    ],
+    "king": [
+      [
+        "main.Employee",
+        "LastName"
+      ]
+    ],
+    "callahan": [
+      [
+        "main.Employee",
+        "LastName"
+      ]
+    ],
+    "andrew": [
+      [
+        "main.Employee",
+        "FirstName"
+      ]
+    ],
+    "nancy": [
+      [
+        "main.Employee",
+        "FirstName"
+      ]
+    ],
+    "jane": [
+      [
+        "main.Employee",
+        "FirstName"
+      ]
+    ],
+    "margaret": [
+      [
+        "main.Employee",
+        "FirstName"
+      ]
+    ],
+    "michael": [
+      [
+        "main.Employee",
+        "FirstName"
+      ]
+    ],
+    "laura": [
+      [
+        "main.Employee",
+        "FirstName"
+      ]
+    ],
+    "general manager": [
+      [
+        "main.Employee",
+        "Title"
+      ]
+    ],
+    "sales manager": [
+      [
+        "main.Employee",
+        "Title"
+      ]
+    ],
+    "sales support agent": [
+      [
+        "main.Employee",
+        "Title"
+      ]
+    ],
+    "it manager": [
+      [
+        "main.Employee",
+        "Title"
+      ]
+    ],
+    "it staff": [
+      [
+        "main.Employee",
+        "Title"
+      ]
+    ],
+    "calgary": [
+      [
+        "main.Employee",
+        "City"
+      ]
+    ],
+    "lethbridge": [
+      [
+        "main.Employee",
+        "City"
+      ]
+    ],
+    "rock": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "jazz": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "metal": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "alternative & punk": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "rock and roll": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "blues": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "latin": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "reggae": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "soundtrack": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "bossa nova": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "easy listening": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "heavy metal": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "r&b/soul": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "electronica/dance": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "world": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "hip hop/rap": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "science fiction": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "tv shows": [
+      [
+        "main.Playlist",
+        "Name"
+      ],
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "sci fi & fantasy": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "drama": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "comedy": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "alternative": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "classical": [
+      [
+        "main.Playlist",
+        "Name"
+      ],
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "opera": [
+      [
+        "main.Genre",
+        "Name"
+      ]
+    ],
+    "mpeg audio file": [
+      [
+        "main.MediaType",
+        "Name"
+      ]
+    ],
+    "protected aac audio file": [
+      [
+        "main.MediaType",
+        "Name"
+      ]
+    ],
+    "protected mpeg-4 video file": [
+      [
+        "main.MediaType",
+        "Name"
+      ]
+    ],
+    "purchased aac audio file": [
+      [
+        "main.MediaType",
+        "Name"
+      ]
+    ],
+    "aac audio file": [
+      [
+        "main.MediaType",
+        "Name"
+      ]
+    ],
+    "music": [
+      [
+        "main.Playlist",
+        "Name"
+      ]
+    ],
+    "movies": [
+      [
+        "main.Playlist",
+        "Name"
+      ]
+    ],
+    "audiobooks": [
+      [
+        "main.Playlist",
+        "Name"
+      ]
+    ],
+    "90\u2019s music": [
+      [
+        "main.Playlist",
+        "Name"
+      ]
+    ],
+    "music videos": [
+      [
+        "main.Playlist",
+        "Name"
+      ]
+    ],
+    "brazilian music": [
+      [
+        "main.Playlist",
+        "Name"
+      ]
+    ],
+    "classical 101 - deep cuts": [
+      [
+        "main.Playlist",
+        "Name"
+      ]
+    ],
+    "classical 101 - next steps": [
+      [
+        "main.Playlist",
+        "Name"
+      ]
+    ],
+    "classical 101 - the basics": [
+      [
+        "main.Playlist",
+        "Name"
+      ]
+    ],
+    "grunge": [
+      [
+        "main.Playlist",
+        "Name"
+      ]
+    ],
+    "heavy metal classic": [
+      [
+        "main.Playlist",
+        "Name"
+      ]
+    ],
+    "on-the-go 1": [
+      [
+        "main.Playlist",
+        "Name"
+      ]
+    ],
+    "for those about to rock (we salute you)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "fast as a shark": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "princess of the dawn": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "put the finger on you": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "let's get it up": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "inject the venom": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "snowballed": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "evil walks": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "c.o.d.": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "breaking the rules": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "night of the long knives": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "spellbound": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "go down": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "dog eat dog": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bad boy boogie": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "problem child": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "overdose": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hell ain't a bad place to be": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "whole lotta rosie": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "walk on water": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "love in an elevator": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "rag doll": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "what it takes": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "dude (looks like a lady)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "janie's got a gun": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cryin'": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "amazing": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "blind man": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "deuces are wild": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the other side": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "crazy": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "eat the rich": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "angel": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "livin' on the edge": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "all i really want": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "you oughta know": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "perfect": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hand in my pocket": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "right through you": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "forgiven": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "you learn": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "head over feet": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mary jane": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "ironic": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "not the doctor": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "wake up": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "you oughta know (alternate)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "we die young": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "man in the box": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sea of sorrow": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bleed the freak": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i can't remember": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "love, hate, love": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "it ain't like that": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sunshine": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "put you down": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "confusion": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i know somethin (bout you)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "real thing": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "desafinado": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "garota de ipanema": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "samba de uma nota s\u00f3 (one note samba)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "por causa de voc\u00ea": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "ligia": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "fotografia": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "dindi (dindi)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "se todos fossem iguais a voc\u00ea (instrumental)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "falando de amor": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "angela": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "corcovado (quiet nights of quiet stars)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "outra vez": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "o boto (b\u00f4to)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "canta, canta mais": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "enter sandman": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "harvester of sorrow": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the unforgiven": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sad but true": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "creeping death": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "wherever i may roam": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "welcome home (sanitarium)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cochise": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "show me how to live": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "gasoline": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "what you are": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "like a stone": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "set it off": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "shadow on the sun": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i am the highway": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "exploder": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hypnotize": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bring'em back alive": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "light my way": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "getaway car": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the last remaining light": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "your time has come": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "be yourself": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "doesn't remind me": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "drown me slowly": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "heaven's dead": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the worm": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "man or animal": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "yesterday to tomorrow": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "dandelion": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "#1 zero": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the curse": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "money": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "long tall sally": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bad boy": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "twist and shout": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "please mr. postman": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "c'mon everybody": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "rock 'n' roll music": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "slow down": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "roadrunner": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "carol": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "good golly miss molly": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "20 flight rock": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "quadrant": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "snoopy's search-red baron": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "spanish moss-\"a sound portrait\"-spanish moss": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "moon germs": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "stratus": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the pleasant pheasant": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "solo-panhandler": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "do what cha wanna": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "intro/ low down": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "13 years of grief": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "stronger than death": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "all for you": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "super terrorizer": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "phoney smile fake hellos": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lost my better half": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bored to tears": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a.n.d.r.o.t.a.z.": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "born to booze": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "world of trouble": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "no more tears": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the begining... at last": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "heart of gold": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "snowblind": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "like a bird": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "blood in the wall": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the beginning...at last": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the wizard": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "behind the wall of sleep": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "n.i.b.": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "evil woman": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sleeping village": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "warning": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "wheels of confusion / the straightener": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tomorrow's dream": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "changes": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "fx": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "supernaut": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cornucopia": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "laguna sunrise": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "st. vitus dance": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "under the sun/every day comes and goes": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "smoked pork": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "body count's in the house": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "now sports": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a statistic": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bowels of the devil": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the real problem": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "kkk bitch": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "d note": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "voodoo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the winner loses": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "there goes the neighborhood": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "oprah": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "evil dick": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "body count anthem": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "momma's gotta die tonight": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "freedom of speech": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "king in crimson": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the tower": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "killing floor": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "book of thel": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "gates of urizen": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "jerusalem": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "trupets of jericho": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "machine men": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the alchemist": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "realword": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "first time i met the blues": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "let me love you baby": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "stone crazy": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "pretty baby": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "when my left eye jumps": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "leave my girl alone": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "she suits me to a tee": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "keep it to myself (aka keep it to yourself)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "my time after awhile": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "too many ways (alternate)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "talkin' 'bout women obviously": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "jorge da capad\u00f3cia": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "medita\u00e7\u00e3o": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "terra": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "eclipse oculto": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "texto \"verdade tropical\"": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bem devagar": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "dr\u00e3o": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "saudosismo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "carolina": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sozinho": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "esse cara": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mel": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "linha do equador": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "odara": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a luz de tieta": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "atr\u00e1s da verd-e-rosa s\u00f3 n\u00e3o vai quem j\u00e1 morreu": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "vida boa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sozinho (hitmakers classic mix)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sozinho (hitmakers classic radio edit)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sozinho (ca\u00eadrum 'n' bass)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "essa mo\u00e7a ta diferente": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "vai passar": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "samba de orly": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bye, bye brasil": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "atras da porta": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tatuagem": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "o que ser\u00e1 (\u00e0 flor da terra)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "morena de angola": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "apesar de voc\u00ea": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a banda": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "com a\u00e7\u00facar e com afeto": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "brejo da cruz": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "meu caro amigo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "geni e o zepelim": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "trocando em mi\u00fados": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "vai trabalhar vagabundo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "gota d'\u00e1gua": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "constru\u00e7\u00e3o / deus lhe pague": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mateus enter": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "o cidad\u00e3o do mundo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "etnia": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "quilombo groove [instrumental]": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mac\u00f4": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "um passeio no mundo livre": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "samba do lado": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "maracatu at\u00f4mico": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "o encontro de isaac asimov com santos dumont no c\u00e9u": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "corpo de lama": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sobremesa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "manguetown": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "um sat\u00e9lite na cabe\u00e7a": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bai\u00e3o ambiental [instrumental]": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sangue de bairro": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "enquanto o mundo explode": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "interlude zumbi": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "crian\u00e7a de domingo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "amor de muito": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "samidarish [instrumental]": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "maracatu at\u00f4mico [atomic version]": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "maracatu at\u00f4mico [ragga mix]": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "maracatu at\u00f4mico [trip hop]": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "banditismo por uma questa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "rios pontes & overdrives": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cidade": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "praiera": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "samba makossa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "maracatu de tiro certeiro": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "salustiano song": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "antene se": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "risoflora": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lixo do mangue": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "computadores fazem arte": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "girassol": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a sombra da maldade": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "johnny b. goode": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "soldado da paz": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "firmamento": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "extra": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "o er\u00ea": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "podes crer": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a estrada": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "berlim": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "j\u00e1 foi": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "onde voc\u00ea mora?": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "pensamento": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "concilia\u00e7\u00e3o": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "realidade virtual": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mensagem": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a cor do sol": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "falar a verdade": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "doutor": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "na frente da tv": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "downtown": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "s\u00e1bado a noite": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "eu tamb\u00e9m quero beijar": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "noite do prazer": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "\u00e0 francesa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cada um cada um (a namoradeira)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "amor demais": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "f\u00e9rias": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "gostava tanto de voc\u00ea": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "flor do futuro": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "felicidade urgente": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "livre pra viver": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "dig-dig, lambe-lambe (ao vivo)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "perer\u00ea": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tribotchan": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tapa aqui, descobre ali": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "daniela": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bate lata": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "garotas do brasil": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "levada do amor (ailoviu)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lavadeira": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "reboladeira": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "\u00e9 que nessa encarna\u00e7\u00e3o eu nasci manga": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "reggae tchan": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "my love": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "latinha de cerveja": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "you shook me": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i can't quit you baby": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "communication breakdown": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "dazed and confused": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the girl i love she got long black wavy hair": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "what is and should never be": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "communication breakdown(2)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "travelling riverside blues": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "whole lotta love": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "somethin' else": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "communication breakdown(3)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i can't quit you baby(2)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "you shook me(2)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "how many more times": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "debra kadabra": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "carolina hard-core ecstasy": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sam with the showing scalp flat top": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "poofter's froth wyoming plans ahead": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "200 years old": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cucamonga": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "advance romance": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "man with the woman head": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "muffin man": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "vai-vai 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "x-9 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "gavioes 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "nene 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "rosas de ouro 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mocidade alegre 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "camisa verde 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "leandro de itaquera 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tucuruvi 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "aguia de ouro 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "ipiranga 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "morro da casa verde 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "perola negra 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sao lucas 2001": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "guanabara": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mas que nada": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "v\u00f4o sobre o horizonte": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a paz": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "wave (vou te contar)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "\u00e1gua de beber": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "samba da ben\u00e7aco": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "pode parar": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "menino do rio": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "ando meio desligado": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mist\u00e9rio da ra\u00e7a": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "all star": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "menina bonita": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "pescador de ilus\u00f5es": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "\u00e0 vontade (live mix)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "maria fuma\u00e7a": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sambassim (dj patife remix)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tim tim por tim tim": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tarde em itapo\u00e3": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tanto tempo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "eu vim da bahia - live": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "al\u00f4 al\u00f4 marciano": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "linha do horizonte": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "only a dream in rio": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "abrir a porta": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "alice": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "momentos que marcam": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "um jantar pra dois": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bumbo da mangueira": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mr funk samba": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "santo antonio": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "por voc\u00ea": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "s\u00f3 tinha de ser com voc\u00ea": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "free speech for the dumb": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "it's electric": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sabbra cadabra": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "turn the page": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "die die my darling": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "loverman": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mercyful fate": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "astronomy": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "whiskey in the jar": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tuesday's gone": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the more i see": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a kind of magic": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "under pressure": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "radio ga ga": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i want it all": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i want to break free": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "innuendo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "it's a hard life": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "breakthru": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "who wants to live forever": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "headlong": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the miracle": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i'm going slightly mad": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the invisible man": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hammer to fall": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "friends will be friends": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the show must go on": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "one vision": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "detroit rock city": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "black diamond": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hard luck woman": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sure know something": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "love gun": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "deuce": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "goin' blind": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "shock me": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "do you love me": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "she": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i was made for loving you": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "shout it out loud": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "god of thunder": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "calling dr. love": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "beth": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "strutter": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "rock and roll all nite": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cold gin": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "plaster caster": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "god gave rock 'n' roll to you": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "de la luz": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "westwood moon": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "midnight": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "playtime": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "surrender": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "valentino's": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "believe": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "as we sleep": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "when evening falls": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "j squared": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "best thing": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "maria": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "poprocks and coke": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "longview": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "welcome to paradise": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "basket case": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "when i come around": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "j.a.r. (jason andrew relva)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "geek stink breath": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "brain stew": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "jaded": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "walking contradiction": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "stuck with me": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hitchin' a ride": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "good riddance (time of your life)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "redundant": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "nice guys finish last": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "minority": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "waiting": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "macy's day parade": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "river song": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "she give me ...": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "don't you cry": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "love is blind": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "slave": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cry for love": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "living on love": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "midnight blue": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "too many tears": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "don't lie to me": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "wherever you may go": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "grito de alerta": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "n\u00e3o d\u00e1 mais pra segurar (explode cora\u00e7\u00e3o)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "come\u00e7aria tudo outra vez": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "o que \u00e9 o que \u00e9 ?": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sangrando": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "diga l\u00e1, cora\u00e7\u00e3o": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lindo lago do amor": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "eu apenas queria que vo\u00e7\u00ea soubesse": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "com a perna no mundo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "e vamos \u00e0 luta": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "um homem tamb\u00e9m chora (guerreiro menino)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "comportamento geral": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "ponto de interroga\u00e7\u00e3o": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "espere por mim, morena": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "meia-lua inteira": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "voce e linda": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "um indio": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "podres poderes": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "voce nao entende nada - cotidiano": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "o estrangeiro": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "qualquer coisa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sampa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "queixa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "o leaozinho": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "fora da ordem": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "alegria, alegria": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "balada do louco": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "top top": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "baby": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a e o z": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "panis et circenses": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "ch\u00e3o de estrelas": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "vida de cachorro": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bat macumba": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "desculpe babe": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "rita lee": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "posso perder minha mulher, minha m\u00e3e, desde que eu tenha o rock and roll": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "banho de lua": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "meu refrigerador n\u00e3o funciona": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "burn": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "gypsy": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lady double dealer": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mistreated": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "smoke on the water": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "you fool no one": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "custard pie": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the rover": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "in my time of dying": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "trampled under foot": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "kashmir": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "imperatriz": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "beija-flor": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "viradouro": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mocidade": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "unidos da tijuca": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "salgueiro": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mangueira": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "uni\u00e3o da ilha": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "grande rio": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "portela": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "caprichosos": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tradi\u00e7\u00e3o": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "imp\u00e9rio serrano": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tuiuti": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "(da le) yaleo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "love of my life": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "put your lights on": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "africa bamba": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "smooth": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "do you like the way": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "maria maria": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "migra": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "corazon espinado": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "wishing it was": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "el farol": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "primavera": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the calling": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "solu\u00e7\u00e3o": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "manuel": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "entre e ou\u00e7a": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "um contrato com deus": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "vamos dan\u00e7ar": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "um love": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "seis da tarde": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "baixo rio": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sombras do meu destino": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "do you have other loves?": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "agora que o dia acordou": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "j\u00e1!!!": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a rua": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "now's the time": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "jeru": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "compulsion": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tempus fugit": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "walkin'": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "'round midnight": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bye bye blackbird": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "new rhumba": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "generique": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "summertime": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "so what": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the pan piper": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "someday my prince will come": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "my funny valentine (live)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "e.s.p.": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "nefertiti": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "petits machins (little stuff)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "miles runs the voodoo down": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "little church (live)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "black satin": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "jean pierre (live)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "time after time": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "portia": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "space truckin'": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "going down / highway star": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mistreated (alternate version)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "you fool no one (alternate version)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "jeepers creepers": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "blue rythm fantasy": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "drum boogie": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "let me off uptown": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "leave us leap": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "opus no.1": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "boogie blues": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "how high the moon": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "disc jockey jump": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bop boogie": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lemon drop": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "coronation drop": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "overtime": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "imagination": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "don't take your love from me": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "midget": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i'm coming virginia": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "payin' them dues blues": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "jungle drums": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "showcase": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "swedish schnapps": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "samba da b\u00ean\u00e7\u00e3o": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "pot-pourri n.\u00ba 4": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "onde anda voc\u00ea": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "samba da volta": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "canto de ossanha": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "pot-pourri n.\u00ba 5": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "formosa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "como \u00e9 duro trabalhar": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "minha namorada": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "por que ser\u00e1": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "berimbau": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "deixa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "pot-pourri n.\u00ba 2": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "samba em prel\u00fadio": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "carta ao tom 74": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "linha de passe (jo\u00e3o bosco)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "pela luz dos olhos teus (mi\u00facha e tom jobim)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "ch\u00e3o de giz (elba ramalho)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "marina (dorival caymmi)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "aquarela (toquinho)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cora\u00e7\u00e3o do agreste (faf\u00e1 de bel\u00e9m)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "dona (roupa nova)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "come\u00e7aria tudo outra vez (maria creuza)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "ca\u00e7ador de mim (s\u00e1 & guarabyra)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "romaria (renato teixeira)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "as rosas n\u00e3o falam (beth carvalho)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "wave (os cariocas)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "garota de ipanema (dick farney)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "preciso apender a viver s\u00f3 (maysa)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "susie q": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i put a spell on you": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "proud mary": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bad moon rising": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lodi": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "green river": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "commotion": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "down on the corner": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "fortunate son": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "travelin' band": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "who'll stop the rain": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "up around the bend": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "run through the jungle": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lookin' out my back door": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "long as i can see the light": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i heard it through the grapevine": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "have you ever seen the rain?": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hey tonight": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sweet hitch-hiker": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "someday never comes": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "walking on the water": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "suzie-q, pt. 2": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "born on the bayou": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tombstone shadow": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "wrote a song for everyone": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "night time is the right time": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cotton fields": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "it came out of the sky": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "don't look now": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the midnight special": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "before you accuse me": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "my baby left me": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "pagan baby": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "(wish i could) hideaway": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "it's just a thought": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "molina": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "born to move": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lookin' for a reason": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hello mary lou": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "gatas extraordin\u00e1rias": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "brasil": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "eu sou neguinha (ao vivo)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "gera\u00e7\u00e3o coca-cola (ao vivo)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lanterna dos afogados": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "coron\u00e9 antonio bento": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "voc\u00ea passa, eu acho gra\u00e7a (ao vivo)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "meu mundo fica completo (com voc\u00ea)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "1\u00b0 de julho": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "m\u00fasica urbana 2": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "vida bandida (ao vivo)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "palavras ao vento": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "n\u00e3o sei o que eu quero da vida": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "woman of the world (ao vivo)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "juventude transviada (ao vivo)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "malandragem": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "o segundo sol": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "smells like teen spirit (ao vivo)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "e.c.t.": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "todo amor que houver nesta vida": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "metr\u00f4. linha 743": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "n\u00f3s (ao vivo)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "na cad\u00eancia do samba": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "admir\u00e1vel gado novo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "eleanor rigby": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "socorro": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "blues da piedade": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "rubens": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "n\u00e3o deixe o samba morrer - cassia eller e alcione": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mis penas lloraba yo (ao vivo) soy gitano (tangos)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "comin' home": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lady luck": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "gettin' tighter": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "dealer": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i need love": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "drifter": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "love child": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "this time around / owed to 'g' [instrumental]": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "you keep on moving": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "speed king": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bloodsucker": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "child in time": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "flight of the rat": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "into the fire": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "living wreck": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hard lovin' man": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "no no no": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "strange kind of woman": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "anyone's daughter": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the mule": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "fools": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "no one came": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "knocking at your back door": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bad attitude": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "child in time (son of aleric - instrumental)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "nobody's home": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "black night": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "perfect strangers": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the unwritten law": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "call of the wild": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hush": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "space trucking": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "highway star": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "maybe i'm a leo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "pictures of home": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "never before": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lazy": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "vavoom : ted the mechanic": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "loosen my strings": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "soon forgotten": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sometimes i feel like screaming": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cascades : i'm not your lover": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the aviator": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "rosa's cantina": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a castle full of rascals": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a touch away": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hey cisco": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "somebody stole my guitar": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the purpendicular waltz": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "king of dreams": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the cut runs deep": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "fire in the basement": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "truth hurts": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "breakfast in bed": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "love conquers all": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "fortuneteller": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "too much is not enough": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "wicked ways": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "love don't mean a thing": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "holy man": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hold on": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "you can't do it right (with the one you love)": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "high ball shooter": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the gypsy": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "soldier of fortune": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lick it up": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "anya": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "talk about love": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "time to kill": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "ramshackle man": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a twist in the tail": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "nasty piece of work": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "solitaire": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "one man's meat": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "pour some sugar on me": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "photograph": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "love bites": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "let's get rocked": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "two steps behind [acoustic version]": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "animal": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "heaven is": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "rocket": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "when love & hate collide": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "action": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "make love like a man": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "armageddon it": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "have you ever needed someone so bad": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "rock of ages": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hysteria": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bringin' on the heartbreak": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "roll call": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "otay": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "groovus interruptus": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "paris on mine": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "in time": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "plan b": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "baltimore, dc": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "talkin loud and saying nothin": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "p\u00e9tala": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "meu bem-querer": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cigano": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "boa noite": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "fato consumado": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "faltando um peda\u00e7o": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "\u00e1libi": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "esquinas": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "se...": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "eu te devoro": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lil\u00e1s": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "acelerou": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "um amor puro": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "samurai": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "nem um dia": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "oceano": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a\u00e7ai": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "serrado": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "flor de lis": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "amar \u00e9 tudo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "azul": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "seduzir": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a carta": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sina": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "o b\u00eabado e a equilibrista": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "o mestre-sala dos mares": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "atr\u00e1s da porta": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "dois pra l\u00e1, dois pra c\u00e1": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "casa no campo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "romaria": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "al\u00f4, al\u00f4, marciano": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "me deixas louca": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "fascina\u00e7\u00e3o": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "saudosa maloca": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "as apar\u00eancias enganam": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "maria rosa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "aprendendo a jogar": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "layla": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "badge": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i feel free": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "sunshine of your love": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "crossroads": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "strange brew": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "white room": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "bell bottom blues": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cocaine": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i shot the sheriff": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "after midnight": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "swing low sweet chariot": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lay down sally": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "knockin on heavens door": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "wonderful tonight": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "let it grow": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "promises": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "i can't stand it": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "signe": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hey hey": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tears in heaven": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lonely stranger": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "nobody knows you when you're down & out": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "running on faith": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "walkin' blues": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "alberta": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "san francisco bay blues": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "malted milk": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "old love": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "rollin' and tumblin'": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "collision": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "stripsearch": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "last cup of sorrow": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "naked in front of the computer": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "helpless": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "mouth to mouth": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "ashes to ashes": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "she loves me not": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "got that feeling": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "paths of glory": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "home sick home": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "pristina": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "land of sunshine": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "caffeine": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "midlife crisis": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "rv": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "smaller and smaller": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "everything's ruined": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "malpractice": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "kindergarten": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "be aggressive": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "a small victory": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "crack hitler": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "jizzlobber": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "midnight cowboy": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "easy": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "get out": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "ricochet": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "evidence": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the gentle art of making enemies": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "star a.d.": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cuckoo for caca": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "caralho voador": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "ugly in the morning": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "digging the grave": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "take this bottle": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "king for a day": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "what a day": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the last to know": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "just a man": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "absolute zero": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "from out of nowhere": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "epic": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "falling to pieces": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "surprise! you're dead!": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "zombie eaters": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "underwater love": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the morning after": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "woodpecker from mars": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "war pigs": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "edge of the world": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "falamansa song": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "xote dos milagres": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "rindo \u00e0 toa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "confid\u00eancia": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "forr\u00f3 de t\u00f3quio": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "zeca violeiro": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "avisa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "principiando/decolagem": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "asas": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "medo de escuro": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "ora\u00e7\u00e3o": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "minha gata": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "desaforo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "in your honor": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "no way back": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "best of you": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "doa": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hell": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the last song": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "free me": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "resolve": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "the deepest blues are black": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "end over end": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "still": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "what if i do?": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "miracle": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "another round": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "friend of a friend": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "over and out": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "on the mend": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "virginia moon": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "cold day in the sun": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "razor": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "all my life": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "low": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "have it all": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "times like these": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "disenchanted lullaby": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "tired of you": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "halo": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "lonely as you": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "overdrive": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "burn away": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "come back": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "doll": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "monkey wrench": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "hey, johnny park!": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "my poor brain": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "wind up": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "up in arms": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "my hero": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "see you": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ],
+    "enough space": [
+      [
+        "main.Track",
+        "Name"
+      ]
+    ]
+  },
+  "metadata": {
+    "tables_scanned": 11
+  },
+  "db_name": "chinook"
+}

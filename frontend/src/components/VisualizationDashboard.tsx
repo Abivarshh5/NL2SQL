@@ -382,14 +382,49 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
                 {renderChart()}
             </div>
 
-            {/* ── Footer stats ───────────────────────────────── */}
+            {/* ── Footer with stats and export ─────────────── */}
             <div className="flex justify-between items-center px-2">
                 <div className="flex items-center gap-2 text-[10px] text-white/30 font-medium">
                     <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
                     {chartData.length} data points · {activeChart} chart
                 </div>
-                <div className="text-[10px] text-white/20">
-                    {rawResults?.length || 0} rows · {all.length} columns
+                <div className="flex items-center gap-2">
+                    <button 
+                        onClick={() => {
+                            const csv = [
+                                Object.keys(chartData[0] || {}).join(','),
+                                ...chartData.map(row => Object.values(row).join(','))
+                            ].join('\n');
+                            const blob = new Blob([csv], { type: 'text/csv' });
+                            const url = URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.href = url;
+                            a.download = `chart-data-${Date.now()}.csv`;
+                            a.click();
+                        }}
+                        className="px-2.5 py-1.5 text-[9px] bg-white/5 hover:bg-white/10 text-white/60 rounded border border-white/10 transition-all"
+                        title="Export data as CSV"
+                    >
+                        CSV
+                    </button>
+                    <button 
+                        onClick={() => {
+                            const json = JSON.stringify(chartData, null, 2);
+                            const blob = new Blob([json], { type: 'application/json' });
+                            const url = URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.href = url;
+                            a.download = `chart-data-${Date.now()}.json`;
+                            a.click();
+                        }}
+                        className="px-2.5 py-1.5 text-[9px] bg-white/5 hover:bg-white/10 text-white/60 rounded border border-white/10 transition-all"
+                        title="Export data as JSON"
+                    >
+                        JSON
+                    </button>
+                    <div className="text-[10px] text-white/20">
+                        {rawResults?.length || 0} rows · {all.length} cols
+                    </div>
                 </div>
             </div>
         </div>

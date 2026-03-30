@@ -5,6 +5,7 @@ Both server.py and eval_benchmark.py use this instead of duplicating setup logic
 """
 
 import os
+import re
 import time
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -25,10 +26,16 @@ logger = logging.getLogger(__name__)
 class QueryContext:
     """Pre-computed, reusable query infrastructure for text-to-SQL."""
 
-    def __init__(self, db_config: Optional[DatabaseConfig] = None):
+    def __init__(self, db_config: Optional[DatabaseConfig] = None, 
+                 use_history: bool = True, 
+                 history_limit: int = 3, 
+                 auto_limit: bool = True):
         self.db_config = db_config
         self.connector: Optional[DatabaseConnector] = None
         self.engine = None
+        self.use_history = use_history
+        self.history_limit = history_limit
+        self.auto_limit = auto_limit
 
         # These get populated in initialize()
         self.extractor: Optional[SchemaExtractor] = None
@@ -79,7 +86,7 @@ class QueryContext:
         logger.info("Table selector ready")
 
         # 4. LLM client (once)
-        self.llm_client = LLMFactory.get_client(provider="llama_server")
+        self.llm_client = LLMFactory.get_client(provider="llama_cpp")
 
         # 5. Offline Data Sampler (once)
         self.data_sampler = DataSampler(self.engine, self.schema_data)
@@ -135,10 +142,76 @@ class QueryContext:
 
     def get_join_paths(self, tables: set) -> list:
         """Cached Steiner-tree / shortest-path join retrieval."""
+        if not self.kg:
+            raise RuntimeError("KnowledgeGraph not initialized. Call initialize() first.")
+        
         key = frozenset(tables)
         if key not in self.join_path_cache:
             self.join_path_cache[key] = self.kg.find_multi_table_join_path(list(tables))
         return self.join_path_cache[key]
+
+    def _dedupe_by_short_name(self, tables: list) -> list:
+        """
+        If the extractor yields both qualified and unqualified duplicates
+        (e.g., main.Track and chinook.track), keep a single canonical table per short name.
+        """
+        if not tables:
+            return []
+
+        by_short = {}
+        for t in tables:
+            short = (t.split(".")[-1] if t else t).lower()
+            by_short.setdefault(short, []).append(t)
+
+        out = []
+        for short, variants in by_short.items():
+            if len(variants) == 1:
+                out.append(variants[0])
+                continue
+
+            # Prefer schema-qualified names that match the current DB namespace we already use.
+            preferred = None
+            for pref in ("chinook.", "main."):
+                for v in variants:
+                    if v.lower().startswith(pref):
+                        preferred = v
+                        break
+                if preferred:
+                    break
+            out.append(preferred or sorted(variants, key=lambda x: (len(x), x))[0])
+
+        return out
+
+    def _expand_tables_with_fk_targets(self, selected_tables: list, question: str) -> list:
+        """
+        Expand selected tables to include FK-referenced tables.
+        
+        Problem: Query "customers from New York" might select only 'address' table,
+        but 'address' has a FK to 'city' table. Without 'city', the LLM can't filter
+        by actual city names (address only has city_id, not city name).
+        
+        Solution: Scan selected tables for FK columns, and if the FK target table's
+        name appears in the question, auto-include it.
+        """
+        expanded = set(selected_tables)
+        question_lower = question.lower()
+        
+        # Scan each selected table for FK relationships
+        for table_name in selected_tables:
+            table_meta = self.schema_data["tables"].get(table_name, {})
+            foreign_keys = table_meta.get("foreign_keys", [])
+            
+            for fk in foreign_keys:
+                fk_target_table = fk.get("referred_table", "")
+                target_short_name = fk_target_table.split(".")[-1].lower() if "." in fk_target_table else fk_target_table.lower()
+                
+                # If FK target table name appears in question, include it
+                # E.g., question has "city" and address has FK to city -> include city table
+                if target_short_name in question_lower and target_short_name:
+                    expanded.add(fk_target_table)
+                    logger.info(f"Auto-expanded table: {table_name} → {fk_target_table} (found '{target_short_name}' in question)")
+        
+        return list(expanded)
 
     # ── Prompt Assembly ──
 
@@ -197,6 +270,18 @@ class QueryContext:
             schema_line = f"{table_name}: " + " | ".join(col_parts)
         return schema_line
 
+    def _save_schema_json(self):
+        """Save the current schema/KG as JSON for visualization."""
+        from pathlib import Path
+        import json
+        kg_output_dir = str(Path(__file__).resolve().parents[2] / "backend" / "output" / "kg")
+        if not Path(kg_output_dir).exists():
+            Path(kg_output_dir).mkdir(parents=True, exist_ok=True)
+        json_path = Path(kg_output_dir) / "current_schema.json"
+        with open(json_path, 'w') as f:
+            json.dump(self.kg.export_to_json(), f, indent=2)
+        return str(json_path)
+
     def _build_prompt(self, question: str, primary_tables: list,
                       bridge_tables: list, join_clauses: list, strategy: str = "baseline") -> str:
         """Assemble the full structured single-pass prompt."""
@@ -213,7 +298,7 @@ class QueryContext:
             
         schema_text = "\n".join(schema_sections).strip()
 
-        # Build join_hints_text
+        # Build join_hints_text with FK reference explanations
         join_hints_text = ""
         if strategy == "graphrag":
             if join_clauses:
@@ -229,12 +314,33 @@ class QueryContext:
                 join_hints_text = "[Single node - no edges needed]"
         else:
             if join_clauses:
-                join_hints_text = "\n".join([f"  {jc}" for jc in join_clauses])
+                join_hints = [f"  {jc}" for jc in join_clauses]
+                
+                # ADD FK explanations
+                join_hints.append("\n⚠️ Foreign Key References:")
+                for table_name in primary_tables:
+                    table_meta = self.schema_data["tables"].get(table_name, {})
+                    fks = table_meta.get("foreign_keys", [])
+                    for fk in fks:
+                        source_cols = fk.get("constrained_columns", [])
+                        target_table = fk.get("referred_table", "")
+                        target_cols = fk.get("referred_columns", [])
+                        if source_cols and target_table and target_cols:
+                            join_hints.append(
+                                f"  • {table_name}.{source_cols[0]} references {target_table}.{target_cols[0]}"
+                            )
+                            join_hints.append(
+                                f"    └─ Use: JOIN {target_table} ON {table_name}.{source_cols[0]} = {target_table}.{target_cols[0]}"
+                            )
+                
+                join_hints_text = "\n".join(join_hints)
             else:
                 join_hints_text = "None needed."
 
         # Build samples_text
         sample_sections = []
+        if not self.data_sampler:
+            raise RuntimeError("DataSampler not initialized. Call initialize() first.")
         samples = self.data_sampler.get_samples_for_tables(primary_tables)
         if samples:
             for t_name, t_data in samples.items():
@@ -256,7 +362,9 @@ class QueryContext:
 
         # Add ValueRAG Hint if strategy is applied
         value_hints_text = ""
-        if strategy == "valuerag" and self.value_indexer:
+        if strategy == "valuerag":
+            if not self.value_indexer:
+                raise RuntimeError("ValueIndexer not initialized. Call initialize() first.")
             value_hints = self.value_indexer.get_hint(question)
             if value_hints:
                 value_hints_text = f"\n\n=== Value RAG Hints ===\n{value_hints}"
@@ -266,15 +374,27 @@ class QueryContext:
 
 CRITICAL RULES — YOU MUST FOLLOW THESE:
 
-1. Negation handling:
+1. COLUMN HALLUCINATION PREVENTION (MOST IMPORTANT):
+   - ONLY use columns explicitly listed in the schema for each table.
+   - NEVER assume a column exists in a related table.
+   - NEVER use dot notation like "table1.related_field" unless that exact column is shown in the schema.
+   - If you need data from another table, you MUST JOIN that table first.
+   - Example: If you want city name but only see city_id in address, JOIN the city table.
+
+2. Foreign Key Handling:
+   - Always use the exact column names shown in join hints.
+   - If "address references city", use the JOIN exactly as shown: "JOIN city ON address.city_id = city.city_id".
+   - Never improvise or shorten join conditions.
+
+3. Negation handling:
    - For "do not have", "without", "not", use NOT EXISTS or LEFT JOIN + IS NULL.
    - Never ignore the word "not" or "do not".
 
-2. Counting:
+4. Counting:
    - Always use COUNT() with proper GROUP BY.
    - Make sure the join path is correct — never invent columns.
 
-3. Output rules:
+5. Output rules:
    - Generate ONLY the SQL query — nothing else.
    - Keep the query short and minimal (maximum 12 lines).
    - Use exact column names from the schema only.
@@ -296,6 +416,35 @@ Current question:
 """
         return prompt.strip()
 
+    def _build_repair_prompt(self, question: str, bad_sql: str, errors: list,
+                             primary_tables: list, bridge_tables: list,
+                             join_clauses: list, strategy: str = "baseline") -> str:
+        """Build a strict repair prompt when the model used invalid tables/columns."""
+        base_prompt = self._build_prompt(
+            question=question,
+            primary_tables=primary_tables,
+            bridge_tables=bridge_tables,
+            join_clauses=join_clauses,
+            strategy=strategy
+        )
+        errors_text = "\n".join(f"- {e}" for e in errors) if errors else "- Unknown error"
+        repair = f"""
+
+The previous SQL was invalid. Fix it.
+
+Invalid SQL:
+{bad_sql}
+
+Errors:
+{errors_text}
+
+Rules:
+- Use ONLY tables and columns shown in the schema above.
+- Do NOT invent any table or column.
+- Return ONLY the corrected SQL.
+"""
+        return (base_prompt + repair).strip()
+
     # ── Main Query Pipeline ──
 
     def answer_query(self, question: str, strategy: str = "baseline") -> dict:
@@ -307,12 +456,58 @@ Current question:
 
         # Stage 1: Table selection
         t0 = time.time()
+        if not self.table_selector:
+            raise RuntimeError("TableSelector not initialized. Call initialize() first.")
         selected_tables = self.table_selector.select_tables(question)
+
+        # Force-include tables hinted by value matches (prevents drift on entity-heavy queries).
+        if self.value_indexer:
+            try:
+                # If the user quoted a literal, only force-match entities that hit those quoted values.
+                quoted_literals = set()
+                for m in re.finditer(r"'([^']+)'|\"([^\"]+)\"", question):
+                    lit = (m.group(1) or m.group(2) or "").strip().lower()
+                    if lit:
+                        quoted_literals.add(lit)
+
+                entity_matches = self.value_indexer.lookup(question)
+                forced_tables = []
+                for em in entity_matches:
+                    score = float(em.get("score") or 0.0)
+                    if score < 0.90:
+                        continue
+                    word = (em.get("word") or "").strip().lower()
+                    col = (em.get("column") or "").strip().lower()
+                    tbl = em.get("table")
+                    if not tbl:
+                        continue
+
+                    # If user quoted something, don't force unrelated fuzzy hits.
+                    if quoted_literals and word not in quoted_literals:
+                        continue
+
+                    # Only force "name/title-ish" columns (avoids pulling in invoice/customer noise).
+                    if not (("name" in col) or ("title" in col)):
+                        continue
+
+                    forced_tables.append(tbl)
+                if forced_tables:
+                    selected_tables = list(set(selected_tables) | set(forced_tables))
+            except Exception as e:
+                logger.debug(f"Value index lookup failed: {e}")
+
+        # Lightweight synonym forcing (e.g., users say "songs" but schema uses "track").
+        q_lower = question.lower()
+        if any(w in q_lower for w in ["song", "songs", "track", "tracks", "music", "title"]):
+            trackish = [t for t in (self.schema_data or {}).get("tables", {}).keys() if "track" in t.lower()]
+            if trackish:
+                selected_tables = list(set(selected_tables) | set(trackish))
         timings["table_selection"] = time.time() - t0
         logger.info(f"Table selection took {timings['table_selection']:.2f} seconds")
         logger.info(f"Selected tables: {selected_tables}")
 
         if not selected_tables:
+            self._save_schema_json()
             return {
                 "error": "No relevant tables found for the question.",
                 "sql": None,
@@ -321,35 +516,62 @@ Current question:
                 "relevant_tables": [],
             }
 
-        # Stage 2: KG join retrieval — only needed if 2+ tables selected
+        # If schema extraction produced duplicates across namespaces, collapse them early.
+        selected_tables = self._dedupe_by_short_name(selected_tables)
+        
+        # NEW: Expand selected tables to include FK-related tables (using KG)
+        # E.g., if "address" is selected and question mentions "city", 
+        # auto-include the "city" table since address has city_id FK
+        expanded_tables = self._expand_tables_with_fk_targets(selected_tables, question)
+        expanded_tables = self._dedupe_by_short_name(expanded_tables)
+        logger.info(f"Expanded tables (with FK targets): {expanded_tables}")
+
+        # Stage 2: KG join retrieval — use expanded tables
         t0 = time.time()
-        if len(selected_tables) > 1:
-            join_clauses = self.get_join_paths(set(selected_tables))
+        if len(expanded_tables) > 1:
+            join_clauses = self.get_join_paths(set(expanded_tables))
+            logger.info(f"Found join clauses: {join_clauses}")
         else:
+            logger.info(f"Only {len(expanded_tables)} table(s) - no joins needed")
             join_clauses = []
         timings["join_retrieval"] = time.time() - t0
         logger.info(f"KG join retrieval took {timings['join_retrieval']:.2f} seconds")
 
-        # Separate primary vs bridge tables
-        primary_tables = list(selected_tables)
-        all_join_tables = set()
-
+        # Separate primary vs bridge tables.
+        # Important: if table selection is noisy, only keep the tables actually used by the join tree.
+        join_tree_tables = set()
         if isinstance(join_clauses, list):
-            # Extract table names from join clauses (they might be standard dicts with from_table/to_table)
             for jc in join_clauses:
                 if isinstance(jc, dict):
-                    all_join_tables.add(jc.get('from_table'))
-                    all_join_tables.add(jc.get('to_table'))
+                    if jc.get("from_table"):
+                        join_tree_tables.add(jc.get("from_table"))
+                    if jc.get("to_table"):
+                        join_tree_tables.add(jc.get("to_table"))
 
         # Standardize join formatting
         formatted_joins = []
+        logger.info(f"Processing {len(join_clauses)} join clause(s)...")
         for jc in join_clauses:
             if isinstance(jc, dict):
                 formatted_joins.append(f"JOIN {jc.get('to_table')} ON {jc.get('join_condition')}")
             else:
                 formatted_joins.append(str(jc))
+            logger.info(f"  Formatted join: {formatted_joins[-1]}")
 
-        bridge_tables = [t for t in all_join_tables if t and t not in primary_tables]
+        # Log join hints for user visibility
+        if formatted_joins:
+            logger.info(f"[JOIN HINTS] {len(formatted_joins)} join(s) to apply:")
+            for jh in formatted_joins:
+                logger.info(f"  {jh}")
+        else:
+            logger.info("[JOIN HINTS] None needed (single table query)")
+
+        if join_tree_tables:
+            primary_tables = [t for t in expanded_tables if t in join_tree_tables]
+            bridge_tables = [t for t in join_tree_tables if t and t not in primary_tables]
+        else:
+            primary_tables = list(expanded_tables)
+            bridge_tables = []
         logger.info(f"Primary: {primary_tables}, Bridge: {bridge_tables}")
 
         # Stage 3: Prompt assembly
@@ -360,6 +582,8 @@ Current question:
 
         # Stage 4: SQL generation
         t0 = time.time()
+        if not self.llm_client:
+            raise RuntimeError("LLM client not initialized. Call initialize() first.")
         raw_sql = self.llm_client.generate(prompt)
         timings["llm_generation"] = time.time() - t0
         logger.info(f"LLM inference took {timings['llm_generation']:.2f} seconds")
@@ -370,6 +594,10 @@ Current question:
 
         # Clean the SQL
         cleaned_sql = self._clean_sql(raw_sql)
+        
+        # Apply auto-limit if enabled and not already present
+        if self.auto_limit and "LIMIT" not in cleaned_sql.upper() and "COUNT(" not in cleaned_sql.upper():
+            cleaned_sql += "\nLIMIT 100"
 
         # Validate with sqlglot if available
         validation_errors = self._validate_sql(cleaned_sql, primary_tables + bridge_tables)
@@ -377,6 +605,38 @@ Current question:
             logger.warning(f"Validation errors: {validation_errors}")
             # Attempt auto-fix for common issues
             cleaned_sql = self._auto_fix_sql(cleaned_sql, validation_errors)
+            # Re-validate after auto-fix
+            validation_errors = self._validate_sql(cleaned_sql, primary_tables + bridge_tables)
+
+        # If still invalid, try a single repair pass with the LLM
+        if validation_errors:
+            logger.warning(f"Re-attempting SQL repair. Errors: {validation_errors}")
+            repair_prompt = self._build_repair_prompt(
+                question=question,
+                bad_sql=cleaned_sql,
+                errors=validation_errors,
+                primary_tables=primary_tables,
+                bridge_tables=bridge_tables,
+                join_clauses=formatted_joins,
+                strategy=strategy
+            )
+            repaired_sql = self.llm_client.generate(repair_prompt)
+            cleaned_sql = self._clean_sql(repaired_sql)
+            if self.auto_limit and "LIMIT" not in cleaned_sql.upper() and "COUNT(" not in cleaned_sql.upper():
+                cleaned_sql += "\nLIMIT 100"
+            validation_errors = self._validate_sql(cleaned_sql, primary_tables + bridge_tables)
+
+        # If still invalid, return error without executing
+        if validation_errors:
+            timings["execution"] = time.time() - t0
+            self._save_schema_json()
+            return {
+                "sql": cleaned_sql,
+                "results": None,
+                "timings": timings,
+                "error": f"SQL validation failed: {validation_errors}",
+                "relevant_tables": primary_tables + bridge_tables,
+            }
 
         # Execute
         try:
@@ -387,12 +647,16 @@ Current question:
             if exec_result["success"]:
                 row_count = len(exec_result.get("data") or [])
                 if self.history:
-                    self.history.save_interaction(
-                        session_id="server",
-                        user_query=question,
-                        generated_sql=cleaned_sql,
-                        result_summary=f"{row_count} rows returned"
-                    )
+                    try:
+                        self.history.save_interaction(
+                            session_id="server",
+                            user_query=question,
+                            generated_sql=cleaned_sql,
+                            result_summary=f"{row_count} rows returned"
+                        )
+                    except Exception as e:
+                        logger.warning(f"Failed to save interaction history: {e}")
+                self._save_schema_json()
                 return {
                     "sql": cleaned_sql,
                     "results": exec_result["data"],
@@ -402,12 +666,16 @@ Current question:
                 }
             else:
                 if self.history:
-                    self.history.save_interaction(
-                        session_id="server",
-                        user_query=question,
-                        generated_sql=cleaned_sql,
-                        result_summary=f"ERROR: {exec_result['error']}"
-                    )
+                    try:
+                        self.history.save_interaction(
+                            session_id="server",
+                            user_query=question,
+                            generated_sql=cleaned_sql,
+                            result_summary=f"ERROR: {exec_result['error']}"
+                        )
+                    except Exception as e:
+                        logger.warning(f"Failed to save interaction history: {e}")
+                self._save_schema_json()
                 return {
                     "sql": cleaned_sql,
                     "results": None,
@@ -417,6 +685,7 @@ Current question:
                 }
         except Exception as e:
             timings["execution"] = time.time() - t0
+            self._save_schema_json()
             return {
                 "sql": cleaned_sql,
                 "results": None,
@@ -460,19 +729,43 @@ Current question:
         if first_word in dangerous:
             return ""
 
-        # Add LIMIT if not present
-        if "LIMIT" not in sql.upper() and "COUNT(" not in sql.upper():
-            sql += "\nLIMIT 100"
-
         return sql
 
     def _validate_sql(self, sql: str, valid_tables: list) -> list:
         """Validate SQL against known schema using sqlglot."""
         errors = []
+        # Known tables (both fully-qualified and unqualified)
+        known_tables = set()
+        for t in (self.schema_data or {}).get("tables", {}).keys():
+            known_tables.add(t.lower())
+            if "." in t:
+                known_tables.add(t.split(".")[-1].lower())
+
+        def _normalize_table_token(tok: str) -> str:
+            tok = tok.strip().strip(";")
+            tok = tok.strip("`").strip('"').strip("'")
+            tok = tok.strip("[]").strip()
+            return tok
+
+        def _check_table_name(table_name: str):
+            if not table_name:
+                return
+            name = _normalize_table_token(table_name).lower()
+            if not name or name.startswith("(") or name in {"select"}:
+                return
+            short = name.split(".")[-1]
+            if name not in known_tables and short not in known_tables:
+                errors.append(f"Unknown table: {name}")
+
+        # Prefer sqlglot when available (more accurate), but do a cheap fallback otherwise.
         try:
             import sqlglot
         except ImportError:
-            return []  # Skip validation if sqlglot not installed
+            for m in re.finditer(r"\bFROM\b\s+([^\s;]+)", sql, flags=re.IGNORECASE):
+                _check_table_name(m.group(1))
+            for m in re.finditer(r"\bJOIN\b\s+([^\s;]+)", sql, flags=re.IGNORECASE):
+                _check_table_name(m.group(1))
+            return errors
 
         try:
             parsed = sqlglot.parse_one(sql)
@@ -480,13 +773,6 @@ Current question:
             return [f"Parse error: {e}"]
 
         # Check referenced tables exist in our schema
-        known_tables = set()
-        for t in self.schema_data.get("tables", {}).keys():
-            known_tables.add(t.lower())
-            # Also add unqualified name
-            if "." in t:
-                known_tables.add(t.split(".")[-1].lower())
-
         for table_node in parsed.find_all(sqlglot.exp.Table):
             table_ref = table_node.name.lower()
             schema_ref = table_node.db.lower() if table_node.db else None
@@ -518,8 +804,26 @@ Current question:
     def _auto_fix_sql(self, sql: str, errors: list) -> str:
         """Attempt automatic fixes for common SQL errors."""
         fixed = sql
+        # Simple synonym map for common user terms -> real tables
+        table_synonyms = {
+            "song": "track",
+            "songs": "track",
+            "tracks": "track",
+            "artists": "artist",
+            "albums": "album",
+        }
 
         for error in errors:
+            if error.startswith("Unknown table:"):
+                # Try synonym replacement first
+                bad_table = error.replace("Unknown table:", "").strip()
+                bad_table_short = bad_table.split(".")[-1].lower()
+                if bad_table_short in table_synonyms:
+                    replacement = table_synonyms[bad_table_short]
+                    pattern = r"\b" + re.escape(bad_table_short) + r"\b"
+                    fixed = re.sub(pattern, replacement, fixed)
+                    continue
+
             if error.startswith("Unknown column:"):
                 # Try fuzzy matching
                 parts = error.replace("Unknown column: ", "").split(".")

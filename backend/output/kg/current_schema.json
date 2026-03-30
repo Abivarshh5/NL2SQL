@@ -1,70 +1,302 @@
 {
     "nodes": [
         {
-            "id": "main.airlines",
+            "id": "album",
             "node_type": "table",
             "columns": [
-                "uid",
-                "Airline",
-                "Abbreviation",
-                "Country"
+                "AlbumId",
+                "Title",
+                "ArtistId"
             ],
             "primary_keys": [
-                "uid"
+                "AlbumId"
             ]
         },
         {
-            "id": "main.airports",
+            "id": "artist",
             "node_type": "table",
             "columns": [
+                "ArtistId",
+                "Name"
+            ],
+            "primary_keys": [
+                "ArtistId"
+            ]
+        },
+        {
+            "id": "customer",
+            "node_type": "table",
+            "columns": [
+                "CustomerId",
+                "FirstName",
+                "LastName",
+                "Company",
+                "Address",
                 "City",
-                "AirportCode",
-                "AirportName",
+                "State",
                 "Country",
-                "CountryAbbrev"
+                "PostalCode",
+                "Phone",
+                "Fax",
+                "Email",
+                "SupportRepId"
             ],
             "primary_keys": [
-                "AirportCode"
+                "CustomerId"
             ]
         },
         {
-            "id": "main.flights",
+            "id": "employee",
             "node_type": "table",
             "columns": [
-                "Airline",
-                "FlightNo",
-                "SourceAirport",
-                "DestAirport"
+                "EmployeeId",
+                "LastName",
+                "FirstName",
+                "Title",
+                "ReportsTo",
+                "BirthDate",
+                "HireDate",
+                "Address",
+                "City",
+                "State",
+                "Country",
+                "PostalCode",
+                "Phone",
+                "Fax",
+                "Email"
             ],
             "primary_keys": [
-                "Airline",
-                "FlightNo"
+                "EmployeeId"
+            ]
+        },
+        {
+            "id": "genre",
+            "node_type": "table",
+            "columns": [
+                "GenreId",
+                "Name"
+            ],
+            "primary_keys": [
+                "GenreId"
+            ]
+        },
+        {
+            "id": "invoice",
+            "node_type": "table",
+            "columns": [
+                "InvoiceId",
+                "CustomerId",
+                "InvoiceDate",
+                "BillingAddress",
+                "BillingCity",
+                "BillingState",
+                "BillingCountry",
+                "BillingPostalCode",
+                "Total"
+            ],
+            "primary_keys": [
+                "InvoiceId"
+            ]
+        },
+        {
+            "id": "invoiceline",
+            "node_type": "table",
+            "columns": [
+                "InvoiceLineId",
+                "InvoiceId",
+                "TrackId",
+                "UnitPrice",
+                "Quantity"
+            ],
+            "primary_keys": [
+                "InvoiceLineId"
+            ]
+        },
+        {
+            "id": "mediatype",
+            "node_type": "table",
+            "columns": [
+                "MediaTypeId",
+                "Name"
+            ],
+            "primary_keys": [
+                "MediaTypeId"
+            ]
+        },
+        {
+            "id": "playlist",
+            "node_type": "table",
+            "columns": [
+                "PlaylistId",
+                "Name"
+            ],
+            "primary_keys": [
+                "PlaylistId"
+            ]
+        },
+        {
+            "id": "playlisttrack",
+            "node_type": "table",
+            "columns": [
+                "PlaylistId",
+                "TrackId"
+            ],
+            "primary_keys": [
+                "PlaylistId",
+                "TrackId"
+            ]
+        },
+        {
+            "id": "track",
+            "node_type": "table",
+            "columns": [
+                "TrackId",
+                "Name",
+                "AlbumId",
+                "MediaTypeId",
+                "GenreId",
+                "Composer",
+                "Milliseconds",
+                "Bytes",
+                "UnitPrice"
+            ],
+            "primary_keys": [
+                "TrackId"
             ]
         }
     ],
     "links": [
         {
-            "source": "main.airports",
-            "target": "main.flights",
+            "source": "album",
+            "target": "artist",
             "relationship_type": "foreign_key",
             "source_columns": [
-                "SourceAirport"
+                "ArtistId"
             ],
             "target_columns": [
-                "AirportCode"
+                "ArtistId"
             ],
-            "join_condition": "main.flights.SourceAirport = main.airports.AirportCode",
-            "extra_fk_conditions": [
-                {
-                    "source_columns": [
-                        "DestAirport"
-                    ],
-                    "target_columns": [
-                        "AirportCode"
-                    ],
-                    "join_condition": "main.flights.DestAirport = main.airports.AirportCode"
-                }
-            ]
+            "join_condition": "album.ArtistId = artist.ArtistId"
+        },
+        {
+            "source": "album",
+            "target": "track",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "AlbumId"
+            ],
+            "target_columns": [
+                "AlbumId"
+            ],
+            "join_condition": "track.AlbumId = album.AlbumId"
+        },
+        {
+            "source": "customer",
+            "target": "employee",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "SupportRepId"
+            ],
+            "target_columns": [
+                "EmployeeId"
+            ],
+            "join_condition": "customer.SupportRepId = employee.EmployeeId"
+        },
+        {
+            "source": "customer",
+            "target": "invoice",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "CustomerId"
+            ],
+            "target_columns": [
+                "CustomerId"
+            ],
+            "join_condition": "invoice.CustomerId = customer.CustomerId"
+        },
+        {
+            "source": "employee",
+            "target": "employee",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "ReportsTo"
+            ],
+            "target_columns": [
+                "EmployeeId"
+            ],
+            "join_condition": "employee.ReportsTo = employee.EmployeeId"
+        },
+        {
+            "source": "genre",
+            "target": "track",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "GenreId"
+            ],
+            "target_columns": [
+                "GenreId"
+            ],
+            "join_condition": "track.GenreId = genre.GenreId"
+        },
+        {
+            "source": "invoice",
+            "target": "invoiceline",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "InvoiceId"
+            ],
+            "target_columns": [
+                "InvoiceId"
+            ],
+            "join_condition": "invoiceline.InvoiceId = invoice.InvoiceId"
+        },
+        {
+            "source": "invoiceline",
+            "target": "track",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "TrackId"
+            ],
+            "target_columns": [
+                "TrackId"
+            ],
+            "join_condition": "invoiceline.TrackId = track.TrackId"
+        },
+        {
+            "source": "mediatype",
+            "target": "track",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "MediaTypeId"
+            ],
+            "target_columns": [
+                "MediaTypeId"
+            ],
+            "join_condition": "track.MediaTypeId = mediatype.MediaTypeId"
+        },
+        {
+            "source": "playlist",
+            "target": "playlisttrack",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "PlaylistId"
+            ],
+            "target_columns": [
+                "PlaylistId"
+            ],
+            "join_condition": "playlisttrack.PlaylistId = playlist.PlaylistId"
+        },
+        {
+            "source": "playlisttrack",
+            "target": "track",
+            "relationship_type": "foreign_key",
+            "source_columns": [
+                "TrackId"
+            ],
+            "target_columns": [
+                "TrackId"
+            ],
+            "join_condition": "playlisttrack.TrackId = track.TrackId"
         }
     ]
 }

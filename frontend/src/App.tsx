@@ -17,6 +17,7 @@ import {
 import axios from 'axios';
 import DatabaseStatusCard from './components/DatabaseStatusCard';
 import DatabaseConfigPanel from './components/DatabaseConfigPanel';
+import VisualizationDashboard from './components/VisualizationDashboard';
 
 const App: React.FC = () => {
     const [view, setView] = useState<'graph' | 'data'>('graph');
@@ -28,6 +29,10 @@ const App: React.FC = () => {
     const [isSystemLoading, setIsSystemLoading] = useState(false);
     const [currentResults, setCurrentResults] = useState<any[] | null>(null);
     const [currentError, setCurrentError] = useState<string | null>(null);
+    const [chartType, setChartType] = useState<string | null>(null);
+    const [chartData, setChartData] = useState<any>(null);
+    const [explanation, setExplanation] = useState<string | null>(null);
+    const [columnTypes, setColumnTypes] = useState<Record<string, string> | null>(null);
     const [messages, setMessages] = useState<{
         type: 'user' | 'bot',
         text: string,
@@ -36,6 +41,10 @@ const App: React.FC = () => {
         rowCount?: number
     }[]>([]);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isEditingSql, setIsEditingSql] = useState(false);
+    const [editSql, setEditSql] = useState('');
+    const [lastSql, setLastSql] = useState<string | null>(null);
+    const [sqlInspectorHeight, setSqlInspectorHeight] = useState(48);
 
     const handleConfigSuccess = () => {
         setIsConnected(true);
@@ -79,6 +88,12 @@ const App: React.FC = () => {
             if (response.data.success) {
                 setCurrentResults(response.data.results || []);
                 setCurrentError(response.data.error || null);
+                setChartType(response.data.chart_type || null);
+                setChartData(response.data.chart_data || null);
+                setExplanation(response.data.explanation || null);
+                setColumnTypes(response.data.column_types || null);
+                setLastSql(response.data.sql);
+                setEditSql(response.data.sql || '');
                 setMessages(prev => [...prev, {
                     type: 'bot',
                     text: response.data.relevant_tables && response.data.relevant_tables.length > 0
@@ -95,6 +110,39 @@ const App: React.FC = () => {
         } catch (err: any) {
             const errorMsg = err.response?.data?.detail || err.message || "Network Error";
             setMessages(prev => [...prev, { type: 'bot', text: `Connectivity Error: ${errorMsg}` }]);
+        } finally {
+            setIsQuerying(false);
+        }
+    };
+
+    const handleExecuteSql = async (sql: string) => {
+        /// Execute custom/edited SQL
+        if (!sql.trim() || isQuerying) return;
+        
+        setIsQuerying(true);
+        
+        try {
+            const response = await axios.post('http://127.0.0.1:8001/direct-sql', { sql });
+            if (response.data.success) {
+                setCurrentResults(response.data.results || []);
+                setCurrentError(response.data.error || null);
+                setChartType(response.data.chart_type || null);
+                setChartData(response.data.chart_data || null);
+                setExplanation(response.data.explanation || null);
+                setColumnTypes(response.data.column_types || null);
+                setMessages(prev => [...prev, {
+                    type: 'bot',
+                    text: `Executed custom SQL successfully (${(response.data.results || []).length} rows returned)`,
+                    sql: sql
+                }]);
+                setIsEditingSql(false);
+            } else {
+                setCurrentError(response.data.error || 'Unknown error');
+                setMessages(prev => [...prev, { type: 'bot', text: `SQL Error: ${response.data.error || 'Unknown error'}` }]);
+            }
+        } catch (err: any) {
+            const errorMsg = err.response?.data?.detail || err.message || "Network Error";
+            setMessages(prev => [...prev, { type: 'bot', text: `Execution Error: ${errorMsg}` }]);
         } finally {
             setIsQuerying(false);
         }
@@ -286,39 +334,109 @@ const App: React.FC = () => {
                 </header>
 
                 {/* Canvas Area */}
-                <div className="flex-1 relative overflow-auto p-8">
-                    {currentError ? (
-                        <div className="p-6 bg-red-950/40 border border-red-500/30 rounded-xl max-w-3xl mx-auto mt-8">
-                            <h3 className="text-red-400 font-bold mb-2">Execute Error</h3>
-                            <pre className="text-red-300/80 text-sm whitespace-pre-wrap">{currentError}</pre>
-                        </div>
-                    ) : currentResults ? (
-                        <div className="w-full bg-slate-900/40 border border-white/10 rounded-xl overflow-hidden shadow-2xl">
-                            {currentResults.length === 0 ? (
-                                <div className="p-12 text-center text-white/50">
-                                    <DatabaseStatusCard key="empty" /> {/* Placeholder icon */}
-                                    <p>Query returned 0 rows.</p>
+                <div className="flex-1 relative overflow-hidden flex flex-col">
+                    {/* Edit SQL Mode */}
+                    {isEditingSql && (
+                        <motion.div 
+                            initial={{ opacity: 0, y: -20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="bg-slate-950/80 border-b border-accent-cyan/30 p-4 min-h-0 flex-shrink-0"
+                        >
+                            <div className="flex items-center justify-between mb-2">
+                                <h3 className="text-sm font-bold uppercase text-accent-cyan tracking-wider">Edit SQL Query</h3>
+                                <div className="flex gap-2">
+                                    <button 
+                                        onClick={() => setEditSql(lastSql || '')}
+                                        className="px-3 py-1.5 text-xs bg-white/5 hover:bg-white/10 rounded-lg border border-white/10 transition-all"
+                                    >
+                                        Reset
+                                    </button>
+                                    <button 
+                                        onClick={() => setIsEditingSql(false)}
+                                        className="px-3 py-1.5 text-xs bg-white/5 hover:bg-white/10 rounded-lg border border-white/10 transition-all"
+                                    >
+                                        Close
+                                    </button>
                                 </div>
-                            ) : (
-                                <div className="overflow-x-auto">
-                                    <table className="w-full text-sm text-left text-white/80">
-                                        <thead className="text-xs text-white uppercase bg-slate-800/80 border-b border-white/10">
-                                            <tr>
-                                                <th scope="col" className="px-6 py-3 font-semibold tracking-wider w-16">
-                                                    S.No
-                                                </th>
-                                                {Object.keys(currentResults[0] || {}).map((key) => (
-                                                    <th key={key} scope="col" className="px-6 py-3 font-semibold tracking-wider">
-                                                        {key}
+                            </div>
+                            <textarea 
+                                value={editSql}
+                                onChange={(e) => setEditSql(e.target.value)}
+                                className="w-full h-32 bg-slate-900 border border-white/10 rounded-lg p-3 font-mono text-sm text-white/80 focus:outline-none focus:ring-2 focus:ring-accent-cyan/30 resize-none"
+                                placeholder="Edit your SQL query here..."
+                            />
+                            <button 
+                                onClick={() => handleExecuteSql(editSql)}
+                                disabled={isQuerying}
+                                className="mt-2 px-4 py-2 bg-accent-cyan text-slate-950 font-semibold rounded-lg hover:bg-white transition-all disabled:opacity-50"
+                            >
+                                {isQuerying ? 'Executing...' : 'Execute'}
+                            </button>
+                        </motion.div>
+                    )}
+
+                    {/* Results Section */}
+                    <div className="flex-1 relative overflow-auto p-8">
+                        {currentError ? (
+                            <div className="p-6 bg-red-950/40 border border-red-500/30 rounded-xl max-w-3xl mx-auto mt-8">
+                                <h3 className="text-red-400 font-bold mb-2">Execute Error</h3>
+                                <pre className="text-red-300/80 text-sm whitespace-pre-wrap">{currentError}</pre>
+                                {lastSql && (
+                                    <button 
+                                        onClick={() => { setIsEditingSql(true); setEditSql(lastSql); }}
+                                        className="mt-4 px-4 py-2 bg-red-600/20 hover:bg-red-600/40 text-red-300 border border-red-600/50 rounded-lg text-sm transition-all"
+                                    >
+                                        Edit & Retry
+                                    </button>
+                                )}
+                            </div>
+                        ) : view === 'data' && currentResults ? (
+                            // Explorer View - Show Visualization
+                            <div className="w-full">
+                                <VisualizationDashboard 
+                                    chartType={chartType || undefined}
+                                    chartData={chartData}
+                                    explanation={explanation || undefined}
+                                    rawResults={currentResults}
+                                    columnTypes={columnTypes || undefined}
+                                />
+                            </div>
+                        ) : view === 'graph' && currentResults ? (
+                            // Results View - Show Table with better scrolling
+                            <div className="w-full bg-slate-900/40 border border-white/10 rounded-xl overflow-hidden shadow-2xl flex flex-col">
+                                <div className="p-4 border-b border-white/10 flex items-center justify-between bg-slate-800/40">
+                                    <span className="text-xs text-white/60 font-mono">{currentResults.length} rows returned</span>
+                                    <button 
+                                        onClick={() => { setIsEditingSql(true); setEditSql(lastSql || ''); }}
+                                        className="px-3 py-1.5 text-xs bg-accent-cyan/10 hover:bg-accent-cyan/20 text-accent-cyan border border-accent-cyan/30 rounded-lg transition-all"
+                                    >
+                                        Edit SQL
+                                    </button>
+                                </div>
+                                {currentResults.length === 0 ? (
+                                    <div className="p-12 text-center text-white/50 flex-1 flex items-center justify-center">
+                                        <p>Query returned 0 rows.</p>
+                                    </div>
+                                ) : (
+                                    <div className="overflow-x-auto flex-1">
+                                        <table className="w-full text-sm text-left text-white/80 border-collapse">
+                                            <thead className="text-xs text-white uppercase bg-slate-800/80 border-b border-white/10 sticky top-0">
+                                                <tr>
+                                                    <th scope="col" className="px-6 py-4 font-semibold tracking-wider w-16 bg-slate-800/80">
+                                                        #
                                                     </th>
-                                                ))}
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {currentResults.map((row, idx) => (
-                                                <tr key={idx} className="border-b border-white/5 last:border-0 hover:bg-white/5 transition-colors">
-                                                    <td className="px-6 py-4 whitespace-nowrap text-white/50 font-mono text-xs">
-                                                        {idx + 1}
+                                                    {Object.keys(currentResults[0] || {}).map((key) => (
+                                                        <th key={key} scope="col" className="px-6 py-4 font-semibold tracking-wider whitespace-nowrap bg-slate-800/80">
+                                                            {key}
+                                                        </th>
+                                                    ))}
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {currentResults.slice(0, 1000).map((row, idx) => (
+                                                    <tr key={idx} className="border-b border-white/5 last:border-0 hover:bg-white/5 transition-colors">
+                                                        <td className="px-6 py-4 whitespace-nowrap text-white/50 font-mono text-xs sticky left-0 bg-slate-900/40">
+                                                            {idx + 1}
                                                     </td>
                                                     {Object.values(row).map((val: any, j) => (
                                                         <td key={j} className="px-6 py-4 whitespace-nowrap">
@@ -333,22 +451,55 @@ const App: React.FC = () => {
                             )}
                         </div>
                     ) : (
-                        <div className="w-full h-full glass-card overflow-hidden flex items-center justify-center border-dashed border-2 border-white/5">
+                        <div className="w-full h-full flex items-center justify-center">
                             <div className="text-center">
                                 <Search className="w-12 h-12 text-white/10 mx-auto mb-4" />
                                 <p className="text-white/20 text-sm font-medium">Results will appear here</p>
                             </div>
                         </div>
                     )}
-                </div>
+                    </div>  {/* Close Results Section */}
+                </div>  {/* Close Canvas Area */}
 
-                {/* SQL Inspector (Minimized) */}
-                <div className="h-12 border-t border-white/10 px-8 flex items-center justify-between bg-slate-900/60 transition-all hover:h-48 cursor-pointer group">
-                    <div className="flex items-center space-x-3 text-white/40 group-hover:text-accent-cyan">
-                        <Code2 className="w-4 h-4" />
-                        <span className="text-xs font-bold uppercase tracking-tighter">SQL Inspector</span>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-white/20 -rotate-90" />
+                {/* SQL Inspector Panel */}
+                <div className="h-12 border-t border-white/10 px-8 flex items-center justify-between bg-slate-900/60 transition-all group hover:h-56 cursor-pointer overflow-hidden">
+                    {sqlInspectorHeight === 48 ? (
+                        <div onClick={() => setSqlInspectorHeight(200)} className="flex items-center space-x-3 text-white/40 group-hover:text-accent-cyan w-full">
+                            <Code2 className="w-4 h-4" />
+                            <span className="text-xs font-bold uppercase tracking-tighter">Last SQL Query</span>
+                            <ChevronRight className="w-4 h-4 text-white/20 -rotate-90" />
+                        </div>
+                    ) : (
+                        <div className="w-full">
+                            <div className="flex items-center justify-between mb-3">
+                                <div className="flex items-center space-x-3 text-accent-cyan">
+                                    <Code2 className="w-4 h-4" />
+                                    <span className="text-xs font-bold uppercase tracking-tighter">Last SQL Query</span>
+                                </div>
+                                <div className="flex gap-2">
+                                    <button 
+                                        onClick={() => {
+                                            if (lastSql) {
+                                                navigator.clipboard.writeText(lastSql);
+                                            }
+                                        }}
+                                        className="px-2 py-1 text-[10px] bg-white/5 hover:bg-accent-cyan/20 text-white/60 rounded transition-all"
+                                    >
+                                        Copy
+                                    </button>
+                                    <button 
+                                        onClick={() => setSqlInspectorHeight(48)}
+                                        className="px-2 py-1 text-[10px] bg-white/5 hover:bg-white/10 text-white/60 rounded transition-all"
+                                    >
+                                        Close
+                                    </button>
+                                </div>
+                            </div>
+                            <pre className="text-white/40 text-[11px] font-mono overflow-x-auto max-h-32 bg-slate-950/60 p-2 rounded border border-white/5">
+                                {lastSql || 'No SQL executed yet'}
+                            </pre>
+                        </div>
+                    )}
                 </div>
             </main>
             {/* Database Config Modal */}
