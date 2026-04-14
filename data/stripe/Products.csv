@@ -1,0 +1,8 @@
+﻿Id,Is Active,Caption,Created Time,Attributes,Description,Product Name,Package Dimensions - Height,Package Dimensions - Length,Package Dimensions - Weight,Package Dimensions - Width,Is Shippable
+prod_1,No,Tupperware Bottles,2023-10-25 16:47:15,"color,capacity",Tupperware Bottles,Tupperware-water Bottle,5.00,4.00,5.00,2.00,No
+prod_5,No,Air Tight Container,2023-10-25 16:47:15,"color,capacity,brand",Air Tight Container,Container,5.00,4.00,5.00,2.00,No
+prod_2,No,Lunch Boxes,2023-10-25 16:47:15,"color,capacity",Lunch Boxes,Lunch Boxes,5.00,4.00,5.00,2.00,No
+prod_6,No,Photo Frames,2023-10-25 16:47:15,size,Photo Frames,Frames,5.00,4.00,5.00,2.00,No
+prod_3,No,Rubik Cubes,2023-10-25 16:47:15,size,Rubik Cubes,Rubik,5.00,4.00,5.00,2.00,No
+prod_7,No,Chop Sticks,2023-10-25 16:47:15,size,Chop Sticks,Sticks,5.00,4.00,5.00,2.00,No
+prod_4,No,Laptop Bags,2023-10-25 16:47:15,"size, color",Laptop Bags,Bags,5.00,4.00,5.00,2.00,No

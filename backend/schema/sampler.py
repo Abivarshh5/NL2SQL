@@ -263,18 +263,56 @@ class DataSampler:
         self.build_cache()
 
     def get_samples_for_tables(self, table_list: list[str]) -> dict:
-        """Extract only the sampled context needed for a specific query prompt."""
+        """Extract only the sampled context needed for a specific query prompt.
+        If a table has not been sampled yet, it will be dynamically sampled and cached."""
         result = {}
-        cached_tables = self.cache.get("tables", {})
+        if "tables" not in self.cache:
+            self.cache["tables"] = {}
+            
+        cached_tables = self.cache["tables"]
+        tables_dict = self.schema_dict.get("tables", {})
+        
+        needs_save = False
         
         for table in table_list:
-            # Try exact match
+            # Try exact match first
             if table in cached_tables:
                 result[table] = cached_tables[table]
-            else:
-                # Try suffix match (for schema-qualified mismatch like 'production.product' vs 'product')
-                for t_name, t_data in cached_tables.items():
-                    if t_name.endswith("." + table) or table.endswith("." + t_name) or t_name.lower() == table.lower():
-                        result[table] = t_data
-                        break
+                continue
+                
+            # Try suffix match
+            found = False
+            for t_name, t_data in cached_tables.items():
+                if t_name.endswith("." + table) or table.endswith("." + t_name) or t_name.lower() == table.lower():
+                    result[table] = t_data
+                    found = True
+                    break
+                    
+            if not found:
+                # Dynamically sample the table (Lazy Loading)
+                meta = None
+                real_name = table
+                if table in tables_dict:
+                    meta = tables_dict[table]
+                else:
+                    for t_name, t_meta in tables_dict.items():
+                        if t_name.endswith("." + table) or table.endswith("." + t_name) or t_name.lower() == table.lower():
+                            meta = t_meta
+                            real_name = t_name
+                            break
+                            
+                if meta:
+                    logger.info(f"Dynamically sampling table missing from cache: {real_name}")
+                    sample_data = self._process_single_table(real_name, meta)
+                    if "tables" not in self.cache:
+                        self.cache["tables"] = {}
+                    self.cache["tables"][real_name] = sample_data
+                    result[table] = sample_data
+                    needs_save = True
+                else:
+                    logger.warning(f"Could not find metadata to sample table: {table}")
+                    
+        if needs_save:
+            self._save_cache()
+            
         return result

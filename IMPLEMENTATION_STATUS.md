@@ -11,7 +11,7 @@
 |--------|--------|-----------|
 | **Backend Architecture** | ✅ 95% | Core agents implemented; Steiner tree integration unclear |
 | **Frontend** | ⚠️ 70% | Basic components exist; full visualization testing needed |
-| **LLM Integration** | ✅ 100% | Exceeds proposal (llama.cpp + local Ollama support) |
+| **LLM Integration** | ✅ 100% | Exceeds proposal (llama.cpp support) |
 | **Database Support** | ✅ 100% | All 3 DB types (SQLite, MySQL, PostgreSQL) working |
 | **Data Privacy** | ✅ 100% | Zero cloud calls; all local inference |
 | **Documentation** | ❌ 0% | README empty; implementation_plan.md outdated |
@@ -28,7 +28,7 @@
 enabling natural language queries with:
   1. Schema-aware reasoning agent (table selection + join discovery)
   2. Visualization agent (charts, plots, data interpretation)
-  3. Local LLMs via Ollama (privacy-preserving)
+  3. Local LLMs via llama.cpp (privacy-preserving)
   4. Electron UI for chat-driven experience"
 ```
 
@@ -66,18 +66,17 @@ enabling natural language queries with:
   - ✅ Receives chart_type + chart_data from API
   - ⚠️ **Actual rendering test needed** (code logic exists but runtime verification missing)
 
-#### 3. **Local LLMs via Ollama**
+#### 3. **Local LLMs via llama.cpp**
 - **Status**: ✅ **EXCEEDS PROPOSAL**
 - **What You Get**:
   - ✅ **Primary**: llama.cpp (faster, better for Qwen model)
-  - ✅ **Alternative 1**: Ollama (if user prefers)
-  - ✅ **Alternative 2**: LlamaServer (remote llama.cpp)
+  - ✅ **Alternative**: LlamaServer (remote llama.cpp)
   - **Model Used**: `qwen2.5-coder-7b-instruct-q5_k_m.gguf` (7B quantized)
   - **Zero Cloud**: No OpenAI, Claude, or Gemini API calls
 - **Provider Factory**:
   ```python
   # In llm_client.py (lines 150-160)
-  LLMFactory.get_client('llama-cpp')  # or 'ollama' or 'server'
+  LLMFactory.get_client('llama-cpp')  # or 'server'
   ```
 
 #### 4. **Electron Chat UI**

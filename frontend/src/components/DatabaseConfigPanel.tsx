@@ -217,8 +217,8 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                             onClick={() => setAutoLimit(!autoLimit)}
                             className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all ${
                                 autoLimit
-                                    ? 'bg-accent-cyan text-slate-950'
-                                    : 'bg-white/10 text-white/50'
+                                    ? 'bg-[#c2a3c9] text-[#151217] border border-[#302833]'
+                                    : 'bg-[#211c24] text-white/50 border border-[#302833]'
                             }`}
                         >
                             {autoLimit ? 'On' : 'Off'}
@@ -242,7 +242,7 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                             <motion.div
                                 initial={{ opacity: 0, height: 0 }}
                                 animate={{ opacity: 1, height: 'auto' }}
-                                className="p-4 rounded-xl bg-success/10 border border-success/20 flex items-center space-x-3 text-success text-sm"
+                                className="p-4 rounded-xl bg-[#c2a3c9] border-2 border-[#302833] flex items-center space-x-3 text-[#151217] text-sm font-semibold"
                             >
                                 <CheckCircle2 className="shrink-0" size={16} />
                                 <span>Connection established successfully! Redirecting...</span>
@@ -254,10 +254,11 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                         <button
                             type="submit"
                             disabled={isSubmitting || success}
-                            className={`flex items-center space-x-2 px-8 py-3 rounded-xl font-bold transition-all duration-300 ${isSubmitting
-                                ? 'bg-accent-cyan/20 text-accent-cyan cursor-not-allowed'
-                                : 'bg-accent-cyan text-slate-950 hover:bg-white hover:scale-105 active:scale-95 glow-hover'
-                                }`}
+                            className={`flex items-center space-x-2 px-8 py-3 rounded-xl font-bold transition-all duration-300 ${
+                                isSubmitting
+                                    ? 'bg-[#c2a3c9]/50 text-[#151217]/50 cursor-not-allowed'
+                                    : 'bg-[#c2a3c9] text-[#151217] hover:bg-[#d4b6da] hover:text-[#151217] border-2 border-[#302833] hover:border-[#302833] shadow-md hover:shadow-lg active:scale-95 transition-all'
+                            }`}
                         >
                             {isSubmitting ? (
                                 <>

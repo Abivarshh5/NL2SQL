@@ -1,302 +1,814 @@
 {
-    "nodes": [
+  "nodes": [
+    {
+      "id": "Balance_Transaction_Fee_Details",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Amount",
+        "Application",
+        "Currency",
+        "Description",
+        "Type"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Balance_Transactions",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Amount",
+        "Available On",
+        "Created Time",
+        "Currency",
+        "Fee",
+        "Net Amount",
+        "Source",
+        "Status",
+        "Type",
+        "Date"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Charges",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Amount",
+        "Amount Refunded",
+        "Application",
+        "Balance Transaction",
+        "Created",
+        "Captured",
+        "Currency",
+        "Customer",
+        "Description",
+        "Destination",
+        "Dispute",
+        "Failure Code",
+        "Failure Message",
+        "Invoice",
+        "On behalf of",
+        "Order",
+        "Paid",
+        "Receipt Email",
+        "Receipt Number",
+        "Refunded",
+        "Review",
+        "Source Transfer",
+        "Statement Descriptor",
+        "Status",
+        "Card Id",
+        "Address City",
+        "Address Country",
+        "Address Line1",
+        "Address Line1 Check",
+        "Address Line2",
+        "Address State",
+        "Address Zip",
+        "Address Zip Check",
+        "Brand",
+        "Country",
+        "Card Customer",
+        "Cvc Check",
+        "Dynamic Last4",
+        "Exp Month",
+        "Exp Year",
+        "Fingerprint",
+        "Funding",
+        "Last4",
+        "Card Name",
+        "Tokenization Method",
+        "Transfer"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Coupons",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Amount Off",
+        "Created Time",
+        "Currency",
+        "Duration",
+        "Duration In Months",
+        "Max Redemptions",
+        "Percent Off",
+        "Redeem By",
+        "Times Redeemed",
+        "Is Valid"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Customer_Metadata",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Key",
+        "Value"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "Customers",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Description",
+        "Email",
+        "Account Balance",
+        "Business VAT ID",
+        "Currency",
+        "Delinquent",
+        "Shipping Name",
+        "Shipping Phone Number",
+        "Shipping City",
+        "Shipping Country",
+        "Shipping Address Line1",
+        "Shipping Address Line2",
+        "Shipping Address Postal Code",
+        "Shipping State",
+        "Created Time"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Invoice_Line_Items",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Amount",
+        "Start Time",
+        "End Time",
+        "Plan Id",
+        "Is Proration?",
+        "Quantity",
+        "Subscription",
+        "Subscription Item",
+        "Type",
+        "Invoice Id"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "Invoices",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Subscription Id",
+        "Amount Due",
+        "Application Fee",
+        "Attempt Count",
+        "Is Attempted",
+        "Charge Id",
+        "Is Closed",
+        "Currency",
+        "Customer Id",
+        "Date",
+        "Description",
+        "Ending Balance",
+        "Forgiven?",
+        "Next Payment Attempt",
+        "Is Paid?",
+        "Period Start",
+        "Period End",
+        "Receipt Number",
+        "Starting Balance",
+        "Statement Descriptor",
+        "Subtotal",
+        "Tax",
+        "Tax Percent",
+        "Total"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Invoices_Metadata",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Key",
+        "Value"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "Order_Items",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Amount",
+        "Currency",
+        "Description",
+        "Parent",
+        "Quantity",
+        "Type"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Order_Return_Items",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Amount",
+        "Currency",
+        "Description",
+        "Parent",
+        "Quantity",
+        "Type"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Orders",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Amount",
+        "Amount Returned",
+        "Application",
+        "Application Fee",
+        "Charge",
+        "Created Time",
+        "Currency",
+        "Customer Id",
+        "Email",
+        "Selected Shipping Method",
+        "Current Status",
+        "Canceled Time",
+        "Fulfiled Time",
+        "Paid Time",
+        "Returned Time",
+        "Updated"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Orders_Returns",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Amount",
+        "Created Time",
+        "Currency",
+        "Order Id",
+        "Refund Id"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Plans",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Amount",
+        "Currency",
+        "Interval",
+        "Interval Count",
+        "Plan Name",
+        "Statement Descriptor",
+        "Trial Period Days"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Products",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Is Active",
+        "Caption",
+        "Created Time",
+        "Attributes",
+        "Description",
+        "Product Name",
+        "Package Dimensions - Height",
+        "Package Dimensions - Length",
+        "Package Dimensions - Weight",
+        "Package Dimensions - Width",
+        "Is Shippable"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Refunds",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Amount",
+        "Balance Transaction",
+        "Charge",
+        "Created",
+        "Currency",
+        "Reason",
+        "Receipt Number",
+        "Status"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "SKUs",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Is Active",
+        "Created Time",
+        "Currency",
+        "Image",
+        "Package Dimensions - Height",
+        "Package Dimensions - Length",
+        "Package Dimensions - Weight",
+        "Package Dimensions - Width",
+        "Price",
+        "Product Id",
+        "Updated Time"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Subscription_Items",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Created Time",
+        "Quantity",
+        "Plan Id",
+        "Amount",
+        "Subscription Id"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Subscriptions",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Application Fee Percent",
+        "Customer Id",
+        "Quantity",
+        "Status",
+        "Tax Percent",
+        "Discount coupon Id",
+        "Discount Customer",
+        "Discount End",
+        "Plan Id",
+        "Customer Created Time",
+        "Start Time",
+        "Canceled At",
+        "Discount Start",
+        "Created Time",
+        "Ended At",
+        "Discount Subscription",
+        "Is Active Subscription?",
+        "Period Active in Months",
+        "Trial End Time",
+        "Is Cancel At Period Ends?",
+        "Trial Start Time",
+        "Subscription State",
+        "Discount Start Time",
+        "Current Period Start",
+        "Current Period End",
+        "Customer Created Date"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    {
+      "id": "Subscriptions_Metadata",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Key",
+        "Value"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "Transfers",
+      "node_type": "table",
+      "columns": [
+        "Id",
+        "Amount",
+        "Amount Reversed",
+        "Balance Transaction",
+        "Created",
+        "Currency",
+        "Destination",
+        "Destination Payment",
+        "Reversed",
+        "Source Transaction",
+        "Source Type",
+        "Transfer Group"
+      ],
+      "primary_keys": [
+        "Id"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "source": "Balance_Transaction_Fee_Details",
+      "target": "Balance_Transactions",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Balance_Transaction_Fee_Details.Id = Balance_Transactions.Id"
+    },
+    {
+      "source": "Balance_Transactions",
+      "target": "Charges",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Source"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Balance_Transactions.Source = Charges.Id",
+      "extra_fk_conditions": [
         {
-            "id": "album",
-            "node_type": "table",
-            "columns": [
-                "AlbumId",
-                "Title",
-                "ArtistId"
-            ],
-            "primary_keys": [
-                "AlbumId"
-            ]
-        },
-        {
-            "id": "artist",
-            "node_type": "table",
-            "columns": [
-                "ArtistId",
-                "Name"
-            ],
-            "primary_keys": [
-                "ArtistId"
-            ]
-        },
-        {
-            "id": "customer",
-            "node_type": "table",
-            "columns": [
-                "CustomerId",
-                "FirstName",
-                "LastName",
-                "Company",
-                "Address",
-                "City",
-                "State",
-                "Country",
-                "PostalCode",
-                "Phone",
-                "Fax",
-                "Email",
-                "SupportRepId"
-            ],
-            "primary_keys": [
-                "CustomerId"
-            ]
-        },
-        {
-            "id": "employee",
-            "node_type": "table",
-            "columns": [
-                "EmployeeId",
-                "LastName",
-                "FirstName",
-                "Title",
-                "ReportsTo",
-                "BirthDate",
-                "HireDate",
-                "Address",
-                "City",
-                "State",
-                "Country",
-                "PostalCode",
-                "Phone",
-                "Fax",
-                "Email"
-            ],
-            "primary_keys": [
-                "EmployeeId"
-            ]
-        },
-        {
-            "id": "genre",
-            "node_type": "table",
-            "columns": [
-                "GenreId",
-                "Name"
-            ],
-            "primary_keys": [
-                "GenreId"
-            ]
-        },
-        {
-            "id": "invoice",
-            "node_type": "table",
-            "columns": [
-                "InvoiceId",
-                "CustomerId",
-                "InvoiceDate",
-                "BillingAddress",
-                "BillingCity",
-                "BillingState",
-                "BillingCountry",
-                "BillingPostalCode",
-                "Total"
-            ],
-            "primary_keys": [
-                "InvoiceId"
-            ]
-        },
-        {
-            "id": "invoiceline",
-            "node_type": "table",
-            "columns": [
-                "InvoiceLineId",
-                "InvoiceId",
-                "TrackId",
-                "UnitPrice",
-                "Quantity"
-            ],
-            "primary_keys": [
-                "InvoiceLineId"
-            ]
-        },
-        {
-            "id": "mediatype",
-            "node_type": "table",
-            "columns": [
-                "MediaTypeId",
-                "Name"
-            ],
-            "primary_keys": [
-                "MediaTypeId"
-            ]
-        },
-        {
-            "id": "playlist",
-            "node_type": "table",
-            "columns": [
-                "PlaylistId",
-                "Name"
-            ],
-            "primary_keys": [
-                "PlaylistId"
-            ]
-        },
-        {
-            "id": "playlisttrack",
-            "node_type": "table",
-            "columns": [
-                "PlaylistId",
-                "TrackId"
-            ],
-            "primary_keys": [
-                "PlaylistId",
-                "TrackId"
-            ]
-        },
-        {
-            "id": "track",
-            "node_type": "table",
-            "columns": [
-                "TrackId",
-                "Name",
-                "AlbumId",
-                "MediaTypeId",
-                "GenreId",
-                "Composer",
-                "Milliseconds",
-                "Bytes",
-                "UnitPrice"
-            ],
-            "primary_keys": [
-                "TrackId"
-            ]
+          "source_columns": [
+            "Balance Transaction"
+          ],
+          "target_columns": [
+            "Id"
+          ],
+          "join_condition": "Charges.Balance Transaction = Balance_Transactions.Id"
         }
-    ],
-    "links": [
+      ]
+    },
+    {
+      "source": "Balance_Transactions",
+      "target": "Refunds",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Balance Transaction"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Refunds.Balance Transaction = Balance_Transactions.Id"
+    },
+    {
+      "source": "Balance_Transactions",
+      "target": "Transfers",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Balance Transaction"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Transfers.Balance Transaction = Balance_Transactions.Id",
+      "extra_fk_conditions": [
         {
-            "source": "album",
-            "target": "artist",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "ArtistId"
-            ],
-            "target_columns": [
-                "ArtistId"
-            ],
-            "join_condition": "album.ArtistId = artist.ArtistId"
-        },
-        {
-            "source": "album",
-            "target": "track",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "AlbumId"
-            ],
-            "target_columns": [
-                "AlbumId"
-            ],
-            "join_condition": "track.AlbumId = album.AlbumId"
-        },
-        {
-            "source": "customer",
-            "target": "employee",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "SupportRepId"
-            ],
-            "target_columns": [
-                "EmployeeId"
-            ],
-            "join_condition": "customer.SupportRepId = employee.EmployeeId"
-        },
-        {
-            "source": "customer",
-            "target": "invoice",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "CustomerId"
-            ],
-            "target_columns": [
-                "CustomerId"
-            ],
-            "join_condition": "invoice.CustomerId = customer.CustomerId"
-        },
-        {
-            "source": "employee",
-            "target": "employee",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "ReportsTo"
-            ],
-            "target_columns": [
-                "EmployeeId"
-            ],
-            "join_condition": "employee.ReportsTo = employee.EmployeeId"
-        },
-        {
-            "source": "genre",
-            "target": "track",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "GenreId"
-            ],
-            "target_columns": [
-                "GenreId"
-            ],
-            "join_condition": "track.GenreId = genre.GenreId"
-        },
-        {
-            "source": "invoice",
-            "target": "invoiceline",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "InvoiceId"
-            ],
-            "target_columns": [
-                "InvoiceId"
-            ],
-            "join_condition": "invoiceline.InvoiceId = invoice.InvoiceId"
-        },
-        {
-            "source": "invoiceline",
-            "target": "track",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "TrackId"
-            ],
-            "target_columns": [
-                "TrackId"
-            ],
-            "join_condition": "invoiceline.TrackId = track.TrackId"
-        },
-        {
-            "source": "mediatype",
-            "target": "track",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "MediaTypeId"
-            ],
-            "target_columns": [
-                "MediaTypeId"
-            ],
-            "join_condition": "track.MediaTypeId = mediatype.MediaTypeId"
-        },
-        {
-            "source": "playlist",
-            "target": "playlisttrack",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "PlaylistId"
-            ],
-            "target_columns": [
-                "PlaylistId"
-            ],
-            "join_condition": "playlisttrack.PlaylistId = playlist.PlaylistId"
-        },
-        {
-            "source": "playlisttrack",
-            "target": "track",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "TrackId"
-            ],
-            "target_columns": [
-                "TrackId"
-            ],
-            "join_condition": "playlisttrack.TrackId = track.TrackId"
+          "source_columns": [
+            "Source Transaction"
+          ],
+          "target_columns": [
+            "Id"
+          ],
+          "join_condition": "Transfers.Source Transaction = Balance_Transactions.Id"
         }
-    ]
+      ]
+    },
+    {
+      "source": "Charges",
+      "target": "Customers",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Customer"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Charges.Customer = Customers.Id"
+    },
+    {
+      "source": "Charges",
+      "target": "Invoices",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Invoice"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Charges.Invoice = Invoices.Id",
+      "extra_fk_conditions": [
+        {
+          "source_columns": [
+            "Charge Id"
+          ],
+          "target_columns": [
+            "Id"
+          ],
+          "join_condition": "Invoices.Charge Id = Charges.Id"
+        }
+      ]
+    },
+    {
+      "source": "Charges",
+      "target": "Orders",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Order"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Charges.Order = Orders.Id",
+      "extra_fk_conditions": [
+        {
+          "source_columns": [
+            "Charge"
+          ],
+          "target_columns": [
+            "Id"
+          ],
+          "join_condition": "Orders.Charge = Charges.Id"
+        }
+      ]
+    },
+    {
+      "source": "Charges",
+      "target": "Refunds",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Charge"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Refunds.Charge = Charges.Id"
+    },
+    {
+      "source": "Coupons",
+      "target": "Subscriptions",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Discount coupon Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Subscriptions.Discount coupon Id = Coupons.Id"
+    },
+    {
+      "source": "Customer_Metadata",
+      "target": "Customers",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Customer_Metadata.Id = Customers.Id"
+    },
+    {
+      "source": "Customers",
+      "target": "Invoices",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Customer Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Invoices.Customer Id = Customers.Id"
+    },
+    {
+      "source": "Customers",
+      "target": "Orders",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Customer Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Orders.Customer Id = Customers.Id"
+    },
+    {
+      "source": "Customers",
+      "target": "Subscriptions",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Customer Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Subscriptions.Customer Id = Customers.Id"
+    },
+    {
+      "source": "Invoice_Line_Items",
+      "target": "Plans",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Plan Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Invoice_Line_Items.Plan Id = Plans.Id"
+    },
+    {
+      "source": "Invoice_Line_Items",
+      "target": "Invoices",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Invoice Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Invoice_Line_Items.Invoice Id = Invoices.Id"
+    },
+    {
+      "source": "Invoice_Line_Items",
+      "target": "Subscription_Items",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Subscription Item"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Invoice_Line_Items.Subscription Item = Subscription_Items.Id"
+    },
+    {
+      "source": "Invoices",
+      "target": "Subscriptions",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Subscription Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Invoices.Subscription Id = Subscriptions.Id"
+    },
+    {
+      "source": "Invoices",
+      "target": "Invoices_Metadata",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Invoices_Metadata.Id = Invoices.Id"
+    },
+    {
+      "source": "Order_Items",
+      "target": "Orders",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Parent"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Order_Items.Parent = Orders.Id"
+    },
+    {
+      "source": "Order_Return_Items",
+      "target": "Orders_Returns",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Parent"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Order_Return_Items.Parent = Orders_Returns.Id"
+    },
+    {
+      "source": "Orders",
+      "target": "Orders_Returns",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Order Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Orders_Returns.Order Id = Orders.Id"
+    },
+    {
+      "source": "Orders_Returns",
+      "target": "Refunds",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Refund Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Orders_Returns.Refund Id = Refunds.Id"
+    },
+    {
+      "source": "Plans",
+      "target": "Subscription_Items",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Plan Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Subscription_Items.Plan Id = Plans.Id"
+    },
+    {
+      "source": "Plans",
+      "target": "Subscriptions",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Plan Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Subscriptions.Plan Id = Plans.Id"
+    },
+    {
+      "source": "Products",
+      "target": "SKUs",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Product Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "SKUs.Product Id = Products.Id"
+    },
+    {
+      "source": "Subscription_Items",
+      "target": "Subscriptions",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Subscription Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Subscription_Items.Subscription Id = Subscriptions.Id"
+    },
+    {
+      "source": "Subscriptions",
+      "target": "Subscriptions_Metadata",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "Id"
+      ],
+      "target_columns": [
+        "Id"
+      ],
+      "join_condition": "Subscriptions_Metadata.Id = Subscriptions.Id"
+    }
+  ]
 }

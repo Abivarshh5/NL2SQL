@@ -20,7 +20,7 @@ Transform natural language into SQL queries—no cloud services, no data leaving
 
 ## Features
 
-- 🔒 **100% Local**: LLM inference on your hardware (llama.cpp/Ollama)
+- 🔒 **100% Local**: LLM inference on your hardware (llama.cpp)
 - 🤖 **Multi-Agent**: 7+ specialized agents for table selection, join discovery, execution, visualization
 - 📊 **Automatic Visualization**: Query results → charts automatically
 - 🏗️ **Multi-Database**: SQLite, MySQL, PostgreSQL with one system
@@ -137,7 +137,6 @@ User Query
 # backend/agents/llm_client.py
 LLMFactory.get_client('llama-cpp')    # ← Default: fastest
 # OR
-LLMFactory.get_client('ollama')       # For Ollama users
 LLMFactory.get_client('server')       # For remote llama.cpp
 ```
 
@@ -201,7 +200,7 @@ text-to-sql/
 │   ├── server.py           # FastAPI entry point
 │   ├── main.py             # CLI test interface
 │   ├── agents/             # 7 agent modules
-│   │   ├── llm_client.py          # LLM inference (llama.cpp/Ollama)
+│   │   ├── llm_client.py          # LLM inference (llama.cpp)
 │   │   └── table_selector.py      # v1 (keyword) + v2 (embeddings)
 │   ├── engine/             # Query orchestration
 │   │   ├── query_context.py       # Main orchestrator

@@ -1,19 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-    --color-background: #020617;
-    --color-card: rgba(15, 23, 42, 0.6);
-    --color-accent-cyan: #22d3ee;
-    --color-accent-purple: #a855f7;
-    --color-success: #22c55e;
-    --color-error: #ef4444;
+    /* Strict 5-Color Palette */
+    --color-primary-blue: #3B8DD3;
+    --color-deep-purple: #151217;
+    --color-medium-purple: #5E4A9E;
+    --color-slate-blue: #4A7AB8;
+    --color-accent-teal: #a3bffa;
+    
+    /* New Accent Colors */
+    --color-border-accent: #302833;
+    --color-button-normal: #c2a3c9;
+    --color-button-text: #f1e9f4;
+    --color-hover-accent: #eadcf0;
+    
+    /* Dark Theme - Active */
+    --color-bg-dark: #151217;
+    --color-card-dark: rgba(33, 28, 36, 0.5);
+    --color-card-dark-hover: rgba(33, 28, 36, 0.7);
+    --color-text-dark: #f1e9f4;
+    --color-text-muted: #d1c7d6;
+    
+    /* Light Theme - For later */
+    --color-bg-light: #f8fafc;
+    --color-card-light: rgba(255, 255, 255, 0.8);
+    --color-text-light: #0f172a;
 }
 
 @layer base {
+    :root {
+        --background: var(--color-bg-dark);
+        --text: var(--color-text-dark);
+        --card: var(--color-card-dark);
+        --accent: var(--color-accent-teal);
+        --border: var(--color-border-accent);
+        --button-hover-accent: var(--color-hover-accent);
+    }
+
     body {
-        background-color: var(--color-background);
-        color: white;
-        @apply antialiased;
+        background-color: var(--background);
+        color: var(--text);
+        @apply antialiased transition-colors duration-300;
         overflow: hidden;
         margin: 0;
         padding: 0;
@@ -21,9 +48,63 @@
 }
 
 @layer components {
+    /* Modern 3D Button Styles */
+    .btn-premium {
+        background-color: #c2a3c9;
+        color: #151217;
+        border: 1px solid #302833;
+        border-radius: 12px;
+        box-shadow: 
+            inset 0 1px 0 rgba(255, 255, 255, 0.3),
+            inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+            0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        font-weight: 600;
+        position: relative;
+    }
+
+    .btn-premium:hover {
+        background-color: #d4b6da;
+        box-shadow: 
+            inset 0 1px 0 rgba(255, 255, 255, 0.4),
+            inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+            0 0 20px rgba(234, 220, 240, 0.5),
+            0 4px 16px rgba(0, 0, 0, 0.2);
+        transform: translateY(-1px);
+    }
+
+    .btn-premium:active {
+        box-shadow: 
+            inset 0 1px 2px rgba(0, 0, 0, 0.2),
+            inset 0 -1px 3px rgba(0, 0, 0, 0.1),
+            0 2px 6px rgba(0, 0, 0, 0.1);
+        transform: translateY(0);
+    }
+
+    .btn-premium:focus {
+        outline: none;
+        box-shadow: 
+            inset 0 1px 0 rgba(255, 255, 255, 0.3),
+            inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+            0 0 24px rgba(234, 220, 240, 0.6),
+            0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-premium:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
     .glass-card {
-        background-color: var(--color-card);
-        @apply backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl;
+        background: linear-gradient(135deg, rgba(74, 44, 122, 0.6) 0%, rgba(74, 122, 184, 0.3) 100%);
+        @apply backdrop-blur-xl border rounded-2xl shadow-xl transition-all;
+        border-color: #a367b1;
+    }
+
+    .glass-card:hover {
+        background: linear-gradient(135deg, rgba(74, 44, 122, 0.8) 0%, rgba(74, 122, 184, 0.4) 100%);
+        border-color: #a367b1;
     }
 
     .neon-border {
@@ -32,23 +113,21 @@
         &::after {
             content: "";
             @apply absolute inset-0 rounded-2xl border;
-            border-color: rgba(34, 211, 238, 0.5);
-            box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+            border-color: var(--accent);
+            opacity: 0.4;
+            box-shadow: 0 0 12px var(--accent);
         }
     }
 
-    .glow-hover {
-        transition: all 0.3s ease;
-    }
-
     .glow-hover:hover {
-        box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+        box-shadow: 0 0 24px var(--accent);
+        opacity: 0.9;
     }
 }
 
 .custom-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: rgba(34, 211, 238, 0.2) transparent;
+    scrollbar-color: var(--accent) transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
@@ -60,10 +139,48 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(34, 211, 238, 0.2);
+    background: var(--accent);
+    opacity: 0.3;
     border-radius: 10px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(34, 211, 238, 0.5);
+    opacity: 0.6;
+}
+
+/* Resizable Panel Styles */
+.react-resizable-hide > .react-resizable-handle {
+    display: none;
+}
+
+.react-resizable-handle {
+    position: absolute;
+    width: 10px;
+    height: calc(100% + 200px) !important;
+    background-color: #302833;
+    opacity: 0.1;
+    cursor: col-resize;
+    top: -100px;
+    right: 0;
+    z-index: 40;
+    transition: none;
+    transform: none !important;
+    border-radius: 6px;
+}
+
+.react-resizable-handle:hover,
+.react-resizable-handle:active {
+    opacity: 0.1;
+}
+
+.react-resizable-handle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 30px;
+    width: 2px;
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    border-radius: 4px;
 }

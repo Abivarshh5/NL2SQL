@@ -21,14 +21,29 @@ interface VisualizationDashboardProps {
     explanation?: string;
     rawResults?: any[];
     columnTypes?: Record<string, string>;
+    colorPalette?: 'blue' | 'cyan' | 'lavender';
 }
 
-// ─── Palette ──────────────────────────────────────────────────────────
-const PALETTE = [
-    '#00f2fe', '#8f00ff', '#ff6b6b', '#ffd93d',
-    '#6bcb77', '#4d96ff', '#ff9f43', '#ee5a24',
-    '#c084fc', '#22d3ee', '#f472b6', '#a3e635'
-];
+// ─── Palettes ─────────────────────────────────────────────────────────
+const PALETTES: Record<string, string[]> = {
+    blue: [
+        '#4d96ff', '#5fa3ff', '#71b0ff', '#83bdff',
+        '#00d4ff', '#00b8e6', '#009ccc', '#0080b3',
+        '#0099cc', '#1aadff', '#33bbff', '#4db8ff'
+    ],
+    cyan: [
+        '#00f2fe', '#00e8f7', '#00ddf0', '#00d3e9',
+        '#00c9e2', '#00bfd9', '#00b5d0', '#00abc8',
+        '#00a1bf', '#0097b6', '#008dad', '#0083a4'
+    ],
+    lavender: [
+        '#c2a3c9', '#d4b6da', '#d9bfe1', '#dfc8e8',
+        '#e5d1ef', '#ead9f6', '#c084fc', '#b770f0',
+        '#ae5ce4', '#a548d8', '#9c34cc', '#9b2ac5'
+    ]
+};
+
+const PALETTE = PALETTES.blue;
 
 const CHART_ICONS: Record<ChartKind, React.ReactNode> = {
     bar:     <BarChart3    size={16} />,
@@ -141,7 +156,8 @@ const Dropdown: React.FC<{
 const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
     explanation,
     rawResults,
-    columnTypes
+    columnTypes,
+    colorPalette = 'blue'
 }) => {
     const { numeric, categorical, all } = useMemo(
         () => classifyColumns(rawResults || [], columnTypes),
@@ -152,6 +168,9 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
         () => getValidChartTypes(numeric, categorical),
         [numeric, categorical]
     );
+
+    // Get palette based on selection
+    const activePalette = PALETTES[colorPalette] || PALETTES.blue;
 
     // Smart defaults
     const defaultLabel = categorical[0] || all[0] || '';
@@ -228,7 +247,7 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
                             <YAxis stroke="#64748b" fontSize={11} tick={{ fill: '#94a3b8' }} />
                             <Tooltip {...tooltipStyle} />
                             <Bar dataKey="value" radius={[5, 5, 0, 0]} animationDuration={600}>
-                                {chartData.map((_: any, i: number) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
+                                {chartData.map((_: any, i: number) => <Cell key={i} fill={activePalette[i % activePalette.length]} />)}
                             </Bar>
                         </BarChart>
                     </ResponsiveContainer>
@@ -241,7 +260,7 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
                             <XAxis dataKey="name" stroke="#64748b" fontSize={11} angle={-30} textAnchor="end" interval={0} tick={{ fill: '#94a3b8' }} />
                             <YAxis stroke="#64748b" fontSize={11} tick={{ fill: '#94a3b8' }} />
                             <Tooltip {...tooltipStyle} />
-                            <Line type="monotone" dataKey="value" stroke="#00f2fe" strokeWidth={3} dot={{ fill: '#00f2fe', r: 4, strokeWidth: 2, stroke: '#0f172a' }} activeDot={{ r: 7, fill: '#fff', stroke: '#00f2fe', strokeWidth: 2 }} animationDuration={600} />
+                            <Line type="monotone" dataKey="value" stroke={activePalette[0]} strokeWidth={3} dot={{ fill: activePalette[0], r: 4, strokeWidth: 2, stroke: '#0f172a' }} activeDot={{ r: 7, fill: '#fff', stroke: activePalette[0], strokeWidth: 2 }} animationDuration={600} />
                         </LineChart>
                     </ResponsiveContainer>
                 );
@@ -251,15 +270,15 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
                         <AreaChart data={chartData} margin={{ top: 10, right: 30, left: 10, bottom: 50 }}>
                             <defs>
                                 <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#00f2fe" stopOpacity={0.3} />
-                                    <stop offset="100%" stopColor="#00f2fe" stopOpacity={0.02} />
+                                    <stop offset="0%" stopColor={activePalette[0]} stopOpacity={0.3} />
+                                    <stop offset="100%" stopColor={activePalette[0]} stopOpacity={0.02} />
                                 </linearGradient>
                             </defs>
                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
                             <XAxis dataKey="name" stroke="#64748b" fontSize={11} angle={-30} textAnchor="end" interval={0} tick={{ fill: '#94a3b8' }} />
                             <YAxis stroke="#64748b" fontSize={11} tick={{ fill: '#94a3b8' }} />
                             <Tooltip {...tooltipStyle} />
-                            <Area type="monotone" dataKey="value" stroke="#00f2fe" strokeWidth={2} fill="url(#areaGrad)" animationDuration={600} />
+                            <Area type="monotone" dataKey="value" stroke={activePalette[0]} strokeWidth={2} fill="url(#areaGrad)" animationDuration={600} />
                         </AreaChart>
                     </ResponsiveContainer>
                 );
@@ -271,7 +290,7 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
                                 label={({ name, percent }: any) => `${name ?? ''} (${((percent ?? 0) * 100).toFixed(0)}%)`}
                                 animationDuration={600}
                             >
-                                {chartData.map((_: any, i: number) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
+                                {chartData.map((_: any, i: number) => <Cell key={i} fill={activePalette[i % activePalette.length]} />)}
                             </Pie>
                             <Tooltip {...tooltipStyle} />
                             <Legend />
@@ -286,7 +305,7 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
                             <XAxis type="number" dataKey="x" name={scatterX} stroke="#64748b" tick={{ fill: '#94a3b8' }} label={{ value: scatterX, position: 'insideBottom', offset: -5, fill: '#64748b' }} />
                             <YAxis type="number" dataKey="y" name={scatterY} stroke="#64748b" tick={{ fill: '#94a3b8' }} label={{ value: scatterY, angle: -90, position: 'insideLeft', fill: '#64748b' }} />
                             <Tooltip cursor={{ strokeDasharray: '3 3' }} {...tooltipStyle} />
-                            <Scatter name="Data" data={chartData} fill="#00f2fe" animationDuration={600} />
+                            <Scatter name="Data" data={chartData} fill={activePalette[0]} animationDuration={600} />
                         </ScatterChart>
                     </ResponsiveContainer>
                 );

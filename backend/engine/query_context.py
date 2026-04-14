@@ -85,15 +85,21 @@ class QueryContext:
         self.table_selector = TableSelector(self.schema_data, mode="v2", kg=self.kg)
         logger.info("Table selector ready")
 
-        # 4. LLM client (once)
-        self.llm_client = LLMFactory.get_client(provider="llama_cpp")
+        # 4. LLM client (once) - using Groq for fast cloud-based inference
+        from agents.llm_client import LLMFactory, DEFAULT_SYSTEM_PROMPT
+        self.llm_client = LLMFactory.get_client(
+            provider="groq",
+            system_prompt=DEFAULT_SYSTEM_PROMPT,
+        )
 
-        # 5. Offline Data Sampler (once)
-        self.data_sampler = DataSampler(self.engine, self.schema_data)
-        # Rebuild cache logic runs in the background. It will load from cache automatically.
+        # Start LLM warmup in background (non-blocking)
         import threading
-        t = threading.Thread(target=self.data_sampler.build_cache)
-        t.start()
+        warmup_thread = threading.Thread(target=self._warmup_llm, daemon=True)
+        warmup_thread.start()
+
+        # 5. Offline Data Sampler (Dynamic caching)
+        self.data_sampler = DataSampler(self.engine, self.schema_data)
+        # Background caching removed. Samples will are fetched strictly lazily on-demand.
         
         # 6. Value Indexer (once)
         self.value_indexer = ValueIndexer()
@@ -107,6 +113,16 @@ class QueryContext:
 
         self._initialized = True
         logger.info(f"QueryContext initialized in {time.time() - start:.1f}s")
+
+    def _warmup_llm(self):
+        """Warmup LLM in background to reduce first query latency."""
+        try:
+            logger.info("Starting LLM warmup (background)...")
+            warmup_prompt = "You are a helpful SQL assistant. Respond briefly to this: What is SQL?"
+            self.llm_client.generate(warmup_prompt)
+            logger.info("✓ LLM warmup complete - model is now ready for queries")
+        except Exception as e:
+            logger.warning(f"LLM warmup failed (non-blocking): {e}")
 
     def _extract_constraints(self, table_name: str, table_meta: dict) -> dict:
         """Tier 1: Pull constraints from schema metadata (no DB queries)."""
@@ -221,6 +237,12 @@ class QueryContext:
         columns = table_meta.get("columns", [])
         constraints = self._extract_constraints(table_name, table_meta)
 
+        # Quote table name if it contains spaces
+        display_name = table_name
+        if ' ' in table_name:
+            quote = self._get_quote_char()
+            display_name = f"{quote}{table_name}{quote}"
+
         col_parts = []
         for col in columns:
             name = col.get("name", "")
@@ -262,12 +284,12 @@ class QueryContext:
         if strategy == "graphrag":
             # GraphRAG: Enhanced graph representation
             col_str = " | ".join(col_parts)
-            schema_line = f"[Node:{table_name}] {col_str}"
+            schema_line = f"[Node:{display_name}] {col_str}"
             # Add brief role if available
             if is_primary:
                 schema_line += " [PRIMARY]"
         else:
-            schema_line = f"{table_name}: " + " | ".join(col_parts)
+            schema_line = f"{display_name}: " + " | ".join(col_parts)
         return schema_line
 
     def _save_schema_json(self):
@@ -283,8 +305,11 @@ class QueryContext:
         return str(json_path)
 
     def _build_prompt(self, question: str, primary_tables: list,
-                      bridge_tables: list, join_clauses: list, strategy: str = "baseline") -> str:
+                      bridge_tables: list, join_clauses: list, strategy: str = "baseline",
+                      history_summary: str = "") -> str:
         """Assemble the full structured single-pass prompt."""
+        
+        quote = self._get_quote_char()
         
         # Build schema_text
         schema_sections = []
@@ -337,28 +362,32 @@ class QueryContext:
             else:
                 join_hints_text = "None needed."
 
-        # Build samples_text
+        # Build samples_text - optimized for token count
         sample_sections = []
         if not self.data_sampler:
             raise RuntimeError("DataSampler not initialized. Call initialize() first.")
         samples = self.data_sampler.get_samples_for_tables(primary_tables)
         if samples:
             for t_name, t_data in samples.items():
-                sample_sections.append(f"Table: {t_name}")
-                # Tier 2: Categoricals
-                for col_name, col_info in t_data.items():
+                sample_sections.append(f"TABLE: {t_name}")
+                # Tier 1: Column types ONLY (no value previews)
+                col_info = []
+                for col_name, col_meta in t_data.items():
                     if col_name == "samples":
                         continue
-                    vals_str = ", ".join(str(v) for v in col_info.get("values", [])[:10])
-                    sample_sections.append(f"  {col_name} ({col_info.get('type', '')}) [vals: {vals_str}]")
-                # Tier 3: Rows
+                    col_type = col_meta.get("type", "")
+                    col_info.append(f"{col_name}({col_type})")
+                if col_info:
+                    sample_sections.append(f"  Cols: {', '.join(col_info)}")
+                
+                # Tier 2: Only 1-2 sample rows (not full verbose JSON)
                 row_samples = t_data.get("samples", [])
                 if row_samples:
-                    sample_sections.append("  Sample rows:")
+                    sample_sections.append("  Sample row:")
                     import json
-                    for row in row_samples:
-                        sample_sections.append(f"    {json.dumps(row, default=str)}")
-        samples_text = "\n".join(sample_sections).strip() if sample_sections else "None available."
+                    # Only include first row to save tokens
+                    sample_sections.append(f"    {json.dumps(row_samples[0], default=str)}")
+        samples_text = "\n".join(sample_sections).strip() if sample_sections else ""
 
         # Add ValueRAG Hint if strategy is applied
         value_hints_text = ""
@@ -368,6 +397,11 @@ class QueryContext:
             value_hints = self.value_indexer.get_hint(question)
             if value_hints:
                 value_hints_text = f"\n\n=== Value RAG Hints ===\n{value_hints}"
+                
+        # Inject History
+        history_text = ""
+        if history_summary:
+            history_text = f"\n\nConversation Context:\nUser intent derived from prior messages: {history_summary}"
 
         # Final User Prompt Assembly
         prompt = f"""You are an expert SQL generator. Think step-by-step before writing SQL.
@@ -399,12 +433,17 @@ CRITICAL RULES — YOU MUST FOLLOW THESE:
    - Keep the query short and minimal (maximum 12 lines).
    - Use exact column names from the schema only.
 
+6. Identifier quoting:
+   - If a table or column name contains spaces or special characters, enclose it in {quote} quotes.
+   - Example: SELECT * FROM {quote}Business Entity{quote}
+   - Also quote aliases with spaces: SELECT SUM(amount) AS {quote}Total Revenue{quote}
+
 Use ONLY the provided schema and join hints.
 If a column does not exist, do NOT invent it.
 
 Schema (relevant tables only):
 {schema_text}
-
+{history_text}
 Join hints (use ONLY if necessary):
 {join_hints_text}
 
@@ -418,14 +457,16 @@ Current question:
 
     def _build_repair_prompt(self, question: str, bad_sql: str, errors: list,
                              primary_tables: list, bridge_tables: list,
-                             join_clauses: list, strategy: str = "baseline") -> str:
+                             join_clauses: list, strategy: str = "baseline",
+                             history_summary: str = "") -> str:
         """Build a strict repair prompt when the model used invalid tables/columns."""
         base_prompt = self._build_prompt(
             question=question,
             primary_tables=primary_tables,
             bridge_tables=bridge_tables,
             join_clauses=join_clauses,
-            strategy=strategy
+            strategy=strategy,
+            history_summary=history_summary
         )
         errors_text = "\n".join(f"- {e}" for e in errors) if errors else "- Unknown error"
         repair = f"""
@@ -447,12 +488,36 @@ Rules:
 
     # ── Main Query Pipeline ──
 
-    def answer_query(self, question: str, strategy: str = "baseline") -> dict:
+    def answer_query(self, question: str, strategy: str = "baseline",
+                     use_history: bool = None, history_limit: int = None) -> dict:
         """Full pipeline: select → join → prompt → generate → validate → execute."""
         if not self._initialized:
             self.initialize()
 
+        # Handle defaults
+        if use_history is None:
+            use_history = self.use_history
+        if history_limit is None:
+            history_limit = self.history_limit
+            
         timings = {}
+        
+        # Summarize History First (if enabled)
+        history_summary = ""  # Temporarily disabled
+        # if use_history and self.history:
+        #     t0_hist = time.time()
+        #     raw_history = self.history.build_context_prompt(session_id="server", limit=history_limit)
+        #     if raw_history:
+        #         # LLM summarization for smaller token footprint
+        #         summary_prompt = f"Summarize the user's intent based on these previous queries in one short sentence, then write 'Current Query:' at the end.\n\n{raw_history}\n\nSummary:"
+        #         try:
+        #             out = self.llm_client.generate(summary_prompt).strip()
+        #             history_summary = out.replace("Current Query:", "").strip()
+        #         except Exception as e:
+        #             logger.debug(f"History summarization failed: {e}")
+        #     timings["history_summarization"] = time.time() - t0_hist
+        #     if history_summary:
+        #         logger.info(f"History Context Summarized: {history_summary}")
 
         # Stage 1: Table selection
         t0 = time.time()
@@ -576,7 +641,7 @@ Rules:
 
         # Stage 3: Prompt assembly
         t0 = time.time()
-        prompt = self._build_prompt(question, primary_tables, bridge_tables, formatted_joins, strategy=strategy)
+        prompt = self._build_prompt(question, primary_tables, bridge_tables, formatted_joins, strategy=strategy, history_summary=history_summary)
         timings["prompt_assembly"] = time.time() - t0
         logger.info(f"Prompt assembly took {timings['prompt_assembly']:.2f} seconds | prompt length: {len(prompt)} chars")
 
@@ -599,34 +664,29 @@ Rules:
         if self.auto_limit and "LIMIT" not in cleaned_sql.upper() and "COUNT(" not in cleaned_sql.upper():
             cleaned_sql += "\nLIMIT 100"
 
-        # Validate with sqlglot if available
+        # Attempt auto-fix for common issues
+        cleaned_sql = self._auto_fix_sql(cleaned_sql, [])  # Always attempt, even if no errors
+
+        # Try a single repair pass with the LLM
+        repair_prompt = self._build_repair_prompt(
+            question=question,
+            bad_sql=cleaned_sql,
+            errors=[],  # No errors yet
+            primary_tables=primary_tables,
+            bridge_tables=bridge_tables,
+            join_clauses=formatted_joins,
+            strategy=strategy,
+            history_summary=history_summary
+        )
+        repaired_sql = self.llm_client.generate(repair_prompt)
+        cleaned_sql = self._clean_sql(repaired_sql)
+        if self.auto_limit and "LIMIT" not in cleaned_sql.upper() and "COUNT(" not in cleaned_sql.upper():
+            cleaned_sql += "\nLIMIT 100"
+
+        # Validate with sqlglot if available (only once)
         validation_errors = self._validate_sql(cleaned_sql, primary_tables + bridge_tables)
-        if validation_errors:
-            logger.warning(f"Validation errors: {validation_errors}")
-            # Attempt auto-fix for common issues
-            cleaned_sql = self._auto_fix_sql(cleaned_sql, validation_errors)
-            # Re-validate after auto-fix
-            validation_errors = self._validate_sql(cleaned_sql, primary_tables + bridge_tables)
 
-        # If still invalid, try a single repair pass with the LLM
-        if validation_errors:
-            logger.warning(f"Re-attempting SQL repair. Errors: {validation_errors}")
-            repair_prompt = self._build_repair_prompt(
-                question=question,
-                bad_sql=cleaned_sql,
-                errors=validation_errors,
-                primary_tables=primary_tables,
-                bridge_tables=bridge_tables,
-                join_clauses=formatted_joins,
-                strategy=strategy
-            )
-            repaired_sql = self.llm_client.generate(repair_prompt)
-            cleaned_sql = self._clean_sql(repaired_sql)
-            if self.auto_limit and "LIMIT" not in cleaned_sql.upper() and "COUNT(" not in cleaned_sql.upper():
-                cleaned_sql += "\nLIMIT 100"
-            validation_errors = self._validate_sql(cleaned_sql, primary_tables + bridge_tables)
-
-        # If still invalid, return error without executing
+        # If invalid, return error without executing
         if validation_errors:
             timings["execution"] = time.time() - t0
             self._save_schema_json()
@@ -694,12 +754,51 @@ Rules:
                 "relevant_tables": primary_tables + bridge_tables,
             }
 
+    def _get_quote_char(self) -> str:
+        """Get the appropriate quote character for identifiers based on DB type."""
+        if not self.db_config:
+            return '"'  # default to double quote
+        db_type = self.db_config.db_type
+        if db_type.name == "MYSQL":
+            return "`"
+        elif db_type.name == "POSTGRESQL":
+            return '"'
+        else:  # SQLITE and others
+            return '"'
+
+    def _quote_identifiers_with_spaces(self, sql: str) -> str:
+        """Quote table names and other identifiers that contain spaces."""
+        quote = self._get_quote_char()
+        
+        # Pattern to match table names in FROM and JOIN clauses
+        # This is simplistic; assumes no complex expressions
+        def quote_if_needed(match):
+            table = match.group(1).strip()
+            if ' ' in table and not (table.startswith(quote) and table.endswith(quote)):
+                return match.group(0).replace(table, f"{quote}{table}{quote}")
+            return match.group(0)
+        
+        # FROM table
+        sql = re.sub(r'\bFROM\s+([^\s,;]+)', quote_if_needed, sql, flags=re.IGNORECASE)
+        # JOIN table
+        sql = re.sub(r'\bJOIN\s+([^\s,;]+)', quote_if_needed, sql, flags=re.IGNORECASE)
+        
+        return sql
+
     def _clean_sql(self, raw_sql: str) -> str:
-        """Extract and clean SQL from LLM output."""
+        """Extract and clean SQL from LLM output, removing thinking tags and explanations."""
         if not raw_sql:
             return ""
 
         sql = raw_sql.strip()
+
+        # Remove thinking tags and extended reasoning
+        # Handle both <think>...</think> and variations
+        import re
+        sql = re.sub(r'<think>.*?</think>', '', sql, flags=re.DOTALL | re.IGNORECASE)
+        sql = re.sub(r'<reasoning>.*?</reasoning>', '', sql, flags=re.DOTALL | re.IGNORECASE)
+        sql = re.sub(r'<analysis>.*?</analysis>', '', sql, flags=re.DOTALL | re.IGNORECASE)
+        sql = sql.strip()
 
         # Remove markdown code fences
         if sql.startswith("```"):
@@ -728,6 +827,9 @@ Rules:
         first_word = sql.strip().split()[0].upper() if sql.strip() else ""
         if first_word in dangerous:
             return ""
+
+        # Quote identifiers with spaces
+        sql = self._quote_identifiers_with_spaces(sql)
 
         return sql
 

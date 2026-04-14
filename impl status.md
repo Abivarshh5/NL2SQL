@@ -66,7 +66,7 @@ Go with **Qwen2.5-Coder-7B-Instruct-Q8_0**.
 - Faster cold start than Ollama (no separate server process needed)
 - Supports GPU offloading via `n_gpu_layers` parameter
 - Default path: `C:\Users\avant\models\qwen2.5-coder-7b-instruct-q5_k_m.gguf`
-- Three alternative implementations also present: `OllamaClient`, `LlamaServerClient`
+- Two alternative implementations also present: `LlamaServerClient`
 
 #### 2. **Three Evaluation Strategies** (`backend/engine/query_context.py`)
 All three strategies share the same pipeline with different prompting approaches:

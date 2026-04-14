@@ -12,6 +12,10 @@ import logging
 from typing import Optional
 from pathlib import Path
 
+# Load environment variables from .env file
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).resolve().parents[1].parent / ".env")
+
 # Setup basic logging
 logging.basicConfig(
     level=logging.INFO,
@@ -43,6 +47,8 @@ ctx: Optional[QueryContext] = None
 
 class QueryRequest(BaseModel):
     question: str
+    use_history: bool = False
+    history_limit: int = 3
 
 class QueryResponse(BaseModel):
     success: bool
@@ -145,7 +151,7 @@ async def process_query(payload: QueryRequest):
         raise HTTPException(status_code=503, detail="System is still initializing. Please wait a few seconds.")
 
     loop = asyncio.get_event_loop()
-    result = await loop.run_in_executor(None, ctx.answer_query, payload.question)
+    result = await loop.run_in_executor(None, lambda: ctx.answer_query(payload.question, use_history=payload.use_history, history_limit=payload.history_limit))
 
     # Helper to convert numpy types to native Python for JSON serialization
     def sanitize_for_json(obj):

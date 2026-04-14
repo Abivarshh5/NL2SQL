@@ -64,9 +64,13 @@ def main():
         # Pass the KG to enable Steiner-tree join paths
         selector = TableSelector(schema_full, mode="v1", kg=kg)
         
-        # Use llama.cpp for local inference
-        llm_client = LLMFactory.get_client(provider="llama_cpp")
-        print(f"LLM Client initialized (llama.cpp with Qwen2.5-Coder)")
+        # Use Groq for inference - ultra-fast cloud API (free tier available)
+        from agents.llm_client import DEFAULT_SYSTEM_PROMPT
+        llm_client = LLMFactory.get_client(
+            provider="groq",
+            system_prompt=DEFAULT_SYSTEM_PROMPT,
+        )
+        print(f"LLM Client initialized (Groq - cloud-based, ~1-2s per query)")
     except Exception as e:
         print(f"Error: Failed to initialize LLM: {e}")
         return
@@ -140,7 +144,11 @@ def main():
             if pruned.get("join_sql_hints"):
                 join_hints = "\nJoin Instructions:\n" + "\n".join(pruned["join_sql_hints"])
 
-            system_msg = "You are a SQL expert. Output ONLY valid SQL query. No implementation details. Use the provided schema exactly. Do not invent tables."
+            system_msg = """You are a SQL expert. Output ONLY the SQL query - nothing else.
+- Do NOT include explanations, thinking tags, or reasoning.
+- Do NOT output <think> tags or any markdown.
+- The response must start with SELECT and contain only valid SQL.
+- Use the provided schema exactly. Do not invent tables."""
             
             # C. Build Context from History
             history_context = history_manager.build_context_prompt(session_id)
@@ -157,8 +165,12 @@ def main():
             # C. Call LLM
             try:
                 generated_sql = llm_client.generate(user_prompt, system_prompt=system_msg)
-                # Clean markup
+                # Clean markup and thinking tags
+                import re
                 cleaned_sql = generated_sql.replace("```sql", "").replace("```", "").strip()
+                # Remove thinking tags
+                cleaned_sql = re.sub(r'<think>.*?</think>', '', cleaned_sql, flags=re.DOTALL | re.IGNORECASE).strip()
+                cleaned_sql = re.sub(r'<reasoning>.*?</reasoning>', '', cleaned_sql, flags=re.DOTALL | re.IGNORECASE).strip()
                 print(f"Generated SQL:\n{cleaned_sql}")
             except Exception as e:
                 print(f"LLM Error: {e}")

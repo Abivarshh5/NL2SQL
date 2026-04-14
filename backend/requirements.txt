@@ -5,3 +5,15 @@ psycopg2-binary
 mysql-connector-python
 pytest
 sqlglot>=20.0
+fastapi
+pydantic
+uvicorn
+sentence-transformers
+llama-cpp-python
+numpy
+pandas
+plotly
+backoff
+groq
+openai
+python-dotenv
