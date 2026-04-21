@@ -80,18 +80,18 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="glass-card w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl border-white/20"
+                className="w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl border border-[var(--border)] bg-[var(--dialog-bg)]"
             >
-                <div className="flex items-center justify-between p-6 border-b border-white/10 bg-white/5">
+                <div className="flex items-center justify-between p-6 border-b border-[var(--border)] bg-[var(--card)]">
                     <div className="flex items-center space-x-3">
-                        <div className="p-2 rounded-lg bg-accent-cyan/20">
-                            <Settings size={20} className="text-accent-cyan" />
+                        <div className="p-2 rounded-lg bg-accent/20">
+                            <Settings size={20} className="text-accent" />
                         </div>
-                        <h2 className="text-xl font-bold tracking-tight">Database Configuration</h2>
+                        <h2 className="text-xl font-bold tracking-tight text-[var(--text)]">Database Configuration</h2>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2 hover:bg-white/10 rounded-full transition-colors text-white/60 hover:text-white"
+                        className="p-2 hover:bg-[var(--card)] rounded-full transition-colors text-[var(--text)]/60 hover:text-[var(--text)]"
                     >
                         <X size={20} />
                     </button>
@@ -106,11 +106,11 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                                 type="button"
                                 onClick={() => setDbType(type)}
                                 className={`flex flex-col items-center justify-center p-4 rounded-xl border-2 transition-all duration-300 ${dbType === type
-                                    ? 'bg-accent-cyan/10 border-accent-cyan text-accent-cyan shadow-[0_0_15px_rgba(34,211,238,0.2)]'
-                                    : 'bg-white/5 border-white/5 text-white/40 hover:border-white/20 hover:text-white/60'
+                                    ? 'bg-accent/10 border-accent text-accent shadow-[0_0_15px_rgba(34,211,238,0.2)]'
+                                    : 'bg-[var(--card)] border-[var(--border)] text-[var(--text)]/40 hover:border-[var(--border)] hover:text-[var(--text)]/60'
                                     }`}
                             >
-                                <div className={`p-2 rounded-lg mb-2 ${dbType === type ? 'bg-accent-cyan/20' : 'bg-white/10'}`}>
+                                <div className={`p-2 rounded-lg mb-2 ${dbType === type ? 'bg-accent/20' : 'bg-[var(--card)]'}`}>
                                     <Database size={24} />
                                 </div>
                                 <span className="text-xs font-bold uppercase tracking-widest">{type}</span>
@@ -121,7 +121,7 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                     <div className="grid grid-cols-2 gap-6">
                         {/* Database Name/Path */}
                         <div className="space-y-2 col-span-2">
-                            <label className="text-xs font-bold uppercase tracking-widest text-white/40 flex items-center mb-1">
+                            <label className="text-xs font-bold uppercase tracking-widest text-[var(--text)]/40 flex items-center mb-1">
                                 <DbIcon size={14} className="mr-2" />
                                 {dbType === 'sqlite' ? 'File Path' : 'Database Name'}
                             </label>
@@ -132,7 +132,7 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                                 value={config.database}
                                 onChange={handleInputChange}
                                 placeholder={dbType === 'sqlite' ? 'Path to .sqlite file' : 'Default Database'}
-                                className="w-full bg-slate-900/60 border border-white/10 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-cyan/30 transition-all placeholder:text-white/20"
+                                className="w-full bg-[var(--dialog-input-bg)] border border-[var(--border)] rounded-xl p-3 text-sm text-[var(--text)] focus:outline-none focus:ring-1 focus:ring-accent/30 transition-all placeholder:text-[var(--text)]/20"
                             />
                         </div>
 
@@ -140,7 +140,7 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                             <>
                                 {/* Host */}
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold uppercase tracking-widest text-white/40 flex items-center mb-1">
+                                    <label className="text-xs font-bold uppercase tracking-widest text-[var(--text)]/40 flex items-center mb-1">
                                         <Globe size={14} className="mr-2" />
                                         Host
                                     </label>
@@ -151,13 +151,13 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                                         value={config.host}
                                         onChange={handleInputChange}
                                         placeholder="localhost"
-                                        className="w-full bg-slate-900/60 border border-white/10 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-cyan/30 transition-all placeholder:text-white/20"
+                                        className="w-full bg-[var(--dialog-input-bg)] border border-[var(--border)] rounded-xl p-3 text-sm text-[var(--text)] focus:outline-none focus:ring-1 focus:ring-accent/30 transition-all placeholder:text-[var(--text)]/20"
                                     />
                                 </div>
 
                                 {/* Port */}
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold uppercase tracking-widest text-white/40 flex items-center mb-1">
+                                    <label className="text-xs font-bold uppercase tracking-widest text-[var(--text)]/40 flex items-center mb-1">
                                         <Hash size={14} className="mr-2" />
                                         Port
                                     </label>
@@ -167,13 +167,13 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                                         value={config.port}
                                         onChange={handleInputChange}
                                         placeholder={dbType === 'postgresql' ? '5432' : '3306'}
-                                        className="w-full bg-slate-900/60 border border-white/10 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-cyan/30 transition-all placeholder:text-white/20"
+                                        className="w-full bg-[var(--dialog-input-bg)] border border-[var(--border)] rounded-xl p-3 text-sm text-[var(--text)] focus:outline-none focus:ring-1 focus:ring-accent/30 transition-all placeholder:text-[var(--text)]/20"
                                     />
                                 </div>
 
                                 {/* Username */}
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold uppercase tracking-widest text-white/40 flex items-center mb-1">
+                                    <label className="text-xs font-bold uppercase tracking-widest text-[var(--text)]/40 flex items-center mb-1">
                                         <User size={14} className="mr-2" />
                                         Username
                                     </label>
@@ -184,13 +184,13 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                                         value={config.username}
                                         onChange={handleInputChange}
                                         placeholder="admin"
-                                        className="w-full bg-slate-900/60 border border-white/10 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-cyan/30 transition-all placeholder:text-white/20"
+                                        className="w-full bg-[var(--dialog-input-bg)] border border-[var(--border)] rounded-xl p-3 text-sm text-[var(--text)] focus:outline-none focus:ring-1 focus:ring-accent/30 transition-all placeholder:text-[var(--text)]/20"
                                     />
                                 </div>
 
                                 {/* Password */}
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold uppercase tracking-widest text-white/40 flex items-center mb-1">
+                                    <label className="text-xs font-bold uppercase tracking-widest text-[var(--text)]/40 flex items-center mb-1">
                                         <Lock size={14} className="mr-2" />
                                         Password
                                     </label>
@@ -200,25 +200,25 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                                         value={config.password}
                                         onChange={handleInputChange}
                                         placeholder="••••••••"
-                                        className="w-full bg-slate-900/60 border border-white/10 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-cyan/30 transition-all placeholder:text-white/20"
+                                        className="w-full bg-[var(--dialog-input-bg)] border border-[var(--border)] rounded-xl p-3 text-sm text-[var(--text)] focus:outline-none focus:ring-1 focus:ring-accent/30 transition-all placeholder:text-[var(--text)]/20"
                                     />
                                 </div>
                             </>
                         )}
                     </div>
 
-                    <div className="flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/5">
+                    <div className="flex items-center justify-between p-4 rounded-xl border border-[var(--border)] bg-[var(--card)]">
                         <div className="space-y-1">
-                            <div className="text-xs font-bold uppercase tracking-widest text-white/60">Auto LIMIT Results</div>
-                            <div className="text-[11px] text-white/40">Adds LIMIT 100 to non-COUNT queries</div>
+                            <div className="text-xs font-bold uppercase tracking-widest text-[var(--text)]/60">Auto LIMIT Results</div>
+                            <div className="text-[11px] text-[var(--text)]/40">Adds LIMIT 100 to non-COUNT queries</div>
                         </div>
                         <button
                             type="button"
                             onClick={() => setAutoLimit(!autoLimit)}
                             className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all ${
                                 autoLimit
-                                    ? 'bg-[#c2a3c9] text-[#151217] border border-[#302833]'
-                                    : 'bg-[#211c24] text-white/50 border border-[#302833]'
+                                    ? 'bg-[var(--button-normal)] text-[var(--button-text)] border border-[var(--border)]'
+                                    : 'bg-[var(--card)] text-[var(--text)]/50 border border-[var(--border)]'
                             }`}
                         >
                             {autoLimit ? 'On' : 'Off'}
@@ -231,7 +231,7 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                                 initial={{ opacity: 0, height: 0 }}
                                 animate={{ opacity: 1, height: 'auto' }}
                                 exit={{ opacity: 0, height: 0 }}
-                                className="p-4 rounded-xl bg-error/10 border border-error/20 flex items-start space-x-3 text-error text-sm"
+                                className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 flex items-start space-x-3 text-red-400 text-sm"
                             >
                                 <AlertCircle className="shrink-0 mt-0.5" size={16} />
                                 <span>{error}</span>
@@ -242,7 +242,7 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                             <motion.div
                                 initial={{ opacity: 0, height: 0 }}
                                 animate={{ opacity: 1, height: 'auto' }}
-                                className="p-4 rounded-xl bg-[#c2a3c9] border-2 border-[#302833] flex items-center space-x-3 text-[#151217] text-sm font-semibold"
+                                className="p-4 rounded-xl bg-green-500/10 border-2 border-green-500/20 flex items-center space-x-3 text-green-400 text-sm font-semibold"
                             >
                                 <CheckCircle2 className="shrink-0" size={16} />
                                 <span>Connection established successfully! Redirecting...</span>
@@ -254,11 +254,7 @@ const DatabaseConfigPanel: React.FC<DatabaseConfigPanelProps> = ({ onClose, onSu
                         <button
                             type="submit"
                             disabled={isSubmitting || success}
-                            className={`flex items-center space-x-2 px-8 py-3 rounded-xl font-bold transition-all duration-300 ${
-                                isSubmitting
-                                    ? 'bg-[#c2a3c9]/50 text-[#151217]/50 cursor-not-allowed'
-                                    : 'bg-[#c2a3c9] text-[#151217] hover:bg-[#d4b6da] hover:text-[#151217] border-2 border-[#302833] hover:border-[#302833] shadow-md hover:shadow-lg active:scale-95 transition-all'
-                            }`}
+                            className="btn-premium flex items-center space-x-2 px-8 py-3 text-sm"
                         >
                             {isSubmitting ? (
                                 <>

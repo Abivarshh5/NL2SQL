@@ -27,9 +27,9 @@ interface VisualizationDashboardProps {
 // ─── Palettes ─────────────────────────────────────────────────────────
 const PALETTES: Record<string, string[]> = {
     blue: [
-        '#4d96ff', '#5fa3ff', '#71b0ff', '#83bdff',
-        '#00d4ff', '#00b8e6', '#009ccc', '#0080b3',
-        '#0099cc', '#1aadff', '#33bbff', '#4db8ff'
+        '#89b4fa', '#74c7ec', '#94e2d5', '#a6e3a1',
+        '#f9e2af', '#fab387', '#f38ba8', '#cba6f7',
+        '#89dceb', '#b4befe', '#7dc4e4', '#8bd5ca'
     ],
     cyan: [
         '#00f2fe', '#00e8f7', '#00ddf0', '#00d3e9',
@@ -37,9 +37,9 @@ const PALETTES: Record<string, string[]> = {
         '#00a1bf', '#0097b6', '#008dad', '#0083a4'
     ],
     lavender: [
-        '#c2a3c9', '#d4b6da', '#d9bfe1', '#dfc8e8',
-        '#e5d1ef', '#ead9f6', '#c084fc', '#b770f0',
-        '#ae5ce4', '#a548d8', '#9c34cc', '#9b2ac5'
+        '#b4befe', '#cba6f7', '#89b4fa', '#89dceb',
+        '#94e2d5', '#a6e3a1', '#f9e2af', '#fab387',
+        '#f38ba8', '#eba0ac', '#74c7ec', '#7dc4e4'
     ]
 };
 
@@ -137,17 +137,17 @@ const Dropdown: React.FC<{
     icon?: React.ReactNode;
 }> = ({ label, value, options, onChange, icon }) => (
     <div className="flex flex-col gap-1">
-        <label className="text-[9px] uppercase tracking-widest font-bold text-white/30">{label}</label>
+        <label className="text-[9px] uppercase tracking-widest font-bold text-[var(--text)]/30">{label}</label>
         <div className="relative">
-            {icon && <div className="absolute left-2.5 top-1/2 -translate-y-1/2 text-white/30">{icon}</div>}
+            {icon && <div className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--text)]/30">{icon}</div>}
             <select
                 value={value}
                 onChange={e => onChange(e.target.value)}
-                className={`w-full appearance-none bg-white/5 border border-white/10 rounded-lg py-2 pr-8 text-xs text-white/80 font-medium focus:outline-none focus:ring-1 focus:ring-accent-cyan/40 focus:border-accent-cyan/30 cursor-pointer hover:bg-white/[0.08] transition-colors ${icon ? 'pl-8' : 'pl-3'}`}
+                className={`w-full appearance-none bg-[var(--card)] border border-[var(--border)] rounded-lg py-2 pr-8 text-xs text-[var(--text)]/80 font-medium focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/30 cursor-pointer hover:bg-[var(--card)]/80 transition-colors ${icon ? 'pl-8' : 'pl-3'}`}
             >
-                {options.map(o => <option key={o.value} value={o.value} className="bg-slate-900 text-white">{o.label}</option>)}
+                {options.map(o => <option key={o.value} value={o.value} className="bg-[var(--card)] text-[var(--text)]">{o.label}</option>)}
             </select>
-            <ChevronDown size={12} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/30 pointer-events-none" />
+            <ChevronDown size={12} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text)]/30 pointer-events-none" />
         </div>
     </div>
 );
@@ -216,10 +216,10 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
     // No data guard
     if (!rawResults || rawResults.length === 0 || validCharts.length === 0) {
         return (
-            <div className="flex flex-col items-center justify-center p-16 text-white/25 space-y-4">
+            <div className="flex flex-col items-center justify-center p-16 text-[var(--text)]/25 space-y-4">
                 <Table size={48} />
                 <p className="text-sm font-medium">No chartable data in this result set.</p>
-                <p className="text-xs text-white/15">Try a query that returns categories with numeric columns.</p>
+                <p className="text-xs text-[var(--text)]/15">Try a query that returns categories with numeric columns.</p>
             </div>
         );
     }
@@ -229,7 +229,7 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
 
     // ─── Render chart ─────────────────────────────────────────────────
     const renderChart = () => {
-        if (chartData.length === 0) return <p className="text-center text-white/20 p-8">No data to display.</p>;
+        if (chartData.length === 0) return <p className="text-center text-[var(--text)]/20 p-8">No data to display.</p>;
 
         const tooltipStyle = {
             contentStyle: { backgroundColor: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', boxShadow: '0 8px 32px rgba(0,0,0,0.5)' },
@@ -315,32 +315,22 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
     return (
         <div className="flex flex-col h-full gap-4">
             {/* ── Toolbar ────────────────────────────────────── */}
-            <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-4 backdrop-blur-sm">
+            <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 backdrop-blur-sm">
                 <div className="flex flex-wrap items-end gap-4">
-                    {/* Chart type selector */}
-                    <div className="flex flex-col gap-1">
-                        <label className="text-[9px] uppercase tracking-widest font-bold text-white/30">Chart Type</label>
-                        <div className="flex gap-1">
-                            {validCharts.map(type => (
-                                <button
-                                    key={type}
-                                    onClick={() => setSelectedChart(type)}
-                                    title={type.charAt(0).toUpperCase() + type.slice(1)}
-                                    className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-200 ${
-                                        activeChart === type
-                                            ? 'bg-accent-cyan/20 text-accent-cyan border border-accent-cyan/30 shadow-lg shadow-accent-cyan/10'
-                                            : 'bg-white/5 text-white/40 border border-transparent hover:bg-white/10 hover:text-white/70'
-                                    }`}
-                                >
-                                    {CHART_ICONS[type]}
-                                    <span className="hidden sm:inline">{type.charAt(0).toUpperCase() + type.slice(1)}</span>
-                                </button>
-                            ))}
-                        </div>
-                    </div>
+                    {/* Chart type selector — dropdown */}
+                    <Dropdown
+                        label="Chart Type"
+                        value={activeChart}
+                        options={validCharts.map(type => ({
+                            value: type,
+                            label: type.charAt(0).toUpperCase() + type.slice(1)
+                        }))}
+                        onChange={v => setSelectedChart(v as ChartKind)}
+                        icon={CHART_ICONS[activeChart]}
+                    />
 
                     {/* Divider */}
-                    <div className="w-px h-10 bg-white/10 hidden sm:block" />
+                    <div className="w-px h-10 bg-[var(--border)] hidden sm:block" />
 
                     {/* Column selectors */}
                     {activeChart !== 'scatter' ? (
@@ -397,13 +387,13 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
             )}
 
             {/* ── Chart canvas ───────────────────────────────── */}
-            <div className="flex-1 min-h-[420px] bg-slate-900/40 border border-white/5 rounded-2xl p-4 backdrop-blur-sm shadow-inner">
+            <div className="flex-1 min-h-[420px] bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 backdrop-blur-sm shadow-inner">
                 {renderChart()}
             </div>
 
             {/* ── Footer with stats and export ─────────────── */}
             <div className="flex justify-between items-center px-2">
-                <div className="flex items-center gap-2 text-[10px] text-white/30 font-medium">
+                <div className="flex items-center gap-2 text-[10px] text-[var(--text)]/30 font-medium">
                     <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
                     {chartData.length} data points · {activeChart} chart
                 </div>
@@ -421,7 +411,7 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
                             a.download = `chart-data-${Date.now()}.csv`;
                             a.click();
                         }}
-                        className="px-2.5 py-1.5 text-[9px] bg-white/5 hover:bg-white/10 text-white/60 rounded border border-white/10 transition-all"
+                        className="px-2.5 py-1.5 text-[9px] bg-[var(--card)] hover:bg-[var(--card)]/80 text-[var(--text)]/60 rounded border border-[var(--border)] transition-all"
                         title="Export data as CSV"
                     >
                         CSV
@@ -436,12 +426,12 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({
                             a.download = `chart-data-${Date.now()}.json`;
                             a.click();
                         }}
-                        className="px-2.5 py-1.5 text-[9px] bg-white/5 hover:bg-white/10 text-white/60 rounded border border-white/10 transition-all"
+                        className="px-2.5 py-1.5 text-[9px] bg-[var(--card)] hover:bg-[var(--card)]/80 text-[var(--text)]/60 rounded border border-[var(--border)] transition-all"
                         title="Export data as JSON"
                     >
                         JSON
                     </button>
-                    <div className="text-[10px] text-white/20">
+                    <div className="text-[10px] text-[var(--text)]/20">
                         {rawResults?.length || 0} rows · {all.length} cols
                     </div>
                 </div>

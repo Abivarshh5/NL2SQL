@@ -33,11 +33,11 @@ const DatabaseStatusCard: React.FC = () => {
             className="glass-card neon-border p-6 w-full max-w-sm glow-hover"
         >
             <div className="flex items-center space-x-4">
-                <div className={`p-3 rounded-xl bg-white/5`}>
-                    <Database className="w-6 h-6 text-accent-cyan" />
+                <div className={`p-3 rounded-xl bg-[var(--card)]`}>
+                    <Database className="w-6 h-6 text-accent" />
                 </div>
                 <div className="flex-1">
-                    <h3 className="text-sm font-medium text-white/60">Database Status</h3>
+                    <h3 className="text-sm font-medium text-[var(--text)]/60">Database Status</h3>
                     <div className="mt-1 flex items-center">
                         <AnimatePresence mode="wait">
                             {status === 'loading' && (
@@ -46,7 +46,7 @@ const DatabaseStatusCard: React.FC = () => {
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0 }}
-                                    className="flex items-center space-x-2 text-white/80"
+                                    className="flex items-center space-x-2 text-[var(--text)]/80"
                                 >
                                     <Loader2 className="w-4 h-4 animate-spin text-accent-cyan" />
                                     <span className="text-sm font-semibold tracking-wide">Checking...</span>
@@ -79,11 +79,11 @@ const DatabaseStatusCard: React.FC = () => {
                 </div>
             </div>
 
-            <div className="mt-4 h-1 w-full bg-white/5 rounded-full overflow-hidden">
+            <div className="mt-4 h-1 w-full bg-[var(--card)] rounded-full overflow-hidden">
                 <motion.div
                     initial={{ width: "0%" }}
                     animate={{ width: status === 'connected' ? "100%" : "30%" }}
-                    className={`h-full ${status === 'connected' ? 'bg-success shadow-[0_0_10px_#22c55e]' : 'bg-error shadow-[0_0_10px_#ef4444]'}`}
+                    className={`h-full ${status === 'connected' ? 'bg-green-500 shadow-[0_0_10px_#22c55e]' : 'bg-red-500 shadow-[0_0_10px_#ef4444]'}`}
                 />
             </div>
         </motion.div>

@@ -22,14 +22,14 @@ class ValueIndexer:
             r'name', r'title', r'label', r'category', r'type', r'genre', r'artist', r'track', r'band', r'city', r'country'
         ]
 
-    def index_database(self, connector: DatabaseConnector, schema_data: dict, limit_per_col: int = 1000):
+    def index_database(self, connector: DatabaseConnector, schema_data: dict, limit_per_col: int = 1000, db_name: str = None):
         """
         Scans the database and builds an index of unique string values.
         Checks for cached index first to speed up initialization.
         """
         # Try to load from cache first
         from backend.cache.cache_manager import CacheManager
-        cache = CacheManager("chinook")  # TODO: make db_name dynamic
+        cache = CacheManager(db_name or "chinook")
         cached_data = cache.load_value_index()
         
         if cached_data:

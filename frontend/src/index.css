@@ -1,42 +1,84 @@
 @import "tailwindcss";
 
 @theme {
-    /* Strict 5-Color Palette */
-    --color-primary-blue: #3B8DD3;
-    --color-deep-purple: #151217;
+    /* Palette tokens */
+    --color-deep-purple: #1e1e2e;
     --color-medium-purple: #5E4A9E;
     --color-slate-blue: #4A7AB8;
-    --color-accent-teal: #a3bffa;
-    
-    /* New Accent Colors */
-    --color-border-accent: #302833;
-    --color-button-normal: #c2a3c9;
-    --color-button-text: #f1e9f4;
-    --color-hover-accent: #eadcf0;
-    
-    /* Dark Theme - Active */
-    --color-bg-dark: #151217;
-    --color-card-dark: rgba(33, 28, 36, 0.5);
-    --color-card-dark-hover: rgba(33, 28, 36, 0.7);
-    --color-text-dark: #f1e9f4;
-    --color-text-muted: #d1c7d6;
-    
-    /* Light Theme - For later */
-    --color-bg-light: #f8fafc;
-    --color-card-light: rgba(255, 255, 255, 0.8);
-    --color-text-light: #0f172a;
+    --color-button-normal: #cba6f7;
+    --color-button-text: #1e1e2e;
+    --color-hover-accent: #d0b8fa;
 }
 
-@layer base {
-    :root {
-        --background: var(--color-bg-dark);
-        --text: var(--color-text-dark);
-        --card: var(--color-card-dark);
-        --accent: var(--color-accent-teal);
-        --border: var(--color-border-accent);
-        --button-hover-accent: var(--color-hover-accent);
-    }
+/* ─── Dark Mode (default · Catppuccin Mocha) ────────────────────────── */
+:root {
+    --background: #1e1e2e;
+    --card: rgba(30, 30, 46, 0.85);
+    --card-raised: #252537;
+    --text: #cdd6f4;
+    --text-muted: #a6adc8;
+    --accent: #89b4fa;                        /* catppuccin blue */
+    --border: rgba(205, 214, 244, 0.06);
 
+    /* Chat bubbles */
+    --chat-user: #313244;
+    --chat-bot: #24243a;
+    --chat-text: #ffffff;
+
+    /* SQL code block */
+    --sql-bg: #181825;
+    --sql-text: #89b4fa;
+
+    /* Query input */
+    --input-bg: #313244;
+    --input-text: #ffffff;
+    --input-placeholder: rgba(255, 255, 255, 0.35);
+    --input-shadow: inset 0 2px 4px rgba(0,0,0,0.25);
+    --input-focus-shadow: inset 0 2px 4px rgba(0,0,0,0.25), 0 0 0 2px rgba(137,180,250,0.4);
+
+    /* Dialogs */
+    --dialog-bg: #16162a;
+    --dialog-input-bg: #0e0e1c;
+
+    /* Button text (light on #4a4a68) */
+    --btn-text: #cdd6f4;
+}
+
+/* ─── Light Mode (muted lavender) ───────────────────────────────────── */
+:root:not(.dark) {
+    --background: #f4f0fa;
+    --card: rgba(255, 255, 255, 0.65);
+    --card-raised: rgba(255, 255, 255, 0.9);
+    --text: #2d2640;
+    --text-muted: rgba(45, 38, 64, 0.65);
+    --accent: #5b6eae;                        /* muted blue for light mode */
+    --border: rgba(91, 110, 174, 0.12);
+
+    /* Chat bubbles */
+    --chat-user: #3c3356;
+    --chat-bot: #2d2640;
+    --chat-text: #ffffff;
+
+    /* SQL */
+    --sql-bg: rgba(45, 38, 64, 0.07);
+    --sql-text: #2d2640;
+
+    /* Query input */
+    --input-bg: #2d2640;
+    --input-text: #f4f0fa;
+    --input-placeholder: rgba(244, 240, 250, 0.4);
+    --input-shadow: inset 0 2px 6px rgba(0,0,0,0.22);
+    --input-focus-shadow: inset 0 2px 6px rgba(0,0,0,0.28), 0 0 14px rgba(91,110,174,0.2);
+
+    /* Dialogs */
+    --dialog-bg: rgba(255, 255, 255, 0.99);
+
+    /* Button text */
+    --btn-text: #f4f0fa;
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────── */
+@layer base {
     body {
         background-color: var(--background);
         color: var(--text);
@@ -47,140 +89,72 @@
     }
 }
 
+/* ─── Components ────────────────────────────────────────────────────── */
 @layer components {
-    /* Modern 3D Button Styles */
+    /* 3-D muted-indigo button — borderless depth */
     .btn-premium {
-        background-color: #c2a3c9;
-        color: #151217;
-        border: 1px solid #302833;
-        border-radius: 12px;
-        box-shadow: 
-            inset 0 1px 0 rgba(255, 255, 255, 0.3),
-            inset 0 -2px 4px rgba(0, 0, 0, 0.2),
-            0 4px 12px rgba(0, 0, 0, 0.15);
-        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        background-color: #4a4a68;
+        color: #cdd6f4;
+        border: none;
+        border-radius: 10px;
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,0.10),
+            inset 0 -2px 4px rgba(0,0,0,0.25),
+            0 3px 10px rgba(0,0,0,0.22);
+        transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
         font-weight: 600;
         position: relative;
+        cursor: pointer;
     }
-
     .btn-premium:hover {
-        background-color: #d4b6da;
-        box-shadow: 
-            inset 0 1px 0 rgba(255, 255, 255, 0.4),
-            inset 0 -2px 4px rgba(0, 0, 0, 0.2),
-            0 0 20px rgba(234, 220, 240, 0.5),
-            0 4px 16px rgba(0, 0, 0, 0.2);
+        background-color: #5a5a80;
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,0.14),
+            inset 0 -2px 4px rgba(0,0,0,0.22),
+            0 0 14px rgba(137,180,250,0.18),
+            0 4px 14px rgba(0,0,0,0.24);
         transform: translateY(-1px);
     }
-
     .btn-premium:active {
-        box-shadow: 
-            inset 0 1px 2px rgba(0, 0, 0, 0.2),
-            inset 0 -1px 3px rgba(0, 0, 0, 0.1),
-            0 2px 6px rgba(0, 0, 0, 0.1);
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.3), 0 2px 5px rgba(0,0,0,0.14);
         transform: translateY(0);
     }
-
-    .btn-premium:focus {
-        outline: none;
-        box-shadow: 
-            inset 0 1px 0 rgba(255, 255, 255, 0.3),
-            inset 0 -2px 4px rgba(0, 0, 0, 0.2),
-            0 0 24px rgba(234, 220, 240, 0.6),
-            0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    .btn-premium:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-        transform: none;
-    }
-
-    .glass-card {
-        background: linear-gradient(135deg, rgba(74, 44, 122, 0.6) 0%, rgba(74, 122, 184, 0.3) 100%);
-        @apply backdrop-blur-xl border rounded-2xl shadow-xl transition-all;
-        border-color: #a367b1;
-    }
-
-    .glass-card:hover {
-        background: linear-gradient(135deg, rgba(74, 44, 122, 0.8) 0%, rgba(74, 122, 184, 0.4) 100%);
-        border-color: #a367b1;
-    }
-
-    .neon-border {
-        @apply relative overflow-hidden;
-
-        &::after {
-            content: "";
-            @apply absolute inset-0 rounded-2xl border;
-            border-color: var(--accent);
-            opacity: 0.4;
-            box-shadow: 0 0 12px var(--accent);
-        }
-    }
-
-    .glow-hover:hover {
-        box-shadow: 0 0 24px var(--accent);
-        opacity: 0.9;
-    }
+    .btn-premium:focus { outline: none; }
+    .btn-premium:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 }
 
-.custom-scrollbar {
-    scrollbar-width: thin;
-    scrollbar-color: var(--accent) transparent;
-}
+/* ─── Scrollbar ─────────────────────────────────────────────────────── */
+.custom-scrollbar { scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--accent); opacity: 0.3; border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { opacity: 0.55; }
 
-.custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-    background: var(--accent);
-    opacity: 0.3;
-    border-radius: 10px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    opacity: 0.6;
-}
-
-/* Resizable Panel Styles */
-.react-resizable-hide > .react-resizable-handle {
-    display: none;
-}
-
+/* ─── Resizable Panel ───────────────────────────────────────────────── */
+.react-resizable-hide > .react-resizable-handle { display: none; }
 .react-resizable-handle {
     position: absolute;
-    width: 10px;
+    width: 7px;
     height: calc(100% + 200px) !important;
-    background-color: #302833;
-    opacity: 0.1;
+    background-color: var(--accent);
+    opacity: 0.05;
     cursor: col-resize;
     top: -100px;
     right: 0;
     z-index: 40;
-    transition: none;
+    transition: opacity 0.2s;
     transform: none !important;
     border-radius: 6px;
 }
-
 .react-resizable-handle:hover,
-.react-resizable-handle:active {
-    opacity: 0.1;
-}
-
+.react-resizable-handle:active { opacity: 0.12; }
 .react-resizable-handle::after {
     content: "";
     position: absolute;
-    left: 50%;
-    top: 50%;
-    height: 30px;
-    width: 2px;
-    background-color: rgba(255, 255, 255, 0.3);
+    left: 50%; top: 50%;
+    height: 26px; width: 2px;
+    background-color: var(--accent);
+    opacity: 0.25;
     transform: translate(-50%, -50%);
     border-radius: 4px;
 }

@@ -175,7 +175,7 @@ async def process_query(payload: QueryRequest):
             if result['results']:
                 columns = list(result['results'][0].keys())
                 rows = [list(r.values()) for r in result['results']]
-                viz_result = visualize_sql_result(columns, rows)
+                viz_result = visualize_sql_result(columns, rows, question=payload.question)
                 chart_data = sanitize_for_json(viz_result.get("chart_data", {}))
                 viz_data = {
                     "chart_type": viz_result.get("chart_type", "table"),

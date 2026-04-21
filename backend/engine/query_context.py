@@ -9,17 +9,22 @@ import re
 import time
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import Optional
+from typing import Optional, List
 
 from backend.db.config import DatabaseConfig
 from backend.db.connector import DatabaseConnector
 from backend.schema.extractor import SchemaExtractor
 from backend.schema.knowledge_graph import SchemaKnowledgeGraph
 from backend.schema.sampler import DataSampler
+from backend.schema.formatter import SchemaFormatter
 from backend.agents.table_selector import TableSelector
 from backend.agents.llm_client import LLMFactory
 from backend.engine.executor import SQLExecutor
 from backend.value_indexer import ValueIndexer
+from backend.engine.column_pruner import ColumnPruner
+from backend.engine.filter_extractor import FilterExtractor, format_filter_hints
+from backend.engine.join_minimizer import JoinMinimizer, JoinOptimizationHint
+from backend.engine.prompt_builder import PromptBuilder, PromptBuilderV2
 
 logger = logging.getLogger(__name__)
 
@@ -27,14 +32,14 @@ class QueryContext:
     """Pre-computed, reusable query infrastructure for text-to-SQL."""
 
     def __init__(self, db_config: Optional[DatabaseConfig] = None, 
-                 use_history: bool = True, 
-                 history_limit: int = 3, 
+                 use_history: bool = False, 
+                 history_limit: int = 0, 
                  auto_limit: bool = True):
         self.db_config = db_config
         self.connector: Optional[DatabaseConnector] = None
         self.engine = None
-        self.use_history = use_history
-        self.history_limit = history_limit
+        self.use_history = False  # Fixed to False to reduce prompt size
+        self.history_limit = 0    # Fixed to 0
         self.auto_limit = auto_limit
 
         # These get populated in initialize()
@@ -44,7 +49,11 @@ class QueryContext:
         self.table_selector: Optional[TableSelector] = None
         self.data_sampler: Optional[DataSampler] = None
         self.value_indexer: Optional[ValueIndexer] = None
+        self.column_pruner: Optional[ColumnPruner] = None
+        self.filter_extractor: Optional[FilterExtractor] = None
+        self.join_minimizer: Optional[JoinMinimizer] = None
         self.llm_client = None
+        self.prompt_builder: Optional[PromptBuilder] = None
         self.join_path_cache: dict = {}
 
         self.history = None
@@ -81,46 +90,89 @@ class QueryContext:
         self.kg.save_outputs(kg_output_dir, name="current_schema")
         logger.info(f"KG outputs saved to {kg_output_dir}")
 
-        # 3. Table selector with precomputed embeddings (once)
-        self.table_selector = TableSelector(self.schema_data, mode="v2", kg=self.kg)
+        # 3. Establish unique database ID for caching
+        # Include dialect to prevent collisions between different engines with same DB name
+        dialect = self.connector.engine.dialect.name
+        raw_db_name = self.db_config.database or "default_db"
+        base_name = os.path.basename(str(raw_db_name)).split('.')[0] or "default"
+        db_id = f"{dialect}_{base_name}"
+        logger.info(f"Using database ID for caching: {db_id}")
+
+        # 4. Table selector with precomputed embeddings (once)
+        self.table_selector = TableSelector(self.schema_data, mode="v2", kg=self.kg, db_name=db_id)
         logger.info("Table selector ready")
 
-        # 4. LLM client (once) - using llama.cpp with Qwen2.5-Coder-7B for fast local inference
-        from agents.llm_client import LLMFactory, DEFAULT_SYSTEM_PROMPT
-        self.llm_client = LLMFactory.get_client(
-            provider="llama_cpp",
-            system_prompt=DEFAULT_SYSTEM_PROMPT,
-        )
+        # 5. LLM client (once)
+        # Allow callers (e.g., evaluation scripts) to inject a specific client/provider
+        # before initialize() so we don't unconditionally load llama.cpp.
+        if self.llm_client is None:
+            from backend.agents.llm_client import LLMFactory, DEFAULT_SYSTEM_PROMPT
+            self.llm_client = LLMFactory.get_client(
+                provider="llama_cpp",
+                system_prompt=DEFAULT_SYSTEM_PROMPT,
+            )
 
-        # Start LLM warmup in background (non-blocking)
-        import threading
-        warmup_thread = threading.Thread(target=self._warmup_llm, daemon=True)
-        warmup_thread.start()
+        # Start LLM warmup in background (non-blocking), unless explicitly disabled.
+        # Useful for evaluation runs where concurrent warmup can interfere with local llama.cpp.
+        disable_warmup = os.getenv("DISABLE_LLM_WARMUP", "0").strip().lower() in {"1", "true", "yes"}
+        if not disable_warmup:
+            import threading
+            warmup_thread = threading.Thread(target=self._warmup_llm, daemon=True)
+            warmup_thread.start()
 
-        # 5. Offline Data Sampler (Dynamic caching)
-        self.data_sampler = DataSampler(self.engine, self.schema_data)
+        # 6. Offline Data Sampler (Dynamic caching)
+        self.data_sampler = DataSampler(self.engine, self.schema_data, db_name=db_id)
         # Background caching removed. Samples will are fetched strictly lazily on-demand.
         
-        # 6. Value Indexer (once)
+        # 7. Value Indexer (once)
         self.value_indexer = ValueIndexer()
-        self.value_indexer.index_database(self.connector, self.schema_data)
+        self.value_indexer.index_database(self.connector, self.schema_data, db_name=db_id)
         
-        # 6. Query history logger
-        from backend.session_history import SessionHistoryManager
-        self.history = SessionHistoryManager()
-        self.history.initialize()
-        logger.info("Session history logger ready")
+        # 8. Column Pruner with semantic embeddings support
+        self.column_embeddings_dict = {}
+        try:
+            from backend.cache.cache_manager import CacheManager
+            cache_mgr = CacheManager(db_id)
+            cached_col_emb = cache_mgr.load_column_embeddings()
+            if cached_col_emb:
+                for i, col_meta in enumerate(cached_col_emb.get("columns", [])):
+                    key = (col_meta["table"], col_meta["column"])
+                    self.column_embeddings_dict[key] = cached_col_emb["embeddings"][i]
+                logger.info(f"Loaded {len(self.column_embeddings_dict)} column embeddings available for semantic matching")
+        except Exception as e:
+            logger.debug(f"Column embeddings cache loading failed: {e}")
+            
+        self.column_pruner = ColumnPruner(
+            self.schema_data, 
+            self.value_indexer,
+            column_embeddings=self.column_embeddings_dict if self.column_embeddings_dict else None,
+            model=None # Lazy loaded in ColumnPruner._check_semantic_similarity
+        )
+        
+        # 8. Remaining engines
+        self.filter_extractor = FilterExtractor(self.schema_data)
+        self.join_minimizer = JoinMinimizer(self.schema_data)
+        self.prompt_builder = PromptBuilder(self, max_prompt_tokens=2000)
+        logger.info("Prompt builder ready")
+        
+        # 10. Query history logger - Disabled as requested
+        # from backend.session_history import SessionHistoryManager
+        # self.history = SessionHistoryManager()
+        # self.history.initialize()
+        # logger.info("Session history logger ready")
 
         self._initialized = True
         logger.info(f"QueryContext initialized in {time.time() - start:.1f}s")
 
     def _warmup_llm(self):
-        """Warmup LLM in background to reduce first query latency."""
+        """Warmup LLM KV cache with the full system prompt to reduce query latency."""
         try:
-            logger.info("Starting LLM warmup (background)...")
-            warmup_prompt = "You are a helpful SQL assistant. Respond briefly to this: What is SQL?"
-            self.llm_client.generate(warmup_prompt)
-            logger.info("✓ LLM warmup complete - model is now ready for queries")
+            logger.info("Starting LLM KV cache warmup with system prompt...")
+            # We don't need a user question, just the system prompt to seed the cache
+            # The client will use its internal self.system_prompt (DEFAULT_SYSTEM_PROMPT)
+            warmup_user_msg = "Warmup. Reply with 'READY'."
+            self.llm_client.generate(warmup_user_msg)
+            logger.info("✓ LLM KV cache is now seeded with System Instructions")
         except Exception as e:
             logger.warning(f"LLM warmup failed (non-blocking): {e}")
 
@@ -153,6 +205,25 @@ class QueryContext:
                 constraints[col_name] = col_constraints
 
         return constraints
+
+    def get_formatted_schema(self, table_list: Optional[List[str]] = None) -> str:
+        """
+        Get compact, token-efficient schema representation for LLM prompts.
+        
+        Args:
+            table_list: Specific tables to include. If None, all tables.
+        
+        Returns:
+            Compact schema string with type info and constraints (~1500 tokens vs 2000+ for JSON).
+        """
+        if not self.schema_data:
+            raise RuntimeError("Schema not initialized. Call initialize() first.")
+        return SchemaFormatter.format_schema(self.schema_data, table_list)
+
+    def estimate_schema_tokens(self, table_list: Optional[List[str]] = None) -> int:
+        """Estimate tokens needed for schema in LLM prompt."""
+        schema_str = self.get_formatted_schema(table_list)
+        return SchemaFormatter.estimate_tokens(schema_str)
 
     # ── Join path caching ──
 
@@ -231,7 +302,8 @@ class QueryContext:
 
     # ── Prompt Assembly ──
 
-    def _build_compact_schema(self, table_name: str, is_primary: bool, strategy: str = "baseline") -> str:
+    def _build_compact_schema(self, table_name: str, is_primary: bool, strategy: str = "baseline", 
+                              pruned_column_names: Optional[List[str]] = None) -> str:
         """Compact schema format instead of full DDL."""
         table_meta = self.schema_data["tables"].get(table_name, {})
         columns = table_meta.get("columns", [])
@@ -246,6 +318,11 @@ class QueryContext:
         col_parts = []
         for col in columns:
             name = col.get("name", "")
+            
+            # PRUNING: If a list of pruned columns is provided, only include those.
+            if pruned_column_names is not None and name not in pruned_column_names:
+                continue
+
             col_type = str(col.get("type", "")).upper()
 
             # Skip junk for non-primary tables
@@ -311,12 +388,44 @@ class QueryContext:
         
         quote = self._get_quote_char()
         
+        # 1. Extract implicit filters from question
+        filter_extraction = {}
+        filter_hints_text = ""
+        if self.filter_extractor:
+            all_tables = list(set(primary_tables + bridge_tables))
+            filter_extraction = self.filter_extractor.extract_filters(question, context_tables=all_tables)
+            filter_hints_text = format_filter_hints(filter_extraction)
+            if filter_hints_text:
+                logger.info(f"Filter extraction: found {filter_extraction['filter_count']} implicit filters")
+        
+        # 2. Analyze join necessity
+        join_optimization = {}
+        join_optimization_text = ""
+        if self.join_minimizer:
+            all_tables = list(set(primary_tables + bridge_tables))
+            join_optimization = self.join_minimizer.analyze(
+                question, 
+                selected_tables=all_tables
+            )
+            if join_optimization.get("can_simplify"):
+                join_optimization_text = JoinOptimizationHint.get_optimization_instructions(join_optimization)
+                logger.info(f"Join minimizer: can reduce {len(all_tables)} tables to {len(join_optimization['recommended_tables'])}")
+        
+        # 3. Column pruning logic: Only send relevant columns to save tokens
+        pruned_schema = {}
+        if self.column_pruner:
+            all_tables = list(set(primary_tables + bridge_tables))
+            pruned_schema = self.column_pruner.prune(question, all_tables)
+            logger.info(f"Column pruner: reduced columns across {len(all_tables)} tables")
+
         # Build schema_text
         schema_sections = []
         for t in primary_tables:
-            schema_sections.append(self._build_compact_schema(t, is_primary=True, strategy=strategy))
+            pruned_cols = pruned_schema.get(t)
+            schema_sections.append(self._build_compact_schema(t, is_primary=True, strategy=strategy, pruned_column_names=pruned_cols))
         for t in bridge_tables:
-            schema_sections.append(self._build_compact_schema(t, is_primary=False, strategy=strategy))
+            pruned_cols = pruned_schema.get(t)
+            schema_sections.append(self._build_compact_schema(t, is_primary=False, strategy=strategy, pruned_column_names=pruned_cols))
         
         if strategy == "graphrag":
             schema_sections.insert(0, "Sub-Graph Topology:")
@@ -408,32 +517,42 @@ class QueryContext:
 
 CRITICAL RULES — YOU MUST FOLLOW THESE:
 
-1. COLUMN HALLUCINATION PREVENTION (MOST IMPORTANT):
+1. MINIMIZE JOINS (HIGH PRIORITY):
+   - Avoid JOINs unless absolutely necessary.
+   - Check if all needed data is available in a single table FIRST.
+   - Only JOIN when you need data from multiple tables.
+   {join_optimization_text}
+
+2. IMPLICIT FILTERS (DO NOT FORGET):
+   - Apply these filters extracted from the question:
+{filter_hints_text if filter_hints_text else "   (No implicit filters detected)"}
+
+3. COLUMN HALLUCINATION PREVENTION (MOST IMPORTANT):
    - ONLY use columns explicitly listed in the schema for each table.
    - NEVER assume a column exists in a related table.
    - NEVER use dot notation like "table1.related_field" unless that exact column is shown in the schema.
    - If you need data from another table, you MUST JOIN that table first.
    - Example: If you want city name but only see city_id in address, JOIN the city table.
 
-2. Foreign Key Handling:
+4. Foreign Key Handling:
    - Always use the exact column names shown in join hints.
    - If "address references city", use the JOIN exactly as shown: "JOIN city ON address.city_id = city.city_id".
    - Never improvise or shorten join conditions.
 
-3. Negation handling:
+5. Negation handling:
    - For "do not have", "without", "not", use NOT EXISTS or LEFT JOIN + IS NULL.
    - Never ignore the word "not" or "do not".
 
-4. Counting:
+6. Counting:
    - Always use COUNT() with proper GROUP BY.
    - Make sure the join path is correct — never invent columns.
 
-5. Output rules:
+7. Output rules:
    - Generate ONLY the SQL query — nothing else.
    - Keep the query short and minimal (maximum 12 lines).
    - Use exact column names from the schema only.
 
-6. Identifier quoting:
+8. Identifier quoting:
    - If a table or column name contains spaces or special characters, enclose it in {quote} quotes.
    - Example: SELECT * FROM {quote}Business Entity{quote}
    - Also quote aliases with spaces: SELECT SUM(amount) AS {quote}Total Revenue{quote}
@@ -489,7 +608,8 @@ Rules:
     # ── Main Query Pipeline ──
 
     def answer_query(self, question: str, strategy: str = "baseline",
-                     use_history: bool = None, history_limit: int = None) -> dict:
+                     use_history: bool = None, history_limit: int = None,
+                     auto_limit: bool = None) -> dict:
         """Full pipeline: select → join → prompt → generate → validate → execute."""
         if not self._initialized:
             self.initialize()
@@ -499,6 +619,8 @@ Rules:
             use_history = self.use_history
         if history_limit is None:
             history_limit = self.history_limit
+        if auto_limit is None:
+            auto_limit = self.auto_limit
             
         timings = {}
         
@@ -639,11 +761,16 @@ Rules:
             bridge_tables = []
         logger.info(f"Primary: {primary_tables}, Bridge: {bridge_tables}")
 
-        # Stage 3: Prompt assembly
+        # Stage 3: Prompt assembly (using PromptBuilder)
         t0 = time.time()
-        prompt = self._build_prompt(question, primary_tables, bridge_tables, formatted_joins, strategy=strategy, history_summary=history_summary)
+        if not self.prompt_builder:
+            raise RuntimeError("PromptBuilder not initialized. Call initialize() first.")
+        
+        # Use the new PromptBuilder which is more token-efficient
+        prompt, build_metadata = self.prompt_builder.build(question, provided_tables=expanded_tables)
+        logger.info(f"PromptBuilder metadata: {build_metadata}")
         timings["prompt_assembly"] = time.time() - t0
-        logger.info(f"Prompt assembly took {timings['prompt_assembly']:.2f} seconds | prompt length: {len(prompt)} chars")
+        logger.info(f"Prompt assembly took {timings['prompt_assembly']:.2f} seconds | total tokens: {build_metadata.get('total_tokens', 0)}, prompt length: {len(prompt)} chars")
 
         # Stage 4: SQL generation
         t0 = time.time()
@@ -661,30 +788,36 @@ Rules:
         cleaned_sql = self._clean_sql(raw_sql)
         
         # Apply auto-limit if enabled and not already present
-        if self.auto_limit and "LIMIT" not in cleaned_sql.upper() and "COUNT(" not in cleaned_sql.upper():
+        if auto_limit and "LIMIT" not in cleaned_sql.upper() and "COUNT(" not in cleaned_sql.upper():
             cleaned_sql += "\nLIMIT 100"
 
         # Attempt auto-fix for common issues
         cleaned_sql = self._auto_fix_sql(cleaned_sql, [])  # Always attempt, even if no errors
 
-        # Try a single repair pass with the LLM
-        repair_prompt = self._build_repair_prompt(
-            question=question,
-            bad_sql=cleaned_sql,
-            errors=[],  # No errors yet
-            primary_tables=primary_tables,
-            bridge_tables=bridge_tables,
-            join_clauses=formatted_joins,
-            strategy=strategy,
-            history_summary=history_summary
-        )
-        repaired_sql = self.llm_client.generate(repair_prompt)
-        cleaned_sql = self._clean_sql(repaired_sql)
-        if self.auto_limit and "LIMIT" not in cleaned_sql.upper() and "COUNT(" not in cleaned_sql.upper():
-            cleaned_sql += "\nLIMIT 100"
-
-        # Validate with sqlglot if available (only once)
+        # OPTIMIZATION: Only run LLM repair if needed (validation errors found)
         validation_errors = self._validate_sql(cleaned_sql, primary_tables + bridge_tables)
+        
+        if validation_errors:
+            logger.info(f"Validation failed with {len(validation_errors)} errors. Attempting LLM repair...")
+            repair_prompt = self._build_repair_prompt(
+                question=question,
+                bad_sql=cleaned_sql,
+                errors=validation_errors,
+                primary_tables=primary_tables,
+                bridge_tables=bridge_tables,
+                join_clauses=formatted_joins,
+                strategy=strategy,
+                history_summary=history_summary
+            )
+            repaired_sql = self.llm_client.generate(repair_prompt)
+            cleaned_sql = self._clean_sql(repaired_sql)
+            if auto_limit and "LIMIT" not in cleaned_sql.upper() and "COUNT(" not in cleaned_sql.upper():
+                cleaned_sql += "\nLIMIT 100"
+            
+            # Final re-validation
+            validation_errors = self._validate_sql(cleaned_sql, primary_tables + bridge_tables)
+        else:
+            logger.info("SQL validated successfully on first pass. Skipping repair.")
 
         # If invalid, return error without executing
         if validation_errors:
@@ -785,6 +918,27 @@ Rules:
         
         return sql
 
+    def _quote_reserved_dotted_identifiers(self, sql: str) -> str:
+        """
+        Quote known reserved identifiers when they appear as dotted column refs.
+
+        Example:
+          Charges.Order -> Charges."Order"   (SQLite/Postgres)
+          Charges.Order -> Charges.`Order`   (MySQL)
+
+        This avoids accidental replacement of SQL keywords like ORDER BY by only
+        targeting the dotted-column form.
+        """
+        quote = self._get_quote_char()
+        reserved_cols = ["order"]
+
+        fixed = sql
+        for col in reserved_cols:
+            # Match alias_or_table.<reserved_col> but do not touch already quoted forms.
+            pattern = rf'(?i)\b([A-Za-z_][A-Za-z0-9_]*)\.{col}\b'
+            fixed = re.sub(pattern, rf'\1.{quote}{col}{quote}', fixed)
+        return fixed
+
     def _clean_sql(self, raw_sql: str) -> str:
         """Extract and clean SQL from LLM output, removing thinking tags and explanations."""
         if not raw_sql:
@@ -830,6 +984,8 @@ Rules:
 
         # Quote identifiers with spaces
         sql = self._quote_identifiers_with_spaces(sql)
+        # Quote reserved dotted identifiers (e.g., Charges.Order)
+        sql = self._quote_reserved_dotted_identifiers(sql)
 
         return sql
 

@@ -87,6 +87,18 @@ class DataSampler:
             
         return False
 
+    def _is_custom_boolean_values(self, values: list) -> bool:
+        """Detect custom boolean columns that use yes/no instead of true/false."""
+        if not values:
+            return False
+
+        normalized = {str(v).strip().lower() for v in values if v is not None}
+        if not normalized:
+            return False
+
+        yes_no = {"yes", "no", "y", "n"}
+        return normalized.issubset(yes_no)
+
     def _get_distinct_values(self, table_name: str, col_name: str, limit: int = 5) -> list:
         """Tier 2: Run GROUP BY to get top frequent values."""
         # Determine dialect quote char
@@ -213,10 +225,15 @@ class DataSampler:
                     col_name = col.get("name", "")
                     vals = self._get_distinct_values(table_name, col_name)
                     if vals:
-                        table_cache[col_name] = {
+                        col_payload = {
                             "type": str(col.get("type", "")),
                             "values": vals
                         }
+
+                        if self._is_custom_boolean_values(vals):
+                            col_payload["custom_boolean"] = True
+
+                        table_cache[col_name] = col_payload
 
             # 2. Tier 3: Row Samples
             table_cache["samples"] = self._get_semantic_row_samples(table_name, table_meta)

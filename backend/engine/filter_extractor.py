@@ -37,7 +37,8 @@ class FilterExtractor:
             "where_clauses": [],
             "grouping_hints": [],
             "ordering_hints": [],
-            "limit_hint": None
+            "limit_hint": None,
+            "filter_count": 0
         }
         
         q_lower = question.lower()
@@ -59,6 +60,13 @@ class FilterExtractor:
                 filters["ordering_hints"].append("DESC")
             else:
                 filters["ordering_hints"].append("ASC")
+
+        filters["filter_count"] = (
+            len(filters["where_clauses"]) +
+            len(filters["grouping_hints"]) +
+            len(filters["ordering_hints"]) +
+            (1 if filters["limit_hint"] else 0)
+        )
         
         return filters
 
