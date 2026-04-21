@@ -66,6 +66,7 @@ class LlamaCppClient(LLMEngine):
         n_ctx: int = 4096,
         n_gpu_layers: int = 0,   # 0 = CPU only; set > 0 to offload layers to GPU
         verbose: bool = False,
+        system_prompt: Optional[str] = None,
     ):
         from llama_cpp import Llama
         logger.info(f"Loading llama.cpp model from: {model_path}")
@@ -78,6 +79,7 @@ class LlamaCppClient(LLMEngine):
         )
         logger.info(f"Model loaded in {time.time() - t0:.2f} seconds")
         self.model_path = model_path
+        self.system_prompt = system_prompt
 
     def generate(self, prompt: str, system_prompt: Optional[str] = None) -> str:
         """
@@ -85,8 +87,10 @@ class LlamaCppClient(LLMEngine):
         """
         t0 = time.time()
         messages = []
-        if system_prompt:
-            messages.append({"role": "system", "content": system_prompt})
+        # Use provided system_prompt, fall back to stored one
+        sp = system_prompt or self.system_prompt
+        if sp:
+            messages.append({"role": "system", "content": sp})
         messages.append({"role": "user", "content": prompt})
 
         try:
@@ -112,9 +116,10 @@ class OllamaClient(LLMEngine):
     Default model is 'qwen2.5-coder:7b-instruct' but can be overridden.
     """
 
-    def __init__(self, model: str = "qwen2.5-coder:7b-instruct", host: str = "http://localhost:11434"):
+    def __init__(self, model: str = "qwen2.5-coder:7b-instruct", host: str = "http://localhost:11434", system_prompt: Optional[str] = None):
         self.model = model
         self.host = host
+        self.system_prompt = system_prompt
 
     @backoff.on_exception(backoff.expo, Exception, max_tries=3)
     def generate(self, prompt: str, system_prompt: Optional[str] = None) -> str:
@@ -122,8 +127,10 @@ class OllamaClient(LLMEngine):
         t0 = time.time()
         try:
             messages = []
-            if system_prompt:
-                messages.append({"role": "system", "content": system_prompt})
+            # Use provided system_prompt, fall back to stored one
+            sp = system_prompt or self.system_prompt
+            if sp:
+                messages.append({"role": "system", "content": sp})
             messages.append({"role": "user", "content": prompt})
             response = ollama.chat(
                 model=self.model,
@@ -146,9 +153,10 @@ class LlamaServerClient(LLMEngine):
     Expects llama-server.exe to be running on localhost:8080.
     """
 
-    def __init__(self, host: str = "http://localhost:8080/v1", model: str = "local-model"):
+    def __init__(self, host: str = "http://localhost:8080/v1", model: str = "local-model", system_prompt: Optional[str] = None):
         self.host = host
         self.model = model
+        self.system_prompt = system_prompt
 
     @backoff.on_exception(backoff.expo, Exception, max_tries=3)
     def generate(self, prompt: str, system_prompt: Optional[str] = None) -> str:
@@ -161,8 +169,10 @@ class LlamaServerClient(LLMEngine):
         
         t0 = time.time()
         messages = []
-        if system_prompt:
-            messages.append({"role": "system", "content": system_prompt})
+        # Use provided system_prompt, fall back to stored one
+        sp = system_prompt or self.system_prompt
+        if sp:
+            messages.append({"role": "system", "content": sp})
         messages.append({"role": "user", "content": prompt})
         
         try:
