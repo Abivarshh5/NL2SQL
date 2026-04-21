@@ -386,27 +386,7 @@ const App: React.FC = () => {
                     </div>
 
                     <div className="mt-2 flex items-center justify-between px-1 mb-2 text-xs font-semibold text-text-muted">
-                        <button 
-                            onClick={() => setUseHistory(!useHistory)}
-                            className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-md transition-colors border-2 ${useHistory ? 'bg-[#d4b6da] border-[#302833] text-[#151217]' : 'bg-[#c2a3c9] border-[#302833] text-[#151217] hover:bg-[#d4b6da] hover:text-[#151217]'}`}
-                            title="Toggle conversation history context"
-                        >
-                            <span className={`w-2 h-2 rounded-full ${useHistory ? 'bg-[#151217] animate-pulse' : 'bg-[#302833]'}`} />
-                            <span>History: {useHistory ? 'ON' : 'OFF'}</span>
-                        </button>
-                        {useHistory && (
-                            <div className="flex items-center space-x-2 bg-slate-blue/10 px-2 py-1 rounded-md border-2 border-[#302833]">
-                                <span>Turns:</span>
-                                <input 
-                                    type="number" 
-                                    min="1" 
-                                    max="10" 
-                                    value={historyLimit}
-                                    onChange={(e) => setHistoryLimit(parseInt(e.target.value) || 3)}
-                                    className="w-10 bg-transparent text-center focus:outline-none text-accent font-bold"
-                                />
-                            </div>
-                        )}
+                        {/* History and Turn counter buttons removed to reduce prompt size */}
                     </div>
 
                     <div className="relative group">
