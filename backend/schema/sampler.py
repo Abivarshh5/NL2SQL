@@ -16,10 +16,11 @@ class DataSampler:
     Runs in the background and caches results to disk to eliminate query-time latency.
     """
 
-    def __init__(self, engine: Engine, schema_dict: dict, cache_dir: str = "backend/cache"):
+    def __init__(self, engine: Engine, schema_dict: dict, cache_dir: str = "backend/cache", db_name: str = None):
         self.engine = engine
         self.schema_dict = schema_dict
         self.cache_dir = cache_dir
+        self.db_name = db_name  # Database identifier for caching
         self.cache_file = os.path.join(self.cache_dir, "data_samples.json")
         self.cache = {}
         

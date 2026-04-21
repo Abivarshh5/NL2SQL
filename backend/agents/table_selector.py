@@ -15,16 +15,18 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(
 
 
 class TableSelector:
-    def __init__(self, schema: dict, mode: str = "v1", kg=None):
+    def __init__(self, schema: dict, mode: str = "v1", kg=None, db_name: str = "chinook"):
         """
         schema: dict output from SchemaExtractor.
         mode:   "v1" for keyword matching, "v2" for embedding-based semantic search.
         kg:     Optional SchemaKnowledgeGraph instance. When provided, `get_retrieved_schema`
                 delegates to kg.retrieve_schema() for Steiner-tree join paths and SQL hints.
+        db_name: Database identifier for caching. Used to store/load embeddings per database.
         """
         self.schema = schema
         self.mode = mode
         self.kg = kg  # SchemaKnowledgeGraph — optional, enhances FK expansion
+        self.db_name = db_name  # Database identifier for caching
         self.tables = schema.get("tables", {})
         self.all_foreign_keys = schema.get("foreign_keys", [])
 
@@ -65,7 +67,7 @@ class TableSelector:
 
         # Try to load from cache first
         from backend.cache.cache_manager import CacheManager
-        cache = CacheManager("chinook")  # TODO: make db_name dynamic based on connected DB
+        cache = CacheManager(self.db_name)  # Use passed-in db_name for dynamic caching
         cached_data = cache.load_embeddings()
         
         if cached_data:
