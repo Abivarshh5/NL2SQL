@@ -1,730 +1,730 @@
 {
-    "nodes": [
-        {
-            "id": "balance_transaction_fee_details",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "amount",
-                "currency",
-                "description",
-                "type"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "balance_transactions",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "amount",
-                "available_on",
-                "created_time",
-                "currency",
-                "fee",
-                "net_amount",
-                "source",
-                "status",
-                "type",
-                "date"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "charges",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "amount",
-                "amount_refunded",
-                "application",
-                "balance_transaction",
-                "created",
-                "captured",
-                "currency",
-                "customer",
-                "description",
-                "failure_code",
-                "failure_message",
-                "paid",
-                "refunded",
-                "statement_descriptor",
-                "status",
-                "card_id",
-                "address_city",
-                "address_country",
-                "address_line1",
-                "address_line1_check",
-                "address_state",
-                "address_zip",
-                "address_zip_check",
-                "brand",
-                "country",
-                "card_customer",
-                "cvc_check",
-                "exp_month",
-                "exp_year",
-                "fingerprint",
-                "funding",
-                "last4",
-                "card_name"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "coupons",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "amount_off",
-                "created_time",
-                "currency",
-                "duration",
-                "duration_in_months",
-                "max_redemptions",
-                "percent_off",
-                "redeem_by",
-                "is_valid"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "customer_metadata",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "key",
-                "value"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "customers",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "description",
-                "email",
-                "account_balance",
-                "business_vat_id",
-                "currency",
-                "delinquent",
-                "shipping_name",
-                "shipping_phone_number",
-                "shipping_city",
-                "shipping_country",
-                "shipping_address_line1",
-                "shipping_address_line2",
-                "shipping_address_postal_code",
-                "shipping_state",
-                "created_time"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "invoice_line_items",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "amount",
-                "start_time",
-                "end_time",
-                "plan_id",
-                "quantity",
-                "subscription_item",
-                "type",
-                "invoice_id"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "invoices",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "subscription_id",
-                "amount_due",
-                "attempt_count",
-                "is_attempted",
-                "charge_id",
-                "is_closed",
-                "currency",
-                "customer_id",
-                "date",
-                "description",
-                "is_paid?",
-                "period_start",
-                "period_end",
-                "receipt_number",
-                "subtotal",
-                "tax_percent",
-                "total"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "invoices_metadata",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "key",
-                "value"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "order_items",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "amount",
-                "currency",
-                "order_id",
-                "parent_id",
-                "quantity"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "order_return_items",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "amount",
-                "currency",
-                "description",
-                "parent",
-                "quantity",
-                "type"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "orders",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "amount",
-                "charge_id",
-                "created_time",
-                "currency",
-                "customer_id",
-                "status"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "orders_returns",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "amount",
-                "created_time",
-                "currency",
-                "order_id",
-                "refund_id"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "plans",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "amount",
-                "currency",
-                "interval",
-                "interval_count",
-                "plan_name",
-                "statement_descriptor",
-                "trial_period_days"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "products",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "is_active",
-                "caption",
-                "created_time",
-                "attributes",
-                "description",
-                "product_name",
-                "package_dimensions_-_height",
-                "package_dimensions_-_length",
-                "package_dimensions_-_weight",
-                "package_dimensions_-_width",
-                "is_shippable"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "refunds",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "amount",
-                "balance_transaction",
-                "charge",
-                "created",
-                "currency",
-                "reason",
-                "receipt_number",
-                "status"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "skus",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "is_active",
-                "created_time",
-                "currency",
-                "package_dimensions_-_height",
-                "package_dimensions_-_length",
-                "package_dimensions_-_weight",
-                "package_dimensions_-_width",
-                "price",
-                "product_id",
-                "updated_time"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "stripe_benchmark",
-            "node_type": "table",
-            "columns": [
-                "question",
-                "query",
-                "difficulty",
-                "db_id"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "subscription_items",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "created_time",
-                "quantity",
-                "plan_id",
-                "amount",
-                "subscription_id"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "subscriptions",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "application_fee_percent",
-                "customer_id",
-                "quantity",
-                "status",
-                "tax_percent",
-                "discount_coupon_id",
-                "discount_end",
-                "plan_id",
-                "start_time",
-                "canceled_at",
-                "discount_start",
-                "created_time",
-                "ended_at",
-                "is_active_subscription?",
-                "period_active_in_months",
-                "trial_end_time",
-                "is_cancel_at_period_ends?",
-                "trial_start_time",
-                "subscription_state",
-                "discount_start_time",
-                "customer_created_date"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "subscriptions_metadata",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "key",
-                "value"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "transfers",
-            "node_type": "table",
-            "columns": [
-                "id",
-                "amount",
-                "amount_reversed",
-                "balance_transaction",
-                "created",
-                "currency",
-                "destination",
-                "destination_payment",
-                "reversed",
-                "source_transaction",
-                "source_type",
-                "transfer_group"
-            ],
-            "primary_keys": []
-        },
-        {
-            "id": "_fk_temp_invoices"
-        },
-        {
-            "id": "_fk_temp_orders"
-        },
-        {
-            "id": "_fk_temp_refunds"
-        },
-        {
-            "id": "_fk_temp_charges"
-        }
-    ],
-    "links": [
-        {
-            "source": "balance_transaction_fee_details",
-            "target": "balance_transactions",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "balance_transaction_fee_details.id = balance_transactions.id"
-        },
-        {
-            "source": "balance_transactions",
-            "target": "charges",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "balance_transaction"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "charges.balance_transaction = balance_transactions.id"
-        },
-        {
-            "source": "balance_transactions",
-            "target": "refunds",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "balance_transaction"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "refunds.balance_transaction = balance_transactions.id"
-        },
-        {
-            "source": "balance_transactions",
-            "target": "transfers",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "balance_transaction"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "transfers.balance_transaction = balance_transactions.id"
-        },
-        {
-            "source": "charges",
-            "target": "customers",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "customer"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "charges.customer = customers.id"
-        },
-        {
-            "source": "charges",
-            "target": "orders",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "charge_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "orders.charge_id = charges.id"
-        },
-        {
-            "source": "charges",
-            "target": "refunds",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "charge"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "refunds.charge = charges.id"
-        },
-        {
-            "source": "customer_metadata",
-            "target": "customers",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "customer_metadata.id = customers.id"
-        },
-        {
-            "source": "customers",
-            "target": "invoices",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "customer_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "invoices.customer_id = customers.id"
-        },
-        {
-            "source": "customers",
-            "target": "orders",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "customer_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "orders.customer_id = customers.id"
-        },
-        {
-            "source": "customers",
-            "target": "subscriptions",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "customer_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "subscriptions.customer_id = customers.id"
-        },
-        {
-            "source": "invoice_line_items",
-            "target": "_fk_temp_invoices",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "invoice_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "invoice_line_items.invoice_id = _fk_temp_invoices.id"
-        },
-        {
-            "source": "invoice_line_items",
-            "target": "subscription_items",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "subscription_item"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "invoice_line_items.subscription_item = subscription_items.id"
-        },
-        {
-            "source": "invoice_line_items",
-            "target": "invoices",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "invoice_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "invoice_line_items.invoice_id = invoices.id"
-        },
-        {
-            "source": "invoices",
-            "target": "subscriptions",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "subscription_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "invoices.subscription_id = subscriptions.id"
-        },
-        {
-            "source": "invoices",
-            "target": "invoices_metadata",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "invoices_metadata.id = invoices.id"
-        },
-        {
-            "source": "order_items",
-            "target": "_fk_temp_orders",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "order_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "order_items.order_id = _fk_temp_orders.id"
-        },
-        {
-            "source": "order_items",
-            "target": "skus",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "parent_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "order_items.parent_id = skus.id"
-        },
-        {
-            "source": "order_items",
-            "target": "orders",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "order_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "order_items.order_id = orders.id"
-        },
-        {
-            "source": "order_return_items",
-            "target": "orders_returns",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "parent"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "order_return_items.parent = orders_returns.id"
-        },
-        {
-            "source": "orders",
-            "target": "orders_returns",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "order_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "orders_returns.order_id = orders.id"
-        },
-        {
-            "source": "orders_returns",
-            "target": "_fk_temp_refunds",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "refund_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "orders_returns.refund_id = _fk_temp_refunds.id"
-        },
-        {
-            "source": "plans",
-            "target": "subscription_items",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "plan_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "subscription_items.plan_id = plans.id"
-        },
-        {
-            "source": "plans",
-            "target": "subscriptions",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "plan_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "subscriptions.plan_id = plans.id"
-        },
-        {
-            "source": "products",
-            "target": "skus",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "product_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "skus.product_id = products.id"
-        },
-        {
-            "source": "refunds",
-            "target": "_fk_temp_charges",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "charge"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "refunds.charge = _fk_temp_charges.id"
-        },
-        {
-            "source": "subscription_items",
-            "target": "subscriptions",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "subscription_id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "subscription_items.subscription_id = subscriptions.id"
-        },
-        {
-            "source": "subscriptions",
-            "target": "subscriptions_metadata",
-            "relationship_type": "foreign_key",
-            "source_columns": [
-                "id"
-            ],
-            "target_columns": [
-                "id"
-            ],
-            "join_condition": "subscriptions_metadata.id = subscriptions.id"
-        }
-    ]
+  "nodes": [
+    {
+      "id": "balance_transaction_fee_details",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "amount",
+        "currency",
+        "description",
+        "type"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "balance_transactions",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "amount",
+        "available_on",
+        "created_time",
+        "currency",
+        "fee",
+        "net_amount",
+        "source",
+        "status",
+        "type",
+        "date"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "charges",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "amount",
+        "amount_refunded",
+        "application",
+        "balance_transaction",
+        "created",
+        "captured",
+        "currency",
+        "customer",
+        "description",
+        "failure_code",
+        "failure_message",
+        "paid",
+        "refunded",
+        "statement_descriptor",
+        "status",
+        "card_id",
+        "address_city",
+        "address_country",
+        "address_line1",
+        "address_line1_check",
+        "address_state",
+        "address_zip",
+        "address_zip_check",
+        "brand",
+        "country",
+        "card_customer",
+        "cvc_check",
+        "exp_month",
+        "exp_year",
+        "fingerprint",
+        "funding",
+        "last4",
+        "card_name"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "coupons",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "amount_off",
+        "created_time",
+        "currency",
+        "duration",
+        "duration_in_months",
+        "max_redemptions",
+        "percent_off",
+        "redeem_by",
+        "is_valid"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "customer_metadata",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "key",
+        "value"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "customers",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "description",
+        "email",
+        "account_balance",
+        "business_vat_id",
+        "currency",
+        "delinquent",
+        "shipping_name",
+        "shipping_phone_number",
+        "shipping_city",
+        "shipping_country",
+        "shipping_address_line1",
+        "shipping_address_line2",
+        "shipping_address_postal_code",
+        "shipping_state",
+        "created_time"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "invoice_line_items",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "amount",
+        "start_time",
+        "end_time",
+        "plan_id",
+        "quantity",
+        "subscription_item",
+        "type",
+        "invoice_id"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "invoices",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "subscription_id",
+        "amount_due",
+        "attempt_count",
+        "is_attempted",
+        "charge_id",
+        "is_closed",
+        "currency",
+        "customer_id",
+        "date",
+        "description",
+        "is_paid",
+        "period_start",
+        "period_end",
+        "receipt_number",
+        "subtotal",
+        "tax_percent",
+        "total"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "invoices_metadata",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "key",
+        "value"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "order_items",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "amount",
+        "currency",
+        "order_id",
+        "parent_id",
+        "quantity"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "order_return_items",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "amount",
+        "currency",
+        "description",
+        "parent",
+        "quantity",
+        "type"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "orders",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "amount",
+        "charge_id",
+        "created_time",
+        "currency",
+        "customer_id",
+        "status"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "orders_returns",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "amount",
+        "created_time",
+        "currency",
+        "order_id",
+        "refund_id"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "plans",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "amount",
+        "currency",
+        "interval",
+        "interval_count",
+        "plan_name",
+        "statement_descriptor",
+        "trial_period_days"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "products",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "is_active",
+        "caption",
+        "created_time",
+        "attributes",
+        "description",
+        "product_name",
+        "package_dimensions_height",
+        "package_dimensions_length",
+        "package_dimensions_weight",
+        "package_dimensions_width",
+        "is_shippable"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "refunds",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "amount",
+        "balance_transaction",
+        "charge",
+        "created",
+        "currency",
+        "reason",
+        "receipt_number",
+        "status"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "skus",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "is_active",
+        "created_time",
+        "currency",
+        "package_dimensions_height",
+        "package_dimensions_length",
+        "package_dimensions_weight",
+        "package_dimensions_width",
+        "price",
+        "product_id",
+        "updated_time"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "stripe_benchmark",
+      "node_type": "table",
+      "columns": [
+        "question",
+        "query",
+        "difficulty",
+        "db_id"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "subscription_items",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "created_time",
+        "quantity",
+        "plan_id",
+        "amount",
+        "subscription_id"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "subscriptions",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "application_fee_percent",
+        "customer_id",
+        "quantity",
+        "status",
+        "tax_percent",
+        "discount_coupon_id",
+        "discount_end",
+        "plan_id",
+        "start_time",
+        "canceled_at",
+        "discount_start",
+        "created_time",
+        "ended_at",
+        "is_active_subscription",
+        "period_active_in_months",
+        "trial_end_time",
+        "is_cancel_at_period_ends",
+        "trial_start_time",
+        "subscription_state",
+        "discount_start_time",
+        "customer_created_date"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "subscriptions_metadata",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "key",
+        "value"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "transfers",
+      "node_type": "table",
+      "columns": [
+        "id",
+        "amount",
+        "amount_reversed",
+        "balance_transaction",
+        "created",
+        "currency",
+        "destination",
+        "destination_payment",
+        "reversed",
+        "source_transaction",
+        "source_type",
+        "transfer_group"
+      ],
+      "primary_keys": []
+    },
+    {
+      "id": "_fk_temp_invoices"
+    },
+    {
+      "id": "_fk_temp_orders"
+    },
+    {
+      "id": "_fk_temp_refunds"
+    },
+    {
+      "id": "_fk_temp_charges"
+    }
+  ],
+  "links": [
+    {
+      "source": "balance_transaction_fee_details",
+      "target": "balance_transactions",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "balance_transaction_fee_details.id = balance_transactions.id"
+    },
+    {
+      "source": "balance_transactions",
+      "target": "charges",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "balance_transaction"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "charges.balance_transaction = balance_transactions.id"
+    },
+    {
+      "source": "balance_transactions",
+      "target": "refunds",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "balance_transaction"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "refunds.balance_transaction = balance_transactions.id"
+    },
+    {
+      "source": "balance_transactions",
+      "target": "transfers",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "balance_transaction"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "transfers.balance_transaction = balance_transactions.id"
+    },
+    {
+      "source": "charges",
+      "target": "customers",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "customer"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "charges.customer = customers.id"
+    },
+    {
+      "source": "charges",
+      "target": "orders",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "charge_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "orders.charge_id = charges.id"
+    },
+    {
+      "source": "charges",
+      "target": "refunds",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "charge"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "refunds.charge = charges.id"
+    },
+    {
+      "source": "customer_metadata",
+      "target": "customers",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "customer_metadata.id = customers.id"
+    },
+    {
+      "source": "customers",
+      "target": "invoices",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "customer_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "invoices.customer_id = customers.id"
+    },
+    {
+      "source": "customers",
+      "target": "orders",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "customer_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "orders.customer_id = customers.id"
+    },
+    {
+      "source": "customers",
+      "target": "subscriptions",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "customer_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "subscriptions.customer_id = customers.id"
+    },
+    {
+      "source": "invoice_line_items",
+      "target": "_fk_temp_invoices",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "invoice_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "invoice_line_items.invoice_id = _fk_temp_invoices.id"
+    },
+    {
+      "source": "invoice_line_items",
+      "target": "subscription_items",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "subscription_item"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "invoice_line_items.subscription_item = subscription_items.id"
+    },
+    {
+      "source": "invoice_line_items",
+      "target": "invoices",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "invoice_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "invoice_line_items.invoice_id = invoices.id"
+    },
+    {
+      "source": "invoices",
+      "target": "subscriptions",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "subscription_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "invoices.subscription_id = subscriptions.id"
+    },
+    {
+      "source": "invoices",
+      "target": "invoices_metadata",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "invoices_metadata.id = invoices.id"
+    },
+    {
+      "source": "order_items",
+      "target": "_fk_temp_orders",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "order_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "order_items.order_id = _fk_temp_orders.id"
+    },
+    {
+      "source": "order_items",
+      "target": "skus",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "parent_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "order_items.parent_id = skus.id"
+    },
+    {
+      "source": "order_items",
+      "target": "orders",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "order_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "order_items.order_id = orders.id"
+    },
+    {
+      "source": "order_return_items",
+      "target": "orders_returns",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "parent"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "order_return_items.parent = orders_returns.id"
+    },
+    {
+      "source": "orders",
+      "target": "orders_returns",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "order_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "orders_returns.order_id = orders.id"
+    },
+    {
+      "source": "orders_returns",
+      "target": "_fk_temp_refunds",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "refund_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "orders_returns.refund_id = _fk_temp_refunds.id"
+    },
+    {
+      "source": "plans",
+      "target": "subscription_items",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "plan_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "subscription_items.plan_id = plans.id"
+    },
+    {
+      "source": "plans",
+      "target": "subscriptions",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "plan_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "subscriptions.plan_id = plans.id"
+    },
+    {
+      "source": "products",
+      "target": "skus",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "product_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "skus.product_id = products.id"
+    },
+    {
+      "source": "refunds",
+      "target": "_fk_temp_charges",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "charge"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "refunds.charge = _fk_temp_charges.id"
+    },
+    {
+      "source": "subscription_items",
+      "target": "subscriptions",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "subscription_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "subscription_items.subscription_id = subscriptions.id"
+    },
+    {
+      "source": "subscriptions",
+      "target": "subscriptions_metadata",
+      "relationship_type": "foreign_key",
+      "source_columns": [
+        "id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "join_condition": "subscriptions_metadata.id = subscriptions.id"
+    }
+  ]
 }

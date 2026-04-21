@@ -1,0 +1,1274 @@
+{
+  "tables": {
+    "coupons": {
+      "samples": [
+        {
+          "duration_in_months": 1,
+          "max_redemptions": 100
+        }
+      ],
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "eur",
+          "usd",
+          "gbp",
+          "inr",
+          "cad"
+        ]
+      },
+      "duration": {
+        "type": "TEXT",
+        "values": [
+          "once",
+          "repeating",
+          "forever"
+        ]
+      },
+      "percent_off": {
+        "type": "TEXT",
+        "values": [
+          "30%",
+          "20%",
+          "10%"
+        ]
+      },
+      "redeem_by": {
+        "type": "TEXT",
+        "values": [
+          "2026-01-24",
+          "2025-01-24",
+          "2024-01-24"
+        ]
+      }
+    },
+    "customer_metadata": {
+      "samples": [
+        {
+          "value": "organic_search"
+        }
+      ],
+      "key": {
+        "type": "TEXT",
+        "values": [
+          "region",
+          "support_tier",
+          "tax_id_type",
+          "referred_by",
+          "campaign_source"
+        ]
+      },
+      "value": {
+        "type": "TEXT",
+        "values": [
+          "Verified",
+          "GST",
+          "Premium",
+          "VAT",
+          "Standard"
+        ]
+      }
+    },
+    "customers": {
+      "samples": [
+        {
+          "description": "Daryl Sier",
+          "shipping_name": "Daryl Sier",
+          "shipping_address_postal_code": 10155.0
+        }
+      ],
+      "description": {
+        "type": "TEXT",
+        "values": [
+          "Zachariah Rizziello",
+          "Ysabel Kennedy",
+          "Yorgo Joselin",
+          "Yehudit MacAllan",
+          "Winston Howden"
+        ]
+      },
+      "email": {
+        "type": "TEXT",
+        "values": [
+          "zrizziello2g@msn.com",
+          "ymacallan5u@cornell.edu",
+          "ykennedyht@ucoz.com",
+          "yjoselindr@stanford.edu",
+          "wwozencraft8k@omniture.com"
+        ]
+      },
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "usd",
+          "inr"
+        ]
+      },
+      "delinquent": {
+        "type": "TEXT",
+        "values": [
+          "No",
+          "Yes"
+        ],
+        "custom_boolean": true
+      },
+      "shipping_name": {
+        "type": "TEXT",
+        "values": [
+          "Zachariah Rizziello",
+          "Ysabel Kennedy",
+          "Yorgo Joselin",
+          "Yehudit MacAllan",
+          "Winston Howden"
+        ]
+      },
+      "shipping_phone_number": {
+        "type": "TEXT",
+        "values": [
+          "9789863641",
+          "1-(989)582-8248",
+          "1-(985)251-5616",
+          "1-(973)405-5419",
+          "1-(972)862-9821"
+        ]
+      },
+      "shipping_city": {
+        "type": "TEXT",
+        "values": [
+          "Washington",
+          "Houston",
+          "Dallas",
+          "New York City",
+          "El Paso"
+        ]
+      },
+      "shipping_country": {
+        "type": "TEXT",
+        "values": [
+          "United States",
+          "India"
+        ]
+      },
+      "shipping_address_line1": {
+        "type": "TEXT",
+        "values": [
+          "9972 Acker Circle",
+          "997 Annamark Hill",
+          "994 Longview Avenue",
+          "992 Gateway Street",
+          "99 Vernon Drive"
+        ]
+      },
+      "shipping_address_line2": {
+        "type": "TEXT",
+        "values": [
+          "Buhler",
+          "Green Ridge",
+          "Delladonna",
+          "Bashford",
+          "Southridge"
+        ]
+      },
+      "shipping_address_postal_code": {
+        "type": "REAL",
+        "values": [
+          "45432.0",
+          "97221.0",
+          "79176.0",
+          "75392.0",
+          "22309.0"
+        ]
+      },
+      "shipping_state": {
+        "type": "TEXT",
+        "values": [
+          "Texas",
+          "California",
+          "Florida",
+          "New York",
+          "Ohio"
+        ]
+      }
+    },
+    "invoice_line_items": {
+      "samples": [
+        {
+          "quantity": 6,
+          "type": "charge"
+        }
+      ],
+      "subscription_item": {
+        "type": "TEXT",
+        "values": [
+          "si_rptrZBb_209",
+          "si_rptrZBb_59",
+          "si_rptrZBb_32",
+          "si_rptrZBb_292",
+          "si_rptrZBb_198"
+        ]
+      },
+      "type": {
+        "type": "TEXT",
+        "values": [
+          "adjustment",
+          "charge",
+          "payment"
+        ]
+      }
+    },
+    "charges": {
+      "samples": [
+        {
+          "description": "Zoho :: Zoho Corp",
+          "failure_code": null,
+          "status": "paid",
+          "exp_month": 9,
+          "exp_year": 2022,
+          "last4": 9706,
+          "card_name": "Riwaz LLC / Mr. Bachu Lalwani Riwaz LLC / Mr. Bachu Lalwani"
+        }
+      ],
+      "amount": {
+        "type": "TEXT",
+        "values": [
+          "7.00",
+          "18.00",
+          "15.00",
+          "5.00",
+          "75.00"
+        ]
+      },
+      "amount_refunded": {
+        "type": "TEXT",
+        "values": [
+          "0.00",
+          "315.00",
+          "119.00",
+          "10.00",
+          "1,990.00"
+        ]
+      },
+      "application": {
+        "type": "TEXT",
+        "values": [
+          "ca_4N5o1UKIYyS1EWwE3AmUmtbCKzdJcrbv"
+        ]
+      },
+      "balance_transaction": {
+        "type": "TEXT",
+        "values": [
+          "txn_1BAb35ASUtHERYbBaJ7i3XhK",
+          "txn_1BAax6ASUtHERYbBoy5FW8SU",
+          "txn_1BAal9ASUtHERYbB2Bfhnebk",
+          "txn_1BAaADASUtHERYbBr2caV1fE",
+          "txn_1BAZWBASUtHERYbBuyZtnF4m"
+        ]
+      },
+      "captured": {
+        "type": "TEXT",
+        "values": [
+          "Yes",
+          "No"
+        ],
+        "custom_boolean": true
+      },
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "gbp",
+          "usd",
+          "inr",
+          "cad",
+          "eur"
+        ]
+      },
+      "customer": {
+        "type": "TEXT",
+        "values": [
+          "cus_BWdqia9MBg8o2u",
+          "cus_AydKII6zHJkSW9",
+          "cus_BCYLAyXOoFM9rS",
+          "cus_88jaHEcztc53rd",
+          "cus_A7haayH1uPKWKF"
+        ]
+      },
+      "description": {
+        "type": "TEXT",
+        "values": [
+          "Zoho :: Zoho Corp",
+          "1455533549432",
+          "2000247651635",
+          "2000181175659",
+          "2000189919259"
+        ]
+      },
+      "failure_code": {
+        "type": "TEXT",
+        "values": [
+          "card_declined",
+          "expired_card",
+          "incorrect_number",
+          "incorrect_cvc",
+          "processing_error"
+        ]
+      },
+      "failure_message": {
+        "type": "TEXT",
+        "values": [
+          "Your card was declined.",
+          "Your card has insufficient funds.",
+          "Your card does not support this type of purchase.",
+          "Your card has expired.",
+          "Your card number is incorrect."
+        ]
+      },
+      "refunded": {
+        "type": "TEXT",
+        "values": [
+          "No",
+          "Yes"
+        ],
+        "custom_boolean": true
+      },
+      "statement_descriptor": {
+        "type": "TEXT",
+        "values": [
+          "Zoho-CRM",
+          "Zoho-One",
+          "Zoho-Invoice",
+          "Zoho-Campaigns",
+          "Zoho-Workplace"
+        ]
+      },
+      "status": {
+        "type": "TEXT",
+        "values": [
+          "paid",
+          "failed"
+        ]
+      },
+      "address_city": {
+        "type": "TEXT",
+        "values": [
+          "Istanbul",
+          "London",
+          "-",
+          "bangalore",
+          "Cape Town"
+        ]
+      },
+      "address_country": {
+        "type": "TEXT",
+        "values": [
+          "Default"
+        ]
+      },
+      "address_line1": {
+        "type": "TEXT",
+        "values": [
+          "Ulusoy sk. Mavisu Evleri 12/5 Atasehir",
+          "-",
+          "Humberto Junco Voigt 2307. Pb 2. Villas de San Agustin San Pedro Garza Garcia",
+          "87",
+          "7 rue de Bischwiller"
+        ]
+      },
+      "address_line1_check": {
+        "type": "TEXT",
+        "values": [
+          "unchecked",
+          "pass",
+          "fail"
+        ]
+      },
+      "address_state": {
+        "type": "TEXT",
+        "values": [
+          "-",
+          "maharashtra",
+          "NSW",
+          "tamil nadu",
+          "Ontario"
+        ]
+      },
+      "address_zip": {
+        "type": "TEXT",
+        "values": [
+          "-",
+          "SK3 0XA",
+          "0",
+          "66266",
+          "234"
+        ]
+      },
+      "address_zip_check": {
+        "type": "TEXT",
+        "values": [
+          "unchecked",
+          "pass",
+          "fail"
+        ]
+      },
+      "brand": {
+        "type": "TEXT",
+        "values": [
+          "Visa",
+          "MasterCard",
+          "American Express",
+          "Discover",
+          "Diners Club"
+        ]
+      },
+      "country": {
+        "type": "TEXT",
+        "values": [
+          "CA",
+          "US",
+          "IN",
+          "GB",
+          "DE"
+        ]
+      },
+      "card_customer": {
+        "type": "TEXT",
+        "values": [
+          "cus_BWdqia9MBg8o2u",
+          "cus_AydKII6zHJkSW9",
+          "cus_BCYLAyXOoFM9rS",
+          "cus_88jaHEcztc53rd",
+          "cus_A7haayH1uPKWKF"
+        ]
+      },
+      "cvc_check": {
+        "type": "TEXT",
+        "values": [
+          "pass",
+          "unchecked",
+          "fail"
+        ]
+      },
+      "fingerprint": {
+        "type": "TEXT",
+        "values": [
+          "puPij5YIv8CWR6yl",
+          "y0pqhBQjTVu4nCWK",
+          "TgFWWmX5sdyfueXL",
+          "hCzEKwbMIb3V7bcJ",
+          "reWNdY9kgHEuhpcF"
+        ]
+      },
+      "funding": {
+        "type": "TEXT",
+        "values": [
+          "credit",
+          "debit",
+          "prepaid"
+        ]
+      },
+      "card_name": {
+        "type": "TEXT",
+        "values": [
+          "Levent",
+          "Obajide Ajao",
+          "DHIRAJ SAGAR biharnjharkhandlegalassociates",
+          "Sara Woolrich",
+          "Philippe Rolando"
+        ]
+      }
+    },
+    "invoices_metadata": {
+      "samples": [
+        {
+          "value": "Enterprise Gold"
+        }
+      ],
+      "key": {
+        "type": "TEXT",
+        "values": [
+          "support_tier",
+          "region",
+          "referred_by",
+          "campaign_source",
+          "tax_id_type"
+        ]
+      },
+      "value": {
+        "type": "TEXT",
+        "values": [
+          "Verified",
+          "Premium",
+          "VAT",
+          "google_ads",
+          "APAC"
+        ]
+      }
+    },
+    "order_items": {
+      "samples": [
+        {
+          "quantity": 4
+        }
+      ],
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "eur",
+          "gbp",
+          "usd",
+          "inr",
+          "cad"
+        ]
+      }
+    },
+    "order_return_items": {
+      "samples": [
+        {
+          "description": "Arrived late",
+          "quantity": 1,
+          "type": "payment"
+        }
+      ],
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "eur",
+          "usd",
+          "gbp",
+          "inr",
+          "cad"
+        ]
+      },
+      "description": {
+        "type": "TEXT",
+        "values": [
+          "Arrived late",
+          "Wrong color",
+          "Missing components",
+          "Defective packaging"
+        ]
+      },
+      "parent": {
+        "type": "TEXT",
+        "values": [
+          "orr_e11a1c87",
+          "orr_da37f28b",
+          "orr_d68ef288",
+          "orr_cb80070a",
+          "orr_b827255c"
+        ]
+      },
+      "type": {
+        "type": "TEXT",
+        "values": [
+          "adjustment",
+          "payment",
+          "charge"
+        ]
+      }
+    },
+    "orders": {
+      "samples": [
+        {
+          "status": "active"
+        }
+      ],
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "cad",
+          "usd",
+          "gbp",
+          "eur",
+          "inr"
+        ]
+      },
+      "status": {
+        "type": "TEXT",
+        "values": [
+          "canceled",
+          "active",
+          "fulfilled"
+        ]
+      }
+    },
+    "orders_returns": {
+      "samples": [],
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "usd",
+          "inr",
+          "eur",
+          "gbp",
+          "cad"
+        ]
+      }
+    },
+    "plans": {
+      "samples": [
+        {
+          "plan_name": "Basic",
+          "trial_period_days": 14
+        }
+      ],
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "usd",
+          "inr",
+          "eur",
+          "cad",
+          "gbp"
+        ]
+      },
+      "interval": {
+        "type": "TEXT",
+        "values": [
+          "year",
+          "month"
+        ]
+      },
+      "interval_count": {
+        "type": "TEXT",
+        "values": [
+          "day",
+          "month",
+          "week",
+          "year"
+        ]
+      },
+      "plan_name": {
+        "type": "TEXT",
+        "values": [
+          "Pro Plus",
+          "Pro",
+          "Premium plus",
+          "Premium",
+          "Free"
+        ]
+      },
+      "statement_descriptor": {
+        "type": "TEXT",
+        "values": [
+          "Pro Plus",
+          "Pro",
+          "Premium plus",
+          "Premium",
+          "Free"
+        ]
+      }
+    },
+    "products": {
+      "samples": [
+        {
+          "description": "Tupperware Bottles",
+          "product_name": "Tupperware-water Bottle"
+        }
+      ],
+      "is_active": {
+        "type": "TEXT",
+        "values": [
+          "No",
+          "Yes"
+        ],
+        "custom_boolean": true
+      },
+      "caption": {
+        "type": "TEXT",
+        "values": [
+          "Tupperware Bottles",
+          "Rubik Cubes",
+          "Photo Frames",
+          "Lunch Boxes",
+          "Laptop Bags"
+        ]
+      },
+      "attributes": {
+        "type": "TEXT",
+        "values": [
+          "size",
+          "color,capacity",
+          "size, color",
+          "color,capacity,brand"
+        ]
+      },
+      "description": {
+        "type": "TEXT",
+        "values": [
+          "Tupperware Bottles",
+          "Rubik Cubes",
+          "Photo Frames",
+          "Lunch Boxes",
+          "Laptop Bags"
+        ]
+      },
+      "product_name": {
+        "type": "TEXT",
+        "values": [
+          "Tupperware-water Bottle",
+          "Sticks",
+          "Rubik",
+          "Lunch Boxes",
+          "Frames"
+        ]
+      },
+      "is_shippable": {
+        "type": "TEXT",
+        "values": [
+          "Yes",
+          "No"
+        ],
+        "custom_boolean": true
+      }
+    },
+    "refunds": {
+      "samples": [
+        {
+          "status": "succeeded"
+        }
+      ],
+      "balance_transaction": {
+        "type": "TEXT",
+        "values": [
+          "txn_1BCNM7ASUtHERYbBqodHzMqm",
+          "txn_1B7fC0ASUtHERYbBdPlqavtD",
+          "txn_1B7OVNASUtHERYbB8nSrOAd3",
+          "txn_1B4ofrASUtHERYbBm8ipCvTD",
+          "txn_1B3fxDASUtHERYbBfVfQmOef"
+        ]
+      },
+      "charge": {
+        "type": "TEXT",
+        "values": [
+          "ch_1BAaABASUtHERYbBJiJ6ryZl",
+          "ch_1BAZW9ASUtHERYbBNAUjTprO",
+          "ch_1BAZGHASUtHERYbBa6D3OhdO",
+          "ch_1BAZFLASUtHERYbBItji6vKr",
+          "ch_1BAITDASUtHERYbBRpCz6BmK"
+        ]
+      },
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "gbp",
+          "eur",
+          "cad",
+          "inr",
+          "usd"
+        ]
+      },
+      "reason": {
+        "type": "TEXT",
+        "values": [
+          "expired_uncaptured_charge",
+          "requested_by_customer",
+          "fraudulent",
+          "duplicate"
+        ]
+      },
+      "receipt_number": {
+        "type": "TEXT",
+        "values": [
+          "RCPT-FFD46A",
+          "RCPT-FAAF18",
+          "RCPT-F8D060",
+          "RCPT-F7BB85",
+          "RCPT-F094E2"
+        ]
+      },
+      "status": {
+        "type": "TEXT",
+        "values": [
+          "succeeded",
+          "failed",
+          "pending"
+        ]
+      }
+    },
+    "skus": {
+      "samples": [],
+      "is_active": {
+        "type": "TEXT",
+        "values": [
+          "No",
+          "Yes"
+        ],
+        "custom_boolean": true
+      },
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "inr",
+          "cad",
+          "gbp",
+          "usd",
+          "eur"
+        ]
+      }
+    },
+    "stripe_benchmark": {
+      "samples": [],
+      "question": {
+        "type": "TEXT",
+        "values": [
+          "Who are the top 5 customers by total charge amount?",
+          "Which shipping country has the most customers?",
+          "Which products have generated the highest total revenue from order items? Show the top 5.",
+          "Which plan names have more than 50 active subscriptions?",
+          "Which plan names currently have zero active subscriptions?"
+        ]
+      },
+      "query": {
+        "type": "TEXT",
+        "values": [
+          "SELECT type, SUM(net_amount) FROM balance_transactions GROUP BY type",
+          "SELECT type, SUM(fee) FROM balance_transactions GROUP BY type",
+          "SELECT type, SUM(amount) FROM balance_transaction_fee_details GROUP BY type",
+          "SELECT subscriptions.status, SUM(subscription_items.amount) FROM subscriptions JOIN subscription_items ON subscriptions.id = subscription_items.subscription_id GROUP BY subscriptions.status",
+          "SELECT subscription_items.id, plans.plan_name FROM subscription_items JOIN plans ON subscription_items.plan_id = plans.id"
+        ]
+      },
+      "difficulty": {
+        "type": "TEXT",
+        "values": [
+          "simple",
+          "medium",
+          "challenging"
+        ]
+      }
+    },
+    "subscription_items": {
+      "samples": [
+        {
+          "quantity": 3
+        }
+      ]
+    },
+    "invoices": {
+      "samples": [
+        {
+          "amount_due": 0,
+          "attempt_count": 1,
+          "description": "FIRST_INV-October-2017"
+        }
+      ],
+      "is_attempted": {
+        "type": "TEXT",
+        "values": [
+          "Yes",
+          "No"
+        ],
+        "custom_boolean": true
+      },
+      "is_closed": {
+        "type": "TEXT",
+        "values": [
+          "Yes",
+          "No"
+        ],
+        "custom_boolean": true
+      },
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "usd",
+          "cad",
+          "inr",
+          "gbp",
+          "eur"
+        ]
+      },
+      "description": {
+        "type": "TEXT",
+        "values": [
+          "INV-September-2017",
+          "INV-August-2017",
+          "INV-July-2017",
+          "INV-June-2017",
+          "INV-May-2017"
+        ]
+      },
+      "period_start": {
+        "type": "TEXT",
+        "values": [
+          "2025-09-05",
+          "2025-10-06",
+          "2025-08-05",
+          "2025-03-08",
+          "2025-10-20"
+        ]
+      },
+      "period_end": {
+        "type": "TEXT",
+        "values": [
+          "2025-03-24",
+          "2025-10-06",
+          "2025-11-05",
+          "2025-09-05",
+          "2025-04-05"
+        ]
+      },
+      "receipt_number": {
+        "type": "TEXT",
+        "values": [
+          "INV-RCPT-sub_rptz_zB_9922016",
+          "INV-RCPT-sub_rptz_zB_9822016",
+          "INV-RCPT-sub_rptz_zB_9712016",
+          "INV-RCPT-sub_rptz_zB_9612016",
+          "INV-RCPT-sub_rptz_zB_9512016"
+        ]
+      },
+      "tax_percent": {
+        "type": "TEXT",
+        "values": [
+          "0%",
+          "12.25%",
+          "10.5%",
+          "14.2%",
+          "6.1%"
+        ]
+      },
+      "total": {
+        "type": "TEXT",
+        "values": [
+          "100.00",
+          "200.00",
+          "80.00",
+          "75.00",
+          "30.00"
+        ]
+      }
+    },
+    "subscriptions_metadata": {
+      "samples": [
+        {
+          "value": "zylkar"
+        }
+      ],
+      "key": {
+        "type": "TEXT",
+        "values": [
+          "is old type?",
+          "created_for"
+        ]
+      },
+      "value": {
+        "type": "TEXT",
+        "values": [
+          "zylkar",
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "subscriptions": {
+      "samples": [
+        {
+          "quantity": 5,
+          "status": "active",
+          "period_active_in_months": 5
+        }
+      ],
+      "application_fee_percent": {
+        "type": "TEXT",
+        "values": [
+          "4.46%",
+          "9.5%",
+          "5.5%",
+          "2.15%",
+          "2.11%"
+        ]
+      },
+      "status": {
+        "type": "TEXT",
+        "values": [
+          "active",
+          "canceled",
+          "trialing",
+          "unpaid"
+        ]
+      },
+      "tax_percent": {
+        "type": "TEXT",
+        "values": [
+          "12.25%",
+          "10.5%",
+          "14.2%",
+          "7.5%",
+          "6.1%"
+        ]
+      },
+      "discount_end": {
+        "type": "TEXT",
+        "values": [
+          "2025-02-26",
+          "2025-02-15",
+          "2025-03-09",
+          "2025-03-08",
+          "2025-03-07"
+        ]
+      },
+      "canceled_at": {
+        "type": "TEXT",
+        "values": [
+          "2024-06-27",
+          "2025-10-10",
+          "2025-09-05",
+          "2025-07-30",
+          "2025-02-19"
+        ]
+      },
+      "discount_start": {
+        "type": "TEXT",
+        "values": [
+          "2025-02-26",
+          "2025-02-15",
+          "2025-03-09",
+          "2025-03-08",
+          "2025-03-07"
+        ]
+      },
+      "ended_at": {
+        "type": "TEXT",
+        "values": [
+          "2024-06-27 00:00:00",
+          "2025-10-10 00:00:00",
+          "2025-09-05 00:00:00",
+          "2025-07-30 00:00:00",
+          "2025-02-19 00:00:00"
+        ]
+      },
+      "is_active_subscription": {
+        "type": "TEXT",
+        "values": [
+          "Yes",
+          "No"
+        ],
+        "custom_boolean": true
+      },
+      "is_cancel_at_period_ends": {
+        "type": "TEXT",
+        "values": [
+          "No"
+        ],
+        "custom_boolean": true
+      },
+      "subscription_state": {
+        "type": "TEXT",
+        "values": [
+          "Active",
+          "Inactive"
+        ]
+      }
+    },
+    "transfers": {
+      "samples": [
+        {
+          "source_type": "charge"
+        }
+      ],
+      "balance_transaction": {
+        "type": "TEXT",
+        "values": [
+          "txn_1BEHicASUtHERYbBWAKFvkHR",
+          "txn_1BAvWtASUtHERYbB0wkWQ11x",
+          "txn_1B9q16ASUtHERYbBhM9yUmJt",
+          "txn_1AzWgGASUtHERYbBT3ZBpqU6",
+          "txn_1Auc2AASUtHERYbBV3Dx998F"
+        ]
+      },
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "usd",
+          "cad",
+          "gbp",
+          "inr",
+          "eur"
+        ]
+      },
+      "destination": {
+        "type": "TEXT",
+        "values": [
+          "acct_1['C' '1' 'F' '8' '7' 'B' 'A' '1' '5' 'E']",
+          "acct_1['B' 'E' '6' '9' '0' 'C' 'E' 'F' '7' 'C']",
+          "acct_1['7' '2' 'D' 'A' '7' '9' '9' 'B' 'A' '3']",
+          "acct_1['3' 'D' '4' '2' 'A' '2' 'B' 'A' 'A' '3']",
+          "acct_1['B' '9' '6' 'A' '3' 'D' '4' '9' '6' '6']"
+        ]
+      },
+      "destination_payment": {
+        "type": "TEXT",
+        "values": [
+          "py_['A' '5' '7' '2' '3' '7' 'F' 'A' 'B' '6' '7' 'B']",
+          "py_['5' 'F' 'E' 'D' '6' '5' '3' 'E' '9' '7' '8' '9']",
+          "py_['F' 'B' '6' 'E' 'D' 'C' '4' 'F' '6' '6' '7' '3']",
+          "py_['9' '7' '2' '8' '6' '6' 'A' '0' 'C' '3' '2' '0']",
+          "py_['7' 'C' 'B' '1' '8' '6' '3' '4' '9' '9' 'D' '9']"
+        ]
+      },
+      "reversed": {
+        "type": "TEXT",
+        "values": [
+          "No",
+          "Yes"
+        ],
+        "custom_boolean": true
+      },
+      "source_transaction": {
+        "type": "TEXT",
+        "values": [
+          "ch_1BAZ1TASUtHERYbBCCGb9LFo",
+          "ch_1BAIQPASUtHERYbBSRuaGbXv",
+          "ch_1BAIORASUtHERYbBwP5g8uT3",
+          "ch_1BAIMgASUtHERYbB9sBeo23D",
+          "ch_1BAIMYASUtHERYbBXlTTTQxO"
+        ]
+      },
+      "source_type": {
+        "type": "TEXT",
+        "values": [
+          "charge"
+        ]
+      },
+      "transfer_group": {
+        "type": "TEXT",
+        "values": [
+          "internal_reserve_transfer",
+          "partner_commission",
+          "refund_rebalancing",
+          "market_payouts_q1"
+        ]
+      }
+    },
+    "balance_transaction_fee_details": {
+      "samples": [
+        {
+          "description": "Stripe processing fees",
+          "type": "payment"
+        }
+      ],
+      "amount": {
+        "type": "TEXT",
+        "values": [
+          "0.94",
+          "0.45",
+          "0.93",
+          "0.46",
+          "0.52"
+        ]
+      },
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "eur",
+          "cad",
+          "usd",
+          "gbp",
+          "inr"
+        ]
+      },
+      "description": {
+        "type": "TEXT",
+        "values": [
+          "Stripe processing fees",
+          "Stripe processing fee refund",
+          "Dispute fee"
+        ]
+      },
+      "type": {
+        "type": "TEXT",
+        "values": [
+          "adjustment",
+          "payment",
+          "charge"
+        ]
+      }
+    },
+    "balance_transactions": {
+      "samples": [
+        {
+          "status": "pending",
+          "type": "charge"
+        }
+      ],
+      "amount": {
+        "type": "TEXT",
+        "values": [
+          "18.75",
+          "30.00",
+          "37.50",
+          "60.00",
+          "11.25"
+        ]
+      },
+      "available_on": {
+        "type": "TEXT",
+        "values": [
+          "2025-09-07",
+          "2025-10-12",
+          "2025-06-01",
+          "2025-10-04",
+          "2025-10-18"
+        ]
+      },
+      "currency": {
+        "type": "TEXT",
+        "values": [
+          "usd",
+          "eur",
+          "cad",
+          "inr",
+          "gbp"
+        ]
+      },
+      "fee": {
+        "type": "TEXT",
+        "values": [
+          "0.45",
+          "0.94",
+          "0.93",
+          "0.46",
+          "0.52"
+        ]
+      },
+      "net_amount": {
+        "type": "TEXT",
+        "values": [
+          "17.91",
+          "28.83",
+          "36.11",
+          "57.96",
+          "10.62"
+        ]
+      },
+      "source": {
+        "type": "TEXT",
+        "values": [
+          "ch_19ZHyuASUtHERYbB0wyTHJjI",
+          "ch_1AoRvNASUtHERYbBhxQl5g81",
+          "ch_1AgIH6ASUtHERYbBH4zXrwYn",
+          "ch_1AS5BjASUtHERYbBIgoAiV3W",
+          "ch_1AS527ASUtHERYbBSUwUZnsq"
+        ]
+      },
+      "status": {
+        "type": "TEXT",
+        "values": [
+          "available",
+          "pending"
+        ]
+      },
+      "type": {
+        "type": "TEXT",
+        "values": [
+          "charge",
+          "refund",
+          "transfer",
+          "adjustment"
+        ]
+      }
+    }
+  },
+  "last_updated": "2026-04-21T07:57:29.510931"
+}

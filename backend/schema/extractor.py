@@ -207,4 +207,15 @@ class SchemaExtractor:
         print(f"Total tables extracted: {len(schema_data['tables'])}")
         print(f"Total foreign keys found: {len(schema_data['foreign_keys'])}")
         
+        # Optional virtual FK merge (legacy DBs without native constraints)
+        try:
+            from backend.schema.virtual_fks import get_virtual_fks
+            db_name = self.connector.config.database or ""
+            virtual_fks = get_virtual_fks(db_name)
+            if virtual_fks:
+                schema_data["foreign_keys"].extend(virtual_fks)
+                print(f"Virtual foreign keys merged: {len(virtual_fks)}")
+        except Exception:
+            pass
+
         return schema_data

@@ -21,7 +21,8 @@ class DataSampler:
         self.schema_dict = schema_dict
         self.cache_dir = cache_dir
         self.db_name = db_name  # Database identifier for caching
-        self.cache_file = os.path.join(self.cache_dir, "data_samples.json")
+        cache_name = f"{db_name}_data_samples.json" if db_name else "data_samples.json"
+        self.cache_file = os.path.join(self.cache_dir, cache_name)
         self.cache = {}
         
         # Ensure cache directory exists

@@ -257,22 +257,17 @@ class TableSelector:
         """
         Build embeddings for all columns across all tables.
         Returns dict with structure {
-            "{table_name}__embeddings": {
-                "{col_name}": [embedding_vector],
-                ...
-            },
-            ...
+            "columns": [{"table": ..., "column": ..., "descriptor": ...}, ...],
+            "embeddings": [[...], [...], ...]
         }
         """
         if self.model is None:
             return {}
         
-        column_embeddings = {}
+        columns_meta = []
+        embeddings = []
         
         for table_name, table_info in self.tables.items():
-            cache_key = f"{table_name}__embeddings"
-            table_embeddings = {}
-            
             # Get columns from table schema
             columns = table_info.get("columns", [])
             
@@ -283,14 +278,22 @@ class TableSelector:
                     col_name = str(col_def)
                 
                 if col_name:
-                    # Create embedding for this column name
-                    col_embedding = self.model.encode(col_name, convert_to_tensor=False)
-                    table_embeddings[col_name] = col_embedding.tolist()
-            
-            if table_embeddings:
-                column_embeddings[cache_key] = table_embeddings
-        
-        return column_embeddings
+                    col_type = ""
+                    if isinstance(col_def, dict):
+                        col_type = str(col_def.get("type", ""))
+                    descriptor = f"{col_name} ({col_type}) from {table_name}".strip()
+                    col_embedding = self.model.encode(descriptor, convert_to_tensor=False)
+                    columns_meta.append({
+                        "table": table_name,
+                        "column": col_name,
+                        "descriptor": descriptor,
+                    })
+                    embeddings.append(col_embedding.tolist())
+
+        return {
+            "columns": columns_meta,
+            "embeddings": embeddings,
+        }
 
     def get_retrieved_schema(self, question: str, top_k: int = 5) -> dict:
         """

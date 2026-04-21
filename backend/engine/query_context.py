@@ -38,8 +38,8 @@ class QueryContext:
         self.db_config = db_config
         self.connector: Optional[DatabaseConnector] = None
         self.engine = None
-        self.use_history = False  # Fixed to False to reduce prompt size
-        self.history_limit = 0    # Fixed to 0
+        self.use_history = False  # Keep history off to reduce prompt size
+        self.history_limit = 0    # Keep history off
         self.auto_limit = auto_limit
 
         # These get populated in initialize()
@@ -104,7 +104,7 @@ class QueryContext:
 
         # 5. LLM client (once)
         # Allow callers (e.g., evaluation scripts) to inject a specific client/provider
-        # before initialize() so we don't unconditionally load llama.cpp.
+        # before initialize() so we don't unconditionally load a provider.
         if self.llm_client is None:
             from backend.agents.llm_client import LLMFactory, DEFAULT_SYSTEM_PROMPT
             self.llm_client = LLMFactory.get_client(
@@ -122,7 +122,12 @@ class QueryContext:
 
         # 6. Offline Data Sampler (Dynamic caching)
         self.data_sampler = DataSampler(self.engine, self.schema_data, db_name=db_id)
-        # Background caching removed. Samples will are fetched strictly lazily on-demand.
+        # Run background sampling unless explicitly disabled
+        disable_sampling = os.getenv("DISABLE_DATA_SAMPLER", "0").strip().lower() in {"1", "true", "yes"}
+        if not disable_sampling:
+            import threading
+            sampling_thread = threading.Thread(target=self.data_sampler.build_cache, daemon=True)
+            sampling_thread.start()
         
         # 7. Value Indexer (once)
         self.value_indexer = ValueIndexer()
@@ -135,9 +140,18 @@ class QueryContext:
             cache_mgr = CacheManager(db_id)
             cached_col_emb = cache_mgr.load_column_embeddings()
             if cached_col_emb:
-                for i, col_meta in enumerate(cached_col_emb.get("columns", [])):
-                    key = (col_meta["table"], col_meta["column"])
-                    self.column_embeddings_dict[key] = cached_col_emb["embeddings"][i]
+                # Accept both list-based cache (columns + embeddings) and dict-based cache (table__embeddings)
+                if isinstance(cached_col_emb, dict) and "columns" in cached_col_emb and "embeddings" in cached_col_emb:
+                    for i, col_meta in enumerate(cached_col_emb.get("columns", [])):
+                        key = (col_meta["table"], col_meta["column"])
+                        self.column_embeddings_dict[key] = cached_col_emb["embeddings"][i]
+                else:
+                    for table_key, table_embeds in cached_col_emb.items():
+                        if not table_key.endswith("__embeddings") or not isinstance(table_embeds, dict):
+                            continue
+                        table_name = table_key.replace("__embeddings", "")
+                        for col_name, embed in table_embeds.items():
+                            self.column_embeddings_dict[(table_name, col_name)] = embed
                 logger.info(f"Loaded {len(self.column_embeddings_dict)} column embeddings available for semantic matching")
         except Exception as e:
             logger.debug(f"Column embeddings cache loading failed: {e}")
@@ -409,7 +423,7 @@ class QueryContext:
             )
             if join_optimization.get("can_simplify"):
                 join_optimization_text = JoinOptimizationHint.get_optimization_instructions(join_optimization)
-                logger.info(f"Join minimizer: can reduce {len(all_tables)} tables to {len(join_optimization['recommended_tables'])}")
+                logger.info(f"Join minimizer: can reduce {len(all_tables)} tables to {len(join_optimization.get('recommended_tables', []))}")
         
         # 3. Column pruning logic: Only send relevant columns to save tokens
         pruned_schema = {}

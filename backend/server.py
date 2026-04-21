@@ -49,6 +49,7 @@ class QueryRequest(BaseModel):
     question: str
     use_history: bool = False
     history_limit: int = 3
+    auto_limit: bool = True
 
 class QueryResponse(BaseModel):
     success: bool
@@ -151,7 +152,15 @@ async def process_query(payload: QueryRequest):
         raise HTTPException(status_code=503, detail="System is still initializing. Please wait a few seconds.")
 
     loop = asyncio.get_event_loop()
-    result = await loop.run_in_executor(None, lambda: ctx.answer_query(payload.question, use_history=payload.use_history, history_limit=payload.history_limit))
+    result = await loop.run_in_executor(
+        None,
+        lambda: ctx.answer_query(
+            payload.question,
+            use_history=payload.use_history,
+            history_limit=payload.history_limit,
+            auto_limit=payload.auto_limit,
+        ),
+    )
 
     # Helper to convert numpy types to native Python for JSON serialization
     def sanitize_for_json(obj):
@@ -175,7 +184,7 @@ async def process_query(payload: QueryRequest):
             if result['results']:
                 columns = list(result['results'][0].keys())
                 rows = [list(r.values()) for r in result['results']]
-                viz_result = visualize_sql_result(columns, rows, question=payload.question)
+                viz_result = visualize_sql_result(columns, rows)
                 chart_data = sanitize_for_json(viz_result.get("chart_data", {}))
                 viz_data = {
                     "chart_type": viz_result.get("chart_type", "table"),
