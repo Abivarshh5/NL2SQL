@@ -85,10 +85,10 @@ class QueryContext:
         self.table_selector = TableSelector(self.schema_data, mode="v2", kg=self.kg)
         logger.info("Table selector ready")
 
-        # 4. LLM client (once) - using Groq for fast cloud-based inference
+        # 4. LLM client (once) - using llama.cpp with Qwen2.5-Coder-7B for fast local inference
         from agents.llm_client import LLMFactory, DEFAULT_SYSTEM_PROMPT
         self.llm_client = LLMFactory.get_client(
-            provider="groq",
+            provider="llama_cpp",
             system_prompt=DEFAULT_SYSTEM_PROMPT,
         )
 
