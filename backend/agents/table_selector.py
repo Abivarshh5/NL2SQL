@@ -32,6 +32,7 @@ class TableSelector:
         self.model = None
         self.table_embeddings = None
         self.table_names_list = []
+        self.column_embeddings = {}  # NEW: Store column embeddings
 
         if self.mode == "v2":
             self._init_v2()
@@ -74,6 +75,17 @@ class TableSelector:
             self.table_names_list = cached_data.get("tables", [])
             self.table_embeddings = np.array(cached_data.get("embeddings", []))
             print(f"✓ Loaded {len(self.table_names_list)} table embeddings from cache")
+            
+            # NEW: Load column embeddings from cache
+            cached_col_embeddings = cache.load_column_embeddings()
+            if cached_col_embeddings:
+                self.column_embeddings = cached_col_embeddings
+                print(f"✓ Loaded column embeddings from cache")
+            else:
+                print("Building column embeddings (first run, will be cached)...")
+                self.column_embeddings = self._build_column_embeddings()
+                cache.save_column_embeddings(self.column_embeddings)
+            
             return
 
         # No cache found, compute embeddings
@@ -95,6 +107,14 @@ class TableSelector:
             cache.save_embeddings(self.table_names_list, self.table_embeddings)
         except Exception as e:
             print(f"Warning: Could not save embeddings cache: {e}")
+        
+        # NEW: Build and cache column embeddings
+        print("Building column embeddings (first run, will be cached)...")
+        self.column_embeddings = self._build_column_embeddings()
+        try:
+            cache.save_column_embeddings(self.column_embeddings)
+        except Exception as e:
+            print(f"Warning: Could not save column embeddings cache: {e}")
 
     def _build_descriptor(self, table_name: str, info: dict) -> str:
         """Create a rich, schema-aware string to embed instead of just the name."""
@@ -230,6 +250,45 @@ class TableSelector:
                         expanded.add(ref_table)
 
         return list(expanded)
+
+    def _build_column_embeddings(self) -> dict:
+        """
+        Build embeddings for all columns across all tables.
+        Returns dict with structure {
+            "{table_name}__embeddings": {
+                "{col_name}": [embedding_vector],
+                ...
+            },
+            ...
+        }
+        """
+        if self.model is None:
+            return {}
+        
+        column_embeddings = {}
+        
+        for table_name, table_info in self.tables.items():
+            cache_key = f"{table_name}__embeddings"
+            table_embeddings = {}
+            
+            # Get columns from table schema
+            columns = table_info.get("columns", [])
+            
+            for col_def in columns:
+                if isinstance(col_def, dict):
+                    col_name = col_def.get("name")
+                else:
+                    col_name = str(col_def)
+                
+                if col_name:
+                    # Create embedding for this column name
+                    col_embedding = self.model.encode(col_name, convert_to_tensor=False)
+                    table_embeddings[col_name] = col_embedding.tolist()
+            
+            if table_embeddings:
+                column_embeddings[cache_key] = table_embeddings
+        
+        return column_embeddings
 
     def get_retrieved_schema(self, question: str, top_k: int = 5) -> dict:
         """
