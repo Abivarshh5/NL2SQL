@@ -29,7 +29,12 @@ class DatabaseConnector:
                   f"database: {self.config.database}")
             return True
         except Exception as e:
-            print(f"Connection failed: {e}")
+            error_msg = str(e)
+            if "unable to open database file" in error_msg and "sqlite" in connection_string:
+                print(f"Connection failed: {error_msg}")
+                print("Tip: Check if the path is correct and the directory exists. Ensure there are no quotes around your path.")
+            else:
+                print(f"Connection failed: {e}")
             return False
 
     def get_inspector(self):

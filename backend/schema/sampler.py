@@ -16,11 +16,13 @@ class DataSampler:
     Runs in the background and caches results to disk to eliminate query-time latency.
     """
 
-    def __init__(self, engine: Engine, schema_dict: dict, cache_dir: str = "backend/cache"):
+    def __init__(self, engine: Engine, schema_dict: dict, cache_dir: str = "backend/cache", db_name: str = None):
         self.engine = engine
         self.schema_dict = schema_dict
         self.cache_dir = cache_dir
-        self.cache_file = os.path.join(self.cache_dir, "data_samples.json")
+        self.db_name = db_name  # Database identifier for caching
+        cache_name = f"{db_name}_data_samples.json" if db_name else "data_samples.json"
+        self.cache_file = os.path.join(self.cache_dir, cache_name)
         self.cache = {}
         
         # Ensure cache directory exists
@@ -85,6 +87,18 @@ class DataSampler:
             return True
             
         return False
+
+    def _is_custom_boolean_values(self, values: list) -> bool:
+        """Detect custom boolean columns that use yes/no instead of true/false."""
+        if not values:
+            return False
+
+        normalized = {str(v).strip().lower() for v in values if v is not None}
+        if not normalized:
+            return False
+
+        yes_no = {"yes", "no", "y", "n"}
+        return normalized.issubset(yes_no)
 
     def _get_distinct_values(self, table_name: str, col_name: str, limit: int = 5) -> list:
         """Tier 2: Run GROUP BY to get top frequent values."""
@@ -212,10 +226,15 @@ class DataSampler:
                     col_name = col.get("name", "")
                     vals = self._get_distinct_values(table_name, col_name)
                     if vals:
-                        table_cache[col_name] = {
+                        col_payload = {
                             "type": str(col.get("type", "")),
                             "values": vals
                         }
+
+                        if self._is_custom_boolean_values(vals):
+                            col_payload["custom_boolean"] = True
+
+                        table_cache[col_name] = col_payload
 
             # 2. Tier 3: Row Samples
             table_cache["samples"] = self._get_semantic_row_samples(table_name, table_meta)
@@ -263,18 +282,56 @@ class DataSampler:
         self.build_cache()
 
     def get_samples_for_tables(self, table_list: list[str]) -> dict:
-        """Extract only the sampled context needed for a specific query prompt."""
+        """Extract only the sampled context needed for a specific query prompt.
+        If a table has not been sampled yet, it will be dynamically sampled and cached."""
         result = {}
-        cached_tables = self.cache.get("tables", {})
+        if "tables" not in self.cache:
+            self.cache["tables"] = {}
+            
+        cached_tables = self.cache["tables"]
+        tables_dict = self.schema_dict.get("tables", {})
+        
+        needs_save = False
         
         for table in table_list:
-            # Try exact match
+            # Try exact match first
             if table in cached_tables:
                 result[table] = cached_tables[table]
-            else:
-                # Try suffix match (for schema-qualified mismatch like 'production.product' vs 'product')
-                for t_name, t_data in cached_tables.items():
-                    if t_name.endswith("." + table) or table.endswith("." + t_name) or t_name.lower() == table.lower():
-                        result[table] = t_data
-                        break
+                continue
+                
+            # Try suffix match
+            found = False
+            for t_name, t_data in cached_tables.items():
+                if t_name.endswith("." + table) or table.endswith("." + t_name) or t_name.lower() == table.lower():
+                    result[table] = t_data
+                    found = True
+                    break
+                    
+            if not found:
+                # Dynamically sample the table (Lazy Loading)
+                meta = None
+                real_name = table
+                if table in tables_dict:
+                    meta = tables_dict[table]
+                else:
+                    for t_name, t_meta in tables_dict.items():
+                        if t_name.endswith("." + table) or table.endswith("." + t_name) or t_name.lower() == table.lower():
+                            meta = t_meta
+                            real_name = t_name
+                            break
+                            
+                if meta:
+                    logger.info(f"Dynamically sampling table missing from cache: {real_name}")
+                    sample_data = self._process_single_table(real_name, meta)
+                    if "tables" not in self.cache:
+                        self.cache["tables"] = {}
+                    self.cache["tables"][real_name] = sample_data
+                    result[table] = sample_data
+                    needs_save = True
+                else:
+                    logger.warning(f"Could not find metadata to sample table: {table}")
+                    
+        if needs_save:
+            self._save_cache()
+            
         return result

@@ -1,0 +1,185 @@
+INFO:     127.0.0.1:56417 - "GET /db/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56417 - "GET /db/status HTTP/1.1" 200 OK
+2026-03-16 19:34:14,330 [INFO] Use pytorch device_name: cpu
+2026-03-16 19:34:14,330 [INFO] Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-03-16 19:34:14,876 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-03-16 19:34:14,877 [WARNING] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-03-16 19:34:14,933 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/modules.json "HTTP/1.1 200 OK"
+2026-03-16 19:34:14,984 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/modules.json "HTTP/1.1 200 OK"
+modules.json: 100%|████████████████████████████████████████████████| 349/349 [00:00<00:00, 1.93MB/s]
+C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\huggingface_hub\file_download.py:129: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\avant\.cache\huggingface\hub\models--sentence-transformers--all-MiniLM-L6-v2. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+2026-03-16 19:34:15,337 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-03-16 19:34:15,500 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config_sentence_transformers.json "HTTP/1.1 200 OK"
+2026-03-16 19:34:15,521 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config_sentence_transformers.json "HTTP/1.1 200 OK"
+config_sentence_transformers.json: 100%|████████████████████████████| 116/116 [00:00<00:00, 747kB/s] 
+2026-03-16 19:34:15,781 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+INFO:     127.0.0.1:56417 - "GET /db/status HTTP/1.1" 200 OK
+2026-03-16 19:34:15,955 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config_sentence_transformers.json "HTTP/1.1 200 OK"
+2026-03-16 19:34:16,346 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-03-16 19:34:16,587 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/README.md "HTTP/1.1 200 OK"
+2026-03-16 19:34:16,704 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/README.md "HTTP/1.1 200 OK"
+README.md: 10.5kB [00:00, 40.2MB/s]
+2026-03-16 19:34:16,979 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-03-16 19:34:16,990 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/modules.json "HTTP/1.1 200 OK"
+2026-03-16 19:34:17,235 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-03-16 19:34:17,248 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/sentence_bert_config.json "HTTP/1.1 200 OK"
+2026-03-16 19:34:17,258 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/sentence_bert_config.json "HTTP/1.1 200 OK"
+sentence_bert_config.json: 100%|██████████████████████████████████| 53.0/53.0 [00:00<00:00, 298kB/s] 
+2026-03-16 19:34:17,511 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-03-16 19:34:17,753 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-03-16 19:34:17,769 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
+2026-03-16 19:34:17,785 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
+config.json: 100%|█████████████████████████████████████████████████| 612/612 [00:00<00:00, 3.16MB/s] 
+2026-03-16 19:34:18,099 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+INFO:     127.0.0.1:56417 - "GET /db/status HTTP/1.1" 200 OK
+2026-03-16 19:34:19,344 [INFO] HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/xet-read-token/c9745ed1d9f207416be6d2e6f8de32d1f16199bf "HTTP/1.1 200 OK"       
+model.safetensors:   0%|                                                | 0.00/90.9M [00:02<?, ?B/s]INFO:     127.0.0.1:56417 - "GET /db/status HTTP/1.1" 200 OK
+model.safetensors:   0%|                                                | 0.00/90.9M [00:05<?, ?B/s]INFO:     127.0.0.1:56417 - "GET /db/status HTTP/1.1" 200 OK
+model.safetensors:   0%|                                                | 0.00/90.9M [00:08<?, ?B/s]INFO:     127.0.0.1:56417 - "GET /db/status HTTP/1.1" 200 OK
+model.safetensors:   0%|                                                | 0.00/90.9M [00:11<?, ?B/s]INFO:     127.0.0.1:56417 - "GET /db/status HTTP/1.1" 200 OK
+model.safetensors:   0%|                                                | 0.00/90.9M [00:14<?, ?B/s]INFO:     127.0.0.1:56417 - "GET /db/status HTTP/1.1" 200 OK
+model.safetensors:   0%|                                                | 0.00/90.9M [00:17<?, ?B/s]INFO:     127.0.0.1:56417 - "GET /db/status HTTP/1.1" 200 OK
+model.safetensors: 100%|███████████████████████████████████████| 90.9M/90.9M [00:18<00:00, 4.93MB/s]
+Loading weights: 100%|██████████████████████████████████████████| 103/103 [00:00<00:00, 6390.35it/s]
+BertModel LOAD REPORT from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  |
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED    :can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+2026-03-16 19:34:38,142 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-03-16 19:34:38,160 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
+2026-03-16 19:34:38,406 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-03-16 19:34:38,421 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-03-16 19:34:38,434 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/tokenizer_config.json "HTTP/1.1 200 OK"
+tokenizer_config.json: 100%|███████████████████████████████████████| 350/350 [00:00<00:00, 1.26MB/s] 
+2026-03-16 19:34:38,729 [INFO] HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-03-16 19:34:39,184 [INFO] HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-03-16 19:34:39,436 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/vocab.txt "HTTP/1.1 307 Temporary Redirect"
+2026-03-16 19:34:39,465 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/vocab.txt "HTTP/1.1 200 OK"
+2026-03-16 19:34:39,507 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/vocab.txt "HTTP/1.1 200 OK"
+vocab.txt: 232kB [00:00, 14.0MB/s]
+2026-03-16 19:34:39,831 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+INFO:     127.0.0.1:56417 - "GET /db/status HTTP/1.1" 200 OK
+2026-03-16 19:34:39,977 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/tokenizer.json "HTTP/1.1 200 OK"
+2026-03-16 19:34:40,027 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/tokenizer.json "HTTP/1.1 200 OK"
+tokenizer.json: 466kB [00:00, 25.3MB/s]
+2026-03-16 19:34:40,322 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-03-16 19:34:40,583 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/special_tokens_map.json "HTTP/1.1 307 Temporary Redirect"
+2026-03-16 19:34:40,597 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-03-16 19:34:40,623 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/special_tokens_map.json "HTTP/1.1 200 OK"
+special_tokens_map.json: 100%|██████████████████████████████████████| 112/112 [00:00<00:00, 441kB/s]
+2026-03-16 19:34:41,033 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-03-16 19:34:41,839 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-03-16 19:34:41,881 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/1_Pooling%2Fconfig.json "HTTP/1.1 200 OK"
+2026-03-16 19:34:41,927 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/1_Pooling%2Fconfig.json "HTTP/1.1 200 OK"
+config.json: 100%|█████████████████████████████████████████████████| 190/190 [00:00<00:00, 1.23MB/s] 
+2026-03-16 19:34:42,183 [INFO] HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-03-16 19:34:42,299 [INFO] Table selector ready
+2026-03-16 19:34:42,312 [INFO] Loaded existing data sampling cache from backend/cache\data_samples.json
+2026-03-16 19:34:42,313 [INFO] Starting background data sampling for 11 tables...
+Deep Scanning database for descriptive values...
+2026-03-16 19:34:42,319 [INFO] Sampled main.Album in 0.00s
+2026-03-16 19:34:42,320 [INFO] Sampled main.Artist in 0.00s
+2026-03-16 19:34:42,322 [INFO] Sampled main.Genre in 0.00s
+2026-03-16 19:34:42,323 [INFO] Sampled main.InvoiceLine in 0.00s
+2026-03-16 19:34:42,325 [INFO] Sampled main.MediaType in 0.00s
+2026-03-16 19:34:42,328 [INFO] Sampled main.Playlist in 0.00s
+2026-03-16 19:34:42,330 [INFO] Sampled main.PlaylistTrack in 0.00s
+2026-03-16 19:34:42,333 [INFO] Sampled main.Employee in 0.01s
+2026-03-16 19:34:42,334 [INFO] Sampled main.Invoice in 0.01s
+2026-03-16 19:34:42,335 [INFO] Sampled main.Customer in 0.02s
+2026-03-16 19:34:42,336 [INFO] Sampling progress: 10/11
+2026-03-16 19:34:42,348 [INFO] Sampled main.Track in 0.02s
+2026-03-16 19:34:42,354 [INFO] Saved data sampling cache to backend/cache\data_samples.json
+2026-03-16 19:34:42,354 [INFO] Data sampling complete and cached.
+Indexed 1840 unique values across targeted columns.
+2026-03-16 19:34:42,385 [INFO] Session history logger ready
+2026-03-16 19:34:42,385 [INFO] QueryContext initialized in 97.1s
+[BG-INIT] Initialization complete. All agents ready.
+
+INFO:     127.0.0.1:56417 - "GET /db/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52988 - "OPTIONS /query HTTP/1.1" 200 OK
+2026-03-16 19:35:05,196 [INFO] Table selection took 0.02 seconds
+2026-03-16 19:35:05,197 [INFO] Selected tables: ['main.Artist', 'main.Genre', 'main.MediaType', 'main.Playlist', 'main.Track']
+2026-03-16 19:35:05,200 [INFO] KG join retrieval took 0.00 seconds
+2026-03-16 19:35:05,200 [INFO] Primary: ['main.Artist', 'main.Genre', 'main.MediaType', 'main.Playlist', 'main.Track'], Bridge: ['main.PlaylistTrack', 'main.Album']
+2026-03-16 19:35:05,201 [INFO] Prompt assembly took 0.00 seconds | prompt length: 3029 chars
+2026-03-16 19:35:05,202 [INFO] Backing off generate(...) for 0.8s (ModuleNotFoundError: No module named 'openai')
+2026-03-16 19:35:05,988 [INFO] Backing off generate(...) for 0.1s (ModuleNotFoundError: No module named 'openai')
+2026-03-16 19:35:06,125 [ERROR] Giving up generate(...) after 3 tries (ModuleNotFoundError: No module named 'openai')
+INFO:     127.0.0.1:52988 - "POST /query HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\middleware\cors.py", line 95, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\middleware\cors.py", line 153, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\routing.py", line 116, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\routing.py", line 670, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\routing.py", line 324, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\avant\OneDrive\Desktop\text-to-sql\backend\server.py", line 126, in process_query   
+    result = await loop.run_in_executor(None, ctx.answer_query, payload.question)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "C:\Users\avant\OneDrive\Desktop\text-to-sql\backend\engine\query_context.py", line 363, in answer_query
+    raw_sql = self.llm_client.generate(prompt)
+  File "C:\Users\avant\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\backoff\_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "C:\Users\avant\OneDrive\Desktop\text-to-sql\backend\agents\llm_client.py", line 119, in generate
+    from openai import OpenAI
+ModuleNotFoundError: No module named 'openai'

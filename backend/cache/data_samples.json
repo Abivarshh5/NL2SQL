@@ -1,903 +1,717 @@
 {
   "tables": {
-    "main.airlines": {
+    "Charges": {
       "samples": [
         {
-          "uid": 1
+          "Id": "ch_1BAb34ASUtHERYbBsXjzGrrN",
+          "Captured": 0,
+          "Description": "Zoho :: Zoho Corp",
+          "Failure Code": null,
+          "Refunded": 0,
+          "Status": "paid",
+          "Exp Month": 9,
+          "Exp Year": 2022
         }
       ],
-      "Airline": {
+      "Application": {
         "type": "TEXT",
         "values": [
-          "Virgin America",
-          "United Airlines",
-          "US Airways",
-          "Southwest Airlines",
-          "Northwest Airlines"
+          "ca_4N5o1UKIYyS1EWwE3AmUmtbCKzdJcrbv"
         ]
       },
-      "Abbreviation": {
+      "Balance Transaction": {
         "type": "TEXT",
         "values": [
-          "Virgin",
-          "USAir",
-          "UAL",
-          "Southwest",
-          "Northwest"
+          "txn_1BAb35ASUtHERYbBaJ7i3XhK",
+          "txn_1BAax6ASUtHERYbBoy5FW8SU",
+          "txn_1BAal9ASUtHERYbB2Bfhnebk",
+          "txn_1BAaADASUtHERYbBr2caV1fE",
+          "txn_1BAZWBASUtHERYbBuyZtnF4m"
+        ]
+      },
+      "Currency": {
+        "type": "TEXT",
+        "values": [
+          "usd",
+          "inr",
+          "gbp",
+          "aud",
+          "cad"
+        ]
+      },
+      "Customer": {
+        "type": "TEXT",
+        "values": [
+          "cus_BWdqia9MBg8o2u",
+          "cus_AydKII6zHJkSW9",
+          "cus_BCYLAyXOoFM9rS",
+          "cus_88jaHEcztc53rd",
+          "cus_A7haayH1uPKWKF"
+        ]
+      },
+      "Description": {
+        "type": "TEXT",
+        "values": [
+          "Zoho :: Zoho Corp",
+          "1455533549432",
+          "2000247651635",
+          "2000181175659",
+          "2000189919259"
+        ]
+      },
+      "Failure Code": {
+        "type": "TEXT",
+        "values": [
+          "card_declined",
+          "expired_card",
+          "incorrect_number",
+          "incorrect_cvc",
+          "processing_error"
+        ]
+      },
+      "Failure Message": {
+        "type": "TEXT",
+        "values": [
+          "Your card was declined.",
+          "Your card has insufficient funds.",
+          "Your card does not support this type of purchase.",
+          "Your card has expired.",
+          "Your card number is incorrect."
+        ]
+      },
+      "Statement Descriptor": {
+        "type": "TEXT",
+        "values": [
+          "Zoho-CRM",
+          "Zoho-One",
+          "Zoho-Invoice",
+          "Zoho-Campaigns",
+          "Zoho-Workplace"
+        ]
+      },
+      "Status": {
+        "type": "TEXT",
+        "values": [
+          "paid",
+          "failed"
+        ]
+      },
+      "Address City": {
+        "type": "TEXT",
+        "values": [
+          "Istanbul",
+          "London",
+          "-",
+          "bangalore",
+          "Cape Town"
+        ]
+      },
+      "Address Country": {
+        "type": "TEXT",
+        "values": [
+          "United Kingdom",
+          "India",
+          "Australia",
+          "Canada",
+          "South Africa"
+        ]
+      },
+      "Address Line1": {
+        "type": "TEXT",
+        "values": [
+          "Ulusoy sk. Mavisu Evleri 12/5 Atasehir",
+          "-",
+          "Humberto Junco Voigt 2307. Pb 2. Villas de San Agustin San Pedro Garza Garcia",
+          "87",
+          "7 rue de Bischwiller"
+        ]
+      },
+      "Address Line1 Check": {
+        "type": "TEXT",
+        "values": [
+          "unchecked",
+          "pass",
+          "fail"
+        ]
+      },
+      "Address State": {
+        "type": "TEXT",
+        "values": [
+          "-",
+          "maharashtra",
+          "NSW",
+          "tamil nadu",
+          "Ontario"
+        ]
+      },
+      "Address Zip": {
+        "type": "TEXT",
+        "values": [
+          "-",
+          "SK3 0XA",
+          "0",
+          "66266",
+          "234"
+        ]
+      },
+      "Address Zip Check": {
+        "type": "TEXT",
+        "values": [
+          "unchecked",
+          "pass",
+          "fail"
+        ]
+      },
+      "Brand": {
+        "type": "TEXT",
+        "values": [
+          "Visa",
+          "MasterCard",
+          "American Express",
+          "Discover",
+          "Diners Club"
         ]
       },
       "Country": {
         "type": "TEXT",
         "values": [
-          "USA"
+          "IN",
+          "GB",
+          "AU",
+          "CA",
+          "ZA"
+        ]
+      },
+      "Card Customer": {
+        "type": "TEXT",
+        "values": [
+          "cus_BWdqia9MBg8o2u",
+          "cus_AydKII6zHJkSW9",
+          "cus_BCYLAyXOoFM9rS",
+          "cus_88jaHEcztc53rd",
+          "cus_A7haayH1uPKWKF"
+        ]
+      },
+      "Cvc Check": {
+        "type": "TEXT",
+        "values": [
+          "pass",
+          "unchecked",
+          "fail"
+        ]
+      },
+      "Fingerprint": {
+        "type": "TEXT",
+        "values": [
+          "puPij5YIv8CWR6yl",
+          "y0pqhBQjTVu4nCWK",
+          "TgFWWmX5sdyfueXL",
+          "hCzEKwbMIb3V7bcJ",
+          "reWNdY9kgHEuhpcF"
+        ]
+      },
+      "Funding": {
+        "type": "TEXT",
+        "values": [
+          "credit",
+          "debit",
+          "prepaid"
+        ]
+      },
+      "Last4": {
+        "type": "TEXT",
+        "values": [
+          "8036",
+          "1004",
+          "8481",
+          "6159",
+          "6019"
+        ]
+      },
+      "Card Name": {
+        "type": "TEXT",
+        "values": [
+          "Levent",
+          "Obajide Ajao",
+          "DHIRAJ SAGAR biharnjharkhandlegalassociates",
+          "Sara Woolrich",
+          "Philippe Rolando"
         ]
       }
     },
-    "main.airports": {
+    "Balance_Transactions": {
       "samples": [
         {
-          "AirportCode": "APG",
-          "AirportName": "Phillips AAF "
+          "Id": "txn_1BJG3GASUtHERYbBEQ5StMo9",
+          "Status": "pending",
+          "Type": "charge"
         }
       ],
-      "City": {
+      "Available On": {
         "type": "TEXT",
         "values": [
-          "Albany ",
-          "Athens ",
-          "Anchorage ",
-          "Ardmore ",
-          "Anniston "
+          "2025-09-07",
+          "2025-10-12",
+          "2025-06-01",
+          "2025-10-04",
+          "2025-10-18"
         ]
       },
-      "AirportName": {
+      "Currency": {
         "type": "TEXT",
         "values": [
-          "Municipal ",
-          "Zahns ",
-          "Virginia Highlands ",
-          "USN Heliport ",
-          "US Army Heliport "
+          "usd"
         ]
       },
-      "Country": {
+      "Source": {
         "type": "TEXT",
         "values": [
-          "United States "
+          "ch_19ZHyuASUtHERYbB0wyTHJjI",
+          "ch_1AoRvNASUtHERYbBhxQl5g81",
+          "ch_1AgIH6ASUtHERYbBH4zXrwYn",
+          "ch_1AS5BjASUtHERYbBIgoAiV3W",
+          "ch_1AS527ASUtHERYbBSUwUZnsq"
         ]
       },
-      "CountryAbbrev": {
+      "Status": {
         "type": "TEXT",
         "values": [
-          "US",
-          "US "
+          "available",
+          "pending"
+        ]
+      },
+      "Type": {
+        "type": "TEXT",
+        "values": [
+          "charge",
+          "refund",
+          "transfer",
+          "adjustment"
         ]
       }
     },
-    "main.flights": {
-      "samples": [
-        {
-          "Airline": 1,
-          "FlightNo": 28
-        }
-      ],
-      "SourceAirport": {
-        "type": "TEXT",
-        "values": [
-          " AXG",
-          " AAF",
-          " CAK",
-          " ASY",
-          " ARB"
-        ]
-      },
-      "DestAirport": {
-        "type": "TEXT",
-        "values": [
-          " AXG",
-          " AAF",
-          " CAK",
-          " ASY",
-          " ARB"
-        ]
-      }
-    },
-    "main.Has_Pet": {
+    "Refunds": {
       "samples": []
     },
-    "main.Pets": {
+    "Invoices": {
       "samples": [
         {
-          "PetID": 2001,
-          "PetType": "cat",
-          "pet_age": 3
+          "Id": "inv_rptz_zB_9343",
+          "Attempt Count": 1,
+          "Is Attempted": 0,
+          "Is Closed": 0,
+          "Description": "FIRST_INV-October-2017",
+          "Forgiven?": null
         }
       ],
-      "PetType": {
-        "type": "VARCHAR(20)",
+      "Currency": {
+        "type": "TEXT",
         "values": [
-          "dog",
-          "cat"
+          "usd"
+        ]
+      },
+      "Description": {
+        "type": "TEXT",
+        "values": [
+          "INV-September-2017",
+          "INV-August-2017",
+          "INV-July-2017",
+          "INV-June-2017",
+          "INV-May-2017"
+        ]
+      },
+      "Period Start": {
+        "type": "TEXT",
+        "values": [
+          "2025-09-05",
+          "2025-10-06",
+          "2025-08-05",
+          "2025-03-08",
+          "2025-10-20"
+        ]
+      },
+      "Period End": {
+        "type": "TEXT",
+        "values": [
+          "2025-03-24",
+          "2025-10-06",
+          "2025-11-05",
+          "2025-09-05",
+          "2025-04-05"
+        ]
+      },
+      "Receipt Number": {
+        "type": "TEXT",
+        "values": [
+          "INV-RCPT-sub_rptz_zB_9922016",
+          "INV-RCPT-sub_rptz_zB_9822016",
+          "INV-RCPT-sub_rptz_zB_9712016",
+          "INV-RCPT-sub_rptz_zB_9612016",
+          "INV-RCPT-sub_rptz_zB_9512016"
+        ]
+      },
+      "Tax Percent": {
+        "type": "TEXT",
+        "values": [
+          "0%",
+          "12.25%",
+          "10.5%",
+          "14.2%",
+          "6.1%"
         ]
       }
     },
-    "main.Student": {
+    "Balance_Transaction_Fee_Details": {
       "samples": [
         {
-          "StuID": 1001,
-          "LName": "Smith",
-          "Fname": "Linda",
-          "Age": 18,
-          "Sex": "F",
-          "Major": 600,
-          "Advisor": 1121,
-          "city_code": "BAL"
+          "Id": "txn_1B2B9JASUtHERYbBPWmwBSzs",
+          "Description": "Stripe processing fees",
+          "Type": "stripe_fee"
         }
       ],
-      "LName": {
-        "type": "VARCHAR(12)",
+      "Currency": {
+        "type": "TEXT",
         "values": [
-          "Smith",
-          "Pang",
-          "Lee",
-          "Woods",
-          "Wilson"
+          "usd"
         ]
       },
-      "Fname": {
-        "type": "VARCHAR(12)",
+      "Description": {
+        "type": "TEXT",
         "values": [
-          "Eric",
-          "Sarah",
-          "Paul",
-          "Michael",
-          "Mark"
+          "Stripe processing fees",
+          "Stripe processing fee refund",
+          "Dispute fee"
         ]
       },
-      "Sex": {
-        "type": "VARCHAR(1)",
+      "Type": {
+        "type": "TEXT",
         "values": [
-          "M",
-          "F"
-        ]
-      },
-      "city_code": {
-        "type": "VARCHAR(3)",
-        "values": [
-          "PIT",
-          "BAL",
-          "WAS",
-          "PHL",
-          "NYC"
+          "stripe_fee"
         ]
       }
     },
-    "main.Courses": {
-      "samples": [
-        {
-          "course_id": 1,
-          "course_name": "ds",
-          "course_description": "p",
-          "other_details": null
-        }
-      ],
-      "course_name": {
-        "type": "VARCHAR(255)",
-        "values": [
-          "rs",
-          "pl",
-          "os",
-          "oop",
-          "nlp"
-        ]
-      },
-      "course_description": {
-        "type": "VARCHAR(255)",
-        "values": [
-          "q",
-          "v",
-          "p",
-          "l",
-          "w"
-        ]
-      }
-    },
-    "main.Departments": {
-      "samples": [
-        {
-          "department_id": 1,
-          "department_name": "computer science",
-          "department_description": "error",
-          "other_details": null
-        }
-      ],
-      "department_name": {
-        "type": "VARCHAR(255)",
-        "values": [
-          "statistics",
-          "medical",
-          "math",
-          "management",
-          "linguistic"
-        ]
-      },
-      "department_description": {
-        "type": "VARCHAR(255)",
-        "values": [
-          "nihil",
-          "consequatur",
-          "nostrum",
-          "non",
-          "nisi"
-        ]
-      }
-    },
-    "main.Degree_Programs": {
-      "samples": [
-        {
-          "degree_program_id": 1,
-          "degree_summary_name": "Master",
-          "degree_summary_description": "architecto",
-          "other_details": null
-        }
-      ],
-      "degree_summary_name": {
-        "type": "VARCHAR(255)",
-        "values": [
-          "Bachelor",
-          "Master",
-          "PHD"
-        ]
-      },
-      "degree_summary_description": {
-        "type": "VARCHAR(255)",
-        "values": [
-          "aut",
-          "voluptas",
-          "unde",
-          "qui",
-          "quam"
-        ]
-      }
-    },
-    "main.Sections": {
-      "samples": [
-        {
-          "section_id": 1,
-          "section_name": "a",
-          "section_description": "non",
-          "other_details": null
-        }
-      ],
-      "section_name": {
-        "type": "VARCHAR(255)",
-        "values": [
-          "y",
-          "u",
-          "p",
-          "o",
-          "l"
-        ]
-      },
-      "section_description": {
-        "type": "VARCHAR(255)",
-        "values": [
-          "qui",
-          "et",
-          "voluptatem",
-          "voluptas",
-          "reprehenderit"
-        ]
-      }
-    },
-    "main.Student_Enrolment_Courses": {
-      "samples": [
-        {
-          "student_course_id": 0
-        }
-      ]
-    },
-    "main.Semesters": {
-      "samples": [
-        {
-          "semester_id": 1,
-          "semester_name": "spring 2010",
-          "semester_description": "x",
-          "other_details": null
-        }
-      ],
-      "semester_name": {
-        "type": "VARCHAR(255)",
-        "values": [
-          "spring 2018",
-          "winter 2018",
-          "winter 2010",
-          "summer 2010",
-          "spring 2019"
-        ]
-      },
-      "semester_description": {
-        "type": "VARCHAR(255)",
-        "values": [
-          "x",
-          "g",
-          "c",
-          "y",
-          "w"
-        ]
-      }
-    },
-    "main.Transcript_Contents": {
+    "Orders_Returns": {
       "samples": []
     },
-    "main.Addresses": {
+    "Subscriptions": {
       "samples": [
         {
-          "address_id": 1,
-          "line_1": "2294 Grant Square Apt. 235",
-          "line_2": "Apt. 370",
-          "line_3": null,
-          "city": "Port Chelsea",
-          "zip_postcode": "148",
-          "state_province_county": "Virginia",
-          "country": "Iceland"
+          "Id": "sub_rptz_zB_943",
+          "Quantity": 5,
+          "Status": "active",
+          "Is Active Subscription?": 1,
+          "Period Active in Months": 5,
+          "Is Cancel At Period Ends?": null
         }
       ],
-      "line_1": {
-        "type": "VARCHAR(255)",
+      "Application Fee Percent": {
+        "type": "TEXT",
         "values": [
-          "979 Haag Shores Suite 656",
-          "9283 Schulist Falls Apt. 037",
-          "858 Peggie Bypass Suite 212",
-          "74046 Metz Walk Apt. 113",
-          "7081 Eda Center"
+          "4.46%",
+          "9.5%",
+          "5.5%",
+          "2.15%",
+          "2.11%"
         ]
       },
-      "line_2": {
-        "type": "VARCHAR(255)",
+      "Status": {
+        "type": "TEXT",
         "values": [
-          "Suite 865",
-          "Suite 830",
-          "Suite 703",
-          "Suite 674",
-          "Suite 383"
+          "active",
+          "canceled",
+          "trialing",
+          "unpaid"
         ]
       },
-      "city": {
-        "type": "VARCHAR(255)",
+      "Tax Percent": {
+        "type": "TEXT",
         "values": [
-          "South Palma",
-          "Rutherfordtown",
-          "Prohaskafort",
-          "Port Oceane",
-          "Port Evanston"
+          "12.25%",
+          "10.5%",
+          "14.2%",
+          "7.5%",
+          "6.1%"
         ]
       },
-      "zip_postcode": {
-        "type": "VARCHAR(20)",
+      "Discount End": {
+        "type": "TEXT",
         "values": [
-          "943",
-          "902",
-          "895",
-          "847",
-          "839"
+          "2025-02-26",
+          "2025-02-15",
+          "2025-03-09",
+          "2025-03-08",
+          "2025-03-07"
         ]
       },
-      "state_province_county": {
-        "type": "VARCHAR(255)",
+      "Canceled At": {
+        "type": "TEXT",
         "values": [
-          "Kentucky",
-          "Wyoming",
-          "WestVirginia",
+          "2024-06-27",
+          "2025-10-10",
+          "2025-09-05",
+          "2025-07-30",
+          "2025-02-19"
+        ]
+      },
+      "Discount Start": {
+        "type": "TEXT",
+        "values": [
+          "2025-02-26",
+          "2025-02-15",
+          "2025-03-09",
+          "2025-03-08",
+          "2025-03-07"
+        ]
+      },
+      "Ended At": {
+        "type": "TEXT",
+        "values": [
+          "2024-06-27 00:00:00",
+          "2025-10-10 00:00:00",
+          "2025-09-05 00:00:00",
+          "2025-07-30 00:00:00",
+          "2025-02-19 00:00:00"
+        ]
+      },
+      "Subscription State": {
+        "type": "TEXT",
+        "values": [
+          "Active",
+          "Inactive"
+        ]
+      }
+    },
+    "Customers": {
+      "samples": [
+        {
+          "Id": "cus_BDwOyd8g291DEP",
+          "Description": "Daryl Sier",
+          "Delinquent": 0,
+          "Shipping Name": "Daryl Sier",
+          "Shipping Address Postal Code": "10155.0"
+        }
+      ],
+      "Description": {
+        "type": "TEXT",
+        "values": [
+          "Zachariah Rizziello",
+          "Ysabel Kennedy",
+          "Yorgo Joselin",
+          "Yehudit MacAllan",
+          "Winston Howden"
+        ]
+      },
+      "Email": {
+        "type": "TEXT",
+        "values": [
+          "zrizziello2g@msn.com",
+          "ymacallan5u@cornell.edu",
+          "ykennedyht@ucoz.com",
+          "yjoselindr@stanford.edu",
+          "wwozencraft8k@omniture.com"
+        ]
+      },
+      "Currency": {
+        "type": "TEXT",
+        "values": [
+          "usd",
+          "inr"
+        ]
+      },
+      "Shipping Name": {
+        "type": "TEXT",
+        "values": [
+          "Zachariah Rizziello",
+          "Ysabel Kennedy",
+          "Yorgo Joselin",
+          "Yehudit MacAllan",
+          "Winston Howden"
+        ]
+      },
+      "Shipping Phone Number": {
+        "type": "TEXT",
+        "values": [
+          "9789863641",
+          "1-(989)582-8248",
+          "1-(985)251-5616",
+          "1-(973)405-5419",
+          "1-(972)862-9821"
+        ]
+      },
+      "Shipping City": {
+        "type": "TEXT",
+        "values": [
           "Washington",
-          "Virginia"
+          "Houston",
+          "Dallas",
+          "New York City",
+          "El Paso"
         ]
       },
-      "country": {
-        "type": "VARCHAR(255)",
+      "Shipping Country": {
+        "type": "TEXT",
         "values": [
-          "Saudi Arabia",
-          "Samoa",
-          "Norfolk Island",
-          "New Caledonia",
-          "Lesotho"
+          "United States",
+          "India"
+        ]
+      },
+      "Shipping Address Line1": {
+        "type": "TEXT",
+        "values": [
+          "9972 Acker Circle",
+          "997 Annamark Hill",
+          "994 Longview Avenue",
+          "992 Gateway Street",
+          "99 Vernon Drive"
+        ]
+      },
+      "Shipping Address Line2": {
+        "type": "TEXT",
+        "values": [
+          "Buhler",
+          "Green Ridge",
+          "Delladonna",
+          "Bashford",
+          "Southridge"
+        ]
+      },
+      "Shipping Address Postal Code": {
+        "type": "TEXT",
+        "values": [
+          "45432.0",
+          "97221.0",
+          "79176.0",
+          "75392.0",
+          "6721.0"
+        ]
+      },
+      "Shipping State": {
+        "type": "TEXT",
+        "values": [
+          "Texas",
+          "California",
+          "Florida",
+          "New York",
+          "Ohio"
         ]
       }
     },
-    "main.Student_Enrolment": {
+    "artist": {
       "samples": [
         {
-          "student_enrolment_id": 1,
-          "other_details": null
-        }
-      ]
-    },
-    "main.Transcripts": {
-      "samples": [
-        {
-          "transcript_id": 1,
-          "other_details": null
-        }
-      ]
-    },
-    "main.Students": {
-      "samples": [
-        {
-          "student_id": 1,
-          "first_name": "Timmothy",
-          "last_name": "Ward",
-          "cell_mobile_number": "(096)889-8954x524",
-          "email_address": "erwin.zboncak@example.com",
-          "ssn": "965",
-          "other_student_details": "quia"
-        }
-      ],
-      "first_name": {
-        "type": "VARCHAR(80)",
-        "values": [
-          "Warren",
-          "Timmothy",
-          "Stanford",
-          "Reva",
-          "Orrin"
-        ]
-      },
-      "last_name": {
-        "type": "VARCHAR(40)",
-        "values": [
-          "Weimann",
-          "Ward",
-          "Schuppe",
-          "Rogahn",
-          "Rempel"
-        ]
-      },
-      "cell_mobile_number": {
-        "type": "VARCHAR(40)",
-        "values": [
-          "877.549.9067x8723",
-          "677.401.9382",
-          "436.613.7683",
-          "171-642-5684",
-          "1-879-796-8987x164"
-        ]
-      },
-      "email_address": {
-        "type": "VARCHAR(40)",
-        "values": [
-          "swift.kolby@example.com",
-          "skassulke@example.net",
-          "qo'kon@example.com",
-          "nya.lesch@example.net",
-          "nbruen@example.org"
-        ]
-      },
-      "ssn": {
-        "type": "VARCHAR(40)",
-        "values": [
-          "965",
-          "68095",
-          "668",
-          "6274274",
-          "494"
-        ]
-      },
-      "other_student_details": {
-        "type": "VARCHAR(255)",
-        "values": [
-          "omnis",
-          "voluptatem",
-          "rerum",
-          "quia",
-          "qui"
-        ]
-      }
-    },
-    "main.death": {
-      "samples": [
-        {
-          "id": 1,
-          "killed": 8,
-          "injured": 0
-        }
-      ],
-      "note": {
-        "type": "TEXT",
-        "values": [
-          "Dantewada, Chhattisgarh",
-          "WestMidnapore, West Bengal",
-          "Sundargarh, Odisha",
-          "Kanker, Chhattisgarh",
-          "Gajapati, Odisha"
-        ]
-      }
-    },
-    "main.battle": {
-      "samples": [
-        {
-          "id": 1,
-          "name": "Battle of Adrianople"
-        }
-      ],
-      "name": {
-        "type": "TEXT",
-        "values": [
-          "Siege of Constantinople",
-          "Battle of Serres",
-          "Battle of Rusion",
-          "Battle of Rodosto",
-          "Battle of Philippopolis"
-        ]
-      },
-      "bulgarian_commander": {
-        "type": "TEXT",
-        "values": [
-          "Kaloyan",
-          "Boril",
-          "Unknown",
-          "Ivan Asen II"
-        ]
-      },
-      "latin_commander": {
-        "type": "TEXT",
-        "values": [
-          "Unknown",
-          "Henry I",
-          "Thierry de Termond",
-          "John of Brienne",
-          "Boniface of Montferrat"
-        ]
-      },
-      "result": {
-        "type": "TEXT",
-        "values": [
-          "Bulgarian victory",
-          "Two Year Truce",
-          "Latin victory"
-        ]
-      }
-    },
-    "main.ship": {
-      "samples": [
-        {
-          "lost_in_battle": 8,
-          "id": 1,
-          "name": "Lettice",
-          "ship_type": "Brig"
-        }
-      ],
-      "name": {
-        "type": "TEXT",
-        "values": [
-          "Three Brothers",
-          "Mary",
-          "Lettice",
-          "HMS Avon",
-          "HMS Atalanta"
-        ]
-      },
-      "tonnage": {
-        "type": "TEXT",
-        "values": [
-          "t",
-          "391",
-          "225"
-        ]
-      },
-      "ship_type": {
-        "type": "TEXT",
-        "values": [
-          "Brig",
-          "8 gun Brig",
-          "18-gun Brig"
-        ]
-      },
-      "location": {
-        "type": "TEXT",
-        "values": [
-          "English Channel",
-          "SW Approaches",
-          "Mid-Atlantic"
-        ]
-      },
-      "disposition_of_ship": {
-        "type": "TEXT",
-        "values": [
-          "Captured",
-          "Wrecked",
-          "Scuttled",
-          "Sank"
-        ]
-      }
-    },
-    "main.evaluation": {
-      "samples": [
-        {
-          "Employee_ID": "1",
-          "Year_awarded": "2011"
-        }
-      ]
-    },
-    "main.hiring": {
-      "samples": [
-        {
-          "Employee_ID": 1
-        }
-      ],
-      "Start_from": {
-        "type": "TEXT",
-        "values": [
-          "2013",
-          "2012",
-          "2011",
-          "2010",
-          "2009"
-        ]
-      }
-    },
-    "main.employee": {
-      "samples": [
-        {
-          "Employee_ID": 1,
-          "Name": "George Chuter",
-          "Age": 23
+          "ArtistId": 1,
+          "Name": "AC/DC"
         }
       ],
       "Name": {
-        "type": "TEXT",
+        "type": "VARCHAR(120) COLLATE \"utf8mb3_general_ci\"",
         "values": [
-          "Tim Payne",
-          "Steve Borthwick",
-          "Phil Vickery",
-          "Matt Stevens",
-          "Mark Regan"
-        ]
-      },
-      "City": {
-        "type": "TEXT",
-        "values": [
-          "Bristol",
-          "Bath",
-          "Wasps",
-          "Sale",
-          "Leicester"
+          "AC/DC",
+          "Accept",
+          "Aerosmith",
+          "Alanis Morissette",
+          "Alice In Chains"
         ]
       }
     },
-    "main.shop": {
+    "track": {
       "samples": [
         {
-          "Shop_ID": 1,
-          "Name": "FC Haka",
-          "Number_products": 3516,
-          "Manager_name": "Olli Huttunen"
+          "TrackId": 1,
+          "Name": "For Those About To Rock (We Salute You)",
+          "Composer": "Angus Young, Malcolm Young, Brian Johnson",
+          "Milliseconds": 343719,
+          "Bytes": 11170334,
+          "UnitPrice": "0.99"
         }
       ],
       "Name": {
-        "type": "TEXT",
+        "type": "VARCHAR(200) COLLATE \"utf8mb3_general_ci\"",
         "values": [
-          "KuPS",
-          "IFK Mariehamn",
-          "HJK",
-          "FF Jaro",
-          "FC Lahti"
+          "The Trooper",
+          "The Number Of The Beast",
+          "2 Minutes To Midnight",
+          "Hallowed Be Thy Name",
+          "Iron Maiden"
         ]
       },
-      "Location": {
-        "type": "TEXT",
+      "Composer": {
+        "type": "VARCHAR(220) COLLATE \"utf8mb3_general_ci\"",
         "values": [
-          "Valkeakoski",
-          "Turku",
-          "Mariehamn",
-          "Lahti",
-          "Kuopio"
-        ]
-      },
-      "District": {
-        "type": "TEXT",
-        "values": [
-          "Wikl\u00f6f Holding Arena",
-          "Veritas Stadion",
-          "Tehtaan kentt\u00e4",
-          "Tapiolan Urheilupuisto",
-          "Magnum Areena"
-        ]
-      },
-      "Manager_name": {
-        "type": "TEXT",
-        "values": [
-          "Tommi Kautonen",
-          "Pekka Lyyski",
-          "Olli Huttunen",
-          "Mika Lehkosuo",
-          "Mika Laurikainen"
+          "Steve Harris",
+          "U2",
+          "Jagger/Richards",
+          "Billy Corgan",
+          "Kurt Cobain"
         ]
       }
     },
-    "main.car_makers": {
+    "playlisttrack": {
       "samples": [
         {
-          "Id": 1,
-          "FullName": "American Motor Company"
-        }
-      ],
-      "Maker": {
-        "type": "TEXT",
-        "values": [
-          "volvo",
-          "volkswagen",
-          "triumph",
-          "toyota",
-          "subaru"
-        ]
-      },
-      "FullName": {
-        "type": "TEXT",
-        "values": [
-          "Volvo",
-          "Volkswagen",
-          "Triumph",
-          "Toyota",
-          "Subaru"
-        ]
-      },
-      "Country": {
-        "type": "TEXT",
-        "values": [
-          "4",
-          "2",
-          "1",
-          "3",
-          "8"
-        ]
-      }
-    },
-    "main.countries": {
-      "samples": [
-        {
-          "CountryId": 1,
-          "CountryName": "usa",
-          "Continent": 1
-        }
-      ],
-      "CountryName": {
-        "type": "TEXT",
-        "values": [
-          "usa",
-          "uk",
-          "sweden",
-          "russia",
-          "nigeria"
-        ]
-      }
-    },
-    "main.car_names": {
-      "samples": [
-        {
-          "MakeId": 1
-        }
-      ],
-      "Model": {
-        "type": "TEXT",
-        "values": [
-          "ford",
-          "chevrolet",
-          "plymouth",
-          "amc",
-          "dodge"
-        ]
-      },
-      "Make": {
-        "type": "TEXT",
-        "values": [
-          "ford pinto",
-          "toyota corolla",
-          "ford maverick",
-          "amc matador",
-          "toyota corona"
-        ]
-      }
-    },
-    "main.cars_data": {
-      "samples": [
-        {
-          "Id": 1,
-          "Cylinders": 8,
-          "Weight": 3504,
-          "Year": 1970
-        }
-      ],
-      "MPG": {
-        "type": "TEXT",
-        "values": [
-          "13",
-          "14",
-          "18",
-          "15",
-          "26"
-        ]
-      },
-      "Horsepower": {
-        "type": "TEXT",
-        "values": [
-          "150",
-          "90",
-          "88",
-          "110",
-          "100"
-        ]
-      }
-    },
-    "main.continents": {
-      "samples": [
-        {
-          "ContId": 1
-        }
-      ],
-      "Continent": {
-        "type": "TEXT",
-        "values": [
-          "europe",
-          "australia",
-          "asia",
-          "america",
-          "africa"
-        ]
-      }
-    },
-    "main.model_list": {
-      "samples": [
-        {
-          "ModelId": 1,
-          "Maker": 1
-        }
-      ],
-      "Model": {
-        "type": "TEXT",
-        "values": [
-          "amc",
-          "audi",
-          "bmw",
-          "buick",
-          "cadillac"
-        ]
-      }
-    },
-    "main.Highschooler": {
-      "samples": [
-        {
-          "ID": 1510,
-          "name": "Jordan",
-          "grade": 9
-        }
-      ],
-      "name": {
-        "type": "TEXT",
-        "values": [
-          "Jordan",
-          "Gabriel",
-          "Tiffany",
-          "Logan",
-          "Kyle"
-        ]
-      }
-    },
-    "main.Likes": {
-      "samples": [
-        {
-          "student_id": 1689,
-          "liked_id": 1709
+          "PlaylistId": 1,
+          "TrackId": 1
         }
       ]
     },
-    "main.Friend": {
+    "Invoices_Metadata": {
+      "samples": []
+    },
+    "Invoice_Line_Items": {
       "samples": [
         {
-          "student_id": 1510,
-          "friend_id": 1381
+          "Is Proration?": null,
+          "Quantity": 6,
+          "Type": "subscription"
+        }
+      ],
+      "Subscription Item": {
+        "type": "TEXT",
+        "values": [
+          "si_rptrZBb_209",
+          "si_rptrZBb_59",
+          "si_rptrZBb_32",
+          "si_rptrZBb_292",
+          "si_rptrZBb_198"
+        ]
+      },
+      "Type": {
+        "type": "TEXT",
+        "values": [
+          "subscription"
+        ]
+      }
+    },
+    "Subscription_Items": {
+      "samples": [
+        {
+          "Id": "si_rptz_zB_958",
+          "Quantity": 3
         }
       ]
+    },
+    "Subscriptions_Metadata": {
+      "samples": [
+        {
+          "Value": "zylkar"
+        }
+      ],
+      "Key": {
+        "type": "TEXT",
+        "values": [
+          "is old type?",
+          "created_for"
+        ]
+      },
+      "Value": {
+        "type": "TEXT",
+        "values": [
+          "zylkar",
+          "yes",
+          "no"
+        ]
+      }
     }
   },
-  "last_updated": "2026-03-10T22:17:05.201891"
+  "last_updated": "2026-04-14T12:04:10.034368"
 }

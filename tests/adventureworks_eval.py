@@ -84,7 +84,7 @@ def run_eval():
     selector = TableSelector(schema_full, mode="v2", kg=kg)
     
     print(f"{Fore.WHITE}[4/4] Connecting to LLM and Executor...")
-    llm_client = LLMFactory.get_client(provider="ollama", model="gemma3:latest")
+    llm_client = LLMFactory.get_client(provider="llama_cpp")
     executor = SQLExecutor(connector)
 
     # 3. Test Cases (Hard Mode)
@@ -194,7 +194,7 @@ def run_eval():
             user_prompt = f"### Schema:\n{schema_str}\n\n### Join instructions (Use these for relationships):\n{join_hints if join_hints else 'None provided.'}\n\n### Question:\n{question}\n\n### SQL Query:"
             
             # GENERATION
-            print(f"  {Fore.WHITE}Calling LLM (Ollama gemma3)...")
+            print(f"  {Fore.WHITE}Calling LLM (llama.cpp)...")
             raw_sql = llm_client.generate(user_prompt, system_prompt=system_msg)
             print(f"  {Fore.WHITE}Received raw SQL (length: {len(raw_sql)})")
             

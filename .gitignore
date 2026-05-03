@@ -5,4 +5,17 @@ __pycache__/
 *.db
 .idea/
 .vscode/
-node_modules
+node_modules/
+dist/
+build/
+
+# Data folder - ignore all except stripe.sqlite
+data/
+!data/stripe/
+!data/stripe/stripe.sqlite
+data/stripe/*
+!data/stripe/stripe.sqlite
+
+# Results
+results/*.xlsx
+results/~*

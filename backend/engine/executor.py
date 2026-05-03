@@ -42,6 +42,44 @@ class SQLExecutor:
                 
         return True
 
+    def validate_joins(self, query: str, approved_tables: List[str]) -> bool:
+        """
+        Optionally validate that generated SQL only uses approved tables.
+        If a table appears in FROM/JOIN that's not in approved_tables, flag it.
+        Returns True if all tables are approved, False if hallucinated tables found.
+        """
+        q_upper = query.upper()
+        
+        # Extract all table names from FROM/JOIN clauses (naive regex)
+        # This is simple and catches most cases: FROM table_name, JOIN table_name, etc.
+        pattern = r'\b(?:FROM|JOIN)\s+([a-zA-Z0-9_.]+)'
+        found_tables = re.findall(pattern, q_upper, re.IGNORECASE)
+        
+        # Normalize table names (lowercase, strip schema prefix if present)
+        found_tables_normalized = set()
+        for t in found_tables:
+            # Handle schema.table format
+            parts = t.split('.')
+            table_short = parts[-1].lower()
+            found_tables_normalized.add(table_short)
+        
+        # Normalize approved tables
+        approved_normalized = set()
+        for t in approved_tables:
+            parts = t.split('.')
+            table_short = parts[-1].lower()
+            approved_normalized.add(table_short)
+        
+        # Check for hallucinated tables
+        hallucinated = found_tables_normalized - approved_normalized
+        if hallucinated:
+            import logging
+            logger = logging.getLogger(__name__)
+            logger.warning(f"⚠️ Hallucinated tables detected: {hallucinated}. Found: {found_tables_normalized}, Approved: {approved_normalized}")
+            return False
+        
+        return True
+
     def enforce_limit(self, query: str, limit: int = 100) -> str:
         """
         Ensure the query has a LIMIT clause.

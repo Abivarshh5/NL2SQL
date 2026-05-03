@@ -1,69 +1,161 @@
 @import "tailwindcss";
 
 @theme {
-    --color-background: #020617;
-    --color-card: rgba(15, 23, 42, 0.6);
-    --color-accent-cyan: #22d3ee;
-    --color-accent-purple: #a855f7;
-    --color-success: #22c55e;
-    --color-error: #ef4444;
+    /* Palette tokens */
+    --color-deep-purple: #1e1e2e;
+    --color-medium-purple: #5E4A9E;
+    --color-slate-blue: #4A7AB8;
+    --color-button-normal: #cba6f7;
+    --color-button-text: #1e1e2e;
+    --color-hover-accent: #d0b8fa;
 }
 
+/* ─── Dark Mode (default · Catppuccin Mocha) ────────────────────────── */
+:root {
+    --background: #1e1e2e;
+    --card: rgba(30, 30, 46, 0.85);
+    --card-raised: #252537;
+    --text: #cdd6f4;
+    --text-muted: #a6adc8;
+    --accent: #89b4fa;                        /* catppuccin blue */
+    --border: rgba(205, 214, 244, 0.06);
+
+    /* Chat bubbles */
+    --chat-user: #45475a;     /* Lighter distinctive gray-purple (Surface1) */
+    --chat-bot: #181825;      /* Much darker background for bot (Mantle) */
+    --chat-text: #ffffff;
+
+    /* SQL code block */
+    --sql-bg: #181825;
+    --sql-text: #89b4fa;
+
+    /* Query input */
+    --input-bg: #313244;
+    --input-text: #ffffff;
+    --input-placeholder: rgba(255, 255, 255, 0.35);
+    --input-shadow: inset 0 2px 4px rgba(0,0,0,0.25);
+    --input-focus-shadow: inset 0 2px 4px rgba(0,0,0,0.25), 0 0 0 2px rgba(137,180,250,0.4);
+
+    /* Dialogs */
+    --dialog-bg: #16162a;
+    --dialog-input-bg: #0e0e1c;
+
+    /* Button text (light on #4a4a68) */
+    --btn-text: #cdd6f4;
+}
+
+/* ─── Light Mode (muted lavender) ───────────────────────────────────── */
+:root:not(.dark) {
+    --background: #cbd2df;                    /* Deeper bluish-grey, less bright */
+    --card: rgba(184, 193, 209, 0.55);        /* Muted translucent card surface */
+    --card-raised: #bbc5d6;                   /* Opaque muted panel header */
+    --text: #2d2640;
+    --text-muted: rgba(45, 38, 64, 0.65);
+    --accent: #5b6eae;                        
+    --border: rgba(91, 110, 174, 0.12);
+
+    /* Chat bubbles */
+    --chat-user: #414a60;
+    --chat-bot: #2b3040;
+    --chat-text: #ffffff;
+
+    /* SQL & Tables (nested inside dark bubbles) */
+    --sql-bg: rgba(255, 255, 255, 0.18);      /* Lighter to stand out against bot bubble */
+    --sql-text: #b4befe;                      /* Light blue to contrast against dark bg */
+
+    /* Query input */
+    --input-bg: #2b3040;
+    --input-text: #cbd2df;
+    --input-placeholder: rgba(203, 210, 223, 0.4);
+    --input-shadow: inset 0 2px 6px rgba(0,0,0,0.22);
+    --input-focus-shadow: inset 0 2px 6px rgba(0,0,0,0.28), 0 0 14px rgba(91,110,174,0.2);
+
+    /* Dialogs */
+    --dialog-bg: rgba(210, 216, 229, 0.98);
+    --dialog-input-bg: #cbd2df;
+
+    /* Button text */
+    --btn-text: #cbd2df;
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────── */
 @layer base {
     body {
-        background-color: var(--color-background);
-        color: white;
-        @apply antialiased;
+        background-color: var(--background);
+        color: var(--text);
+        @apply antialiased transition-colors duration-300;
         overflow: hidden;
         margin: 0;
         padding: 0;
     }
 }
 
+/* ─── Components ────────────────────────────────────────────────────── */
 @layer components {
-    .glass-card {
-        background-color: var(--color-card);
-        @apply backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl;
+    /* 3-D muted-indigo button — borderless depth */
+    .btn-premium {
+        background-color: #4a4a68;
+        color: #cdd6f4;
+        border: none;
+        border-radius: 10px;
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,0.10),
+            inset 0 -2px 4px rgba(0,0,0,0.25),
+            0 3px 10px rgba(0,0,0,0.22);
+        transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        font-weight: 600;
+        position: relative;
+        cursor: pointer;
     }
-
-    .neon-border {
-        @apply relative overflow-hidden;
-
-        &::after {
-            content: "";
-            @apply absolute inset-0 rounded-2xl border;
-            border-color: rgba(34, 211, 238, 0.5);
-            box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
-        }
+    .btn-premium:hover {
+        background-color: #5a5a80;
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,0.14),
+            inset 0 -2px 4px rgba(0,0,0,0.22),
+            0 0 14px rgba(137,180,250,0.18),
+            0 4px 14px rgba(0,0,0,0.24);
+        transform: translateY(-1px);
     }
-
-    .glow-hover {
-        transition: all 0.3s ease;
+    .btn-premium:active {
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.3), 0 2px 5px rgba(0,0,0,0.14);
+        transform: translateY(0);
     }
-
-    .glow-hover:hover {
-        box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
-    }
+    .btn-premium:focus { outline: none; }
+    .btn-premium:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 }
 
-.custom-scrollbar {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(34, 211, 238, 0.2) transparent;
-}
+/* ─── Scrollbar ─────────────────────────────────────────────────────── */
+.custom-scrollbar { scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--accent); opacity: 0.3; border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { opacity: 0.55; }
 
-.custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
+/* ─── Resizable Panel ───────────────────────────────────────────────── */
+.react-resizable-hide > .react-resizable-handle { display: none; }
+.react-resizable-handle {
+    position: absolute;
+    width: 7px;
+    height: calc(100% + 200px) !important;
+    background-color: var(--accent);
+    opacity: 0.05;
+    cursor: col-resize;
+    top: -100px;
+    right: 0;
+    z-index: 40;
+    transition: opacity 0.2s;
+    transform: none !important;
+    border-radius: 6px;
 }
-
-.custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(34, 211, 238, 0.2);
-    border-radius: 10px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(34, 211, 238, 0.5);
+.react-resizable-handle:hover,
+.react-resizable-handle:active { opacity: 0.12; }
+.react-resizable-handle::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    height: 26px; width: 2px;
+    background-color: var(--accent);
+    opacity: 0.25;
+    transform: translate(-50%, -50%);
+    border-radius: 4px;
 }

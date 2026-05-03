@@ -175,7 +175,7 @@ class SchemaKnowledgeGraph:
     ) -> List[dict]:
         """
         Find join path connecting ALL specified tables.
-        Uses Steiner tree approximation on the schema graph.
+        Uses manual Steiner tree implementation (no NetworkX dependency).
 
         This handles queries like:
         "Show students with their department names and course grades"
@@ -193,18 +193,24 @@ class SchemaKnowledgeGraph:
         if len(valid_tables) < 2:
             return []
 
-        # compute steiner tree (minimum subgraph connecting all tables)
+        # compute steiner tree using manual implementation
+        from backend.schema.steiner_tree_switch import get_steiner_tree_solver
+        
         try:
-            steiner = nx.approximation.steiner_tree(
-                self.graph, valid_tables
-            )
-        except Exception:
+            solver = get_steiner_tree_solver(self.graph, method="manual")
+            steiner_nodes, steiner_edges = solver(valid_tables)
+            
+            if not steiner_edges:
+                # fallback: pairwise shortest paths
+                return self._fallback_pairwise_paths(valid_tables)
+        except Exception as e:
+            logger.warning(f"Manual Steiner tree failed: {e}. Using fallback.")
             # fallback: pairwise shortest paths
             return self._fallback_pairwise_paths(valid_tables)
 
-        # extract ordered joins from the steiner tree
+        # extract ordered joins from the steiner tree edges
         joins = []
-        for edge in steiner.edges():
+        for edge in steiner_edges:
             try:
                 edge_data = self.graph.edges[edge[0], edge[1]]
                 joins.append({

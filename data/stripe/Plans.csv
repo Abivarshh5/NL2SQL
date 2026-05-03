@@ -1,0 +1,12 @@
+﻿Id,Amount,Currency,Interval,Interval Count,Plan Name,Statement Descriptor,Trial Period Days
+p1,15.00,usd,month,1,Basic,Basic,14
+p5,50.00,usd,month,1,Premium,Premium,14
+a2,5.00,usd,month,1,25K Records,25K Records,14
+p2,20.00,usd,month,1,Basic Plus,Basic Plus,14
+p6,100.00,usd,month,1,Enterprise,Enterprise,14
+a3,10.00,usd,month,1,Extra Module,Extra Module,14
+p3,25.00,usd,month,1,Pro,Pro,14
+p7,80.00,usd,month,1,Premium plus,Premium plus,14
+p-free,0.00,usd,month,1,Free,Free,0
+p4,35.00,usd,month,1,Pro Plus,Pro Plus,14
+a1,10.00,usd,month,1,1 User,1 User,14

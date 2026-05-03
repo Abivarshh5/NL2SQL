@@ -15,16 +15,18 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(
 
 
 class TableSelector:
-    def __init__(self, schema: dict, mode: str = "v1", kg=None):
+    def __init__(self, schema: dict, mode: str = "v1", kg=None, db_name: str = "chinook"):
         """
         schema: dict output from SchemaExtractor.
         mode:   "v1" for keyword matching, "v2" for embedding-based semantic search.
         kg:     Optional SchemaKnowledgeGraph instance. When provided, `get_retrieved_schema`
                 delegates to kg.retrieve_schema() for Steiner-tree join paths and SQL hints.
+        db_name: Database identifier for caching. Used to store/load embeddings per database.
         """
         self.schema = schema
         self.mode = mode
         self.kg = kg  # SchemaKnowledgeGraph — optional, enhances FK expansion
+        self.db_name = db_name  # Database identifier for caching
         self.tables = schema.get("tables", {})
         self.all_foreign_keys = schema.get("foreign_keys", [])
 
@@ -32,6 +34,7 @@ class TableSelector:
         self.model = None
         self.table_embeddings = None
         self.table_names_list = []
+        self.column_embeddings = {}  # NEW: Store column embeddings
 
         if self.mode == "v2":
             self._init_v2()
@@ -44,8 +47,16 @@ class TableSelector:
         self.kg = kg
 
     def _init_v2(self):
-        """Lazy-load sentence-transformers and build embeddings."""
+        """Lazy-load sentence-transformers and build embeddings (with caching)."""
         try:
+            # Suppress verbose HuggingFace and transformers warnings
+            # We use HuggingFace's sentence-transformers to compute semantic embeddings for table names
+            # This allows us to match "customer info" to "CustomerDetails" table via embedding similarity
+            # (not related to llama.cpp which is used separately for LLM inference)
+            import warnings
+            warnings.filterwarnings('ignore', category=UserWarning, module='huggingface_hub')
+            warnings.filterwarnings('ignore', category=FutureWarning, module='transformers')
+            
             from sentence_transformers import SentenceTransformer
             import numpy as np
             self.np = np
@@ -54,7 +65,33 @@ class TableSelector:
             self.mode = "v1"
             return
 
-        # Initialize model silently
+        # Try to load from cache first
+        from backend.cache.cache_manager import CacheManager
+        cache = CacheManager(self.db_name)  # Use passed-in db_name for dynamic caching
+        cached_data = cache.load_embeddings()
+        
+        if cached_data:
+            # Use cached embeddings
+            print("Loading table embeddings from cache...")
+            self.model = SentenceTransformer("all-MiniLM-L6-v2")  # Still need model for new queries
+            self.table_names_list = cached_data.get("tables", [])
+            self.table_embeddings = np.array(cached_data.get("embeddings", []))
+            print(f"✓ Loaded {len(self.table_names_list)} table embeddings from cache")
+            
+            # NEW: Load column embeddings from cache
+            cached_col_embeddings = cache.load_column_embeddings()
+            if cached_col_embeddings:
+                self.column_embeddings = cached_col_embeddings
+                print(f"✓ Loaded column embeddings from cache")
+            else:
+                print("Building column embeddings (first run, will be cached)...")
+                self.column_embeddings = self._build_column_embeddings()
+                cache.save_column_embeddings(self.column_embeddings)
+            
+            return
+
+        # No cache found, compute embeddings
+        print("Building table embeddings (first run, will be cached)...")
         self.model = SentenceTransformer("all-MiniLM-L6-v2")
 
         corpus = []
@@ -66,6 +103,20 @@ class TableSelector:
             corpus.append(table_text)
 
         self.table_embeddings = self.model.encode(corpus, show_progress_bar=False)
+        
+        # Save to cache for next time
+        try:
+            cache.save_embeddings(self.table_names_list, self.table_embeddings)
+        except Exception as e:
+            print(f"Warning: Could not save embeddings cache: {e}")
+        
+        # NEW: Build and cache column embeddings
+        print("Building column embeddings (first run, will be cached)...")
+        self.column_embeddings = self._build_column_embeddings()
+        try:
+            cache.save_column_embeddings(self.column_embeddings)
+        except Exception as e:
+            print(f"Warning: Could not save column embeddings cache: {e}")
 
     def _build_descriptor(self, table_name: str, info: dict) -> str:
         """Create a rich, schema-aware string to embed instead of just the name."""
@@ -92,21 +143,30 @@ class TableSelector:
 
     def select_tables(self, question: str, top_k: int = 5) -> list[str]:
         """
-        Union Mode: runs keyword first, adds semantic results.
-        If V1 is highly confident, we still add V2 just in case of synonyms (like song -> track).
+        Hybrid Mode: prefer semantic results (v2) and fill with keyword matches (v1).
+        Always returns at most top_k tables to avoid prompt bloat.
         """
         if not self.tables:
             return []
 
-        v1_results = self._select_v1(question, top_k)
+        v1_results = self._select_v1(question, top_k=top_k * 2)
 
-        v2_results = []
         if self.mode == "v2" and self.model is not None:
-            v2_results = self._select_v2(question, top_k)
-            
-        # Combine and deduplicate, preserving V1 priority
-        combined = list(dict.fromkeys(v1_results + v2_results))
-        return combined[:top_k]
+            v2_results = self._select_v2(question, top_k=top_k * 2)
+            out = []
+            for t in v2_results:
+                if t not in out:
+                    out.append(t)
+                if len(out) >= top_k:
+                    return out
+            for t in v1_results:
+                if t not in out:
+                    out.append(t)
+                if len(out) >= top_k:
+                    break
+            return out
+
+        return v1_results[:top_k]
 
     def _select_v1(self, question: str, top_k: int = 5) -> list[str]:
         """V1: Keyword and substring matching with simple plural handling."""
@@ -162,10 +222,9 @@ class TableSelector:
         q_embedding = self.model.encode([question], show_progress_bar=False)
         sims = self.np.dot(self.table_embeddings, q_embedding.T).flatten()
 
-        # Lower threshold slightly (0.35) to catch synonyms like "song" -> "track"
         scores = [
             (self.table_names_list[i], float(sim))
-            for i, sim in enumerate(sims) if sim > 0.35
+            for i, sim in enumerate(sims) if sim > 0.3
         ]
         scores.sort(key=lambda x: x[1], reverse=True)
         return [t for t, _ in scores[:top_k]]
@@ -193,6 +252,48 @@ class TableSelector:
                         expanded.add(ref_table)
 
         return list(expanded)
+
+    def _build_column_embeddings(self) -> dict:
+        """
+        Build embeddings for all columns across all tables.
+        Returns dict with structure {
+            "columns": [{"table": ..., "column": ..., "descriptor": ...}, ...],
+            "embeddings": [[...], [...], ...]
+        }
+        """
+        if self.model is None:
+            return {}
+        
+        columns_meta = []
+        embeddings = []
+        
+        for table_name, table_info in self.tables.items():
+            # Get columns from table schema
+            columns = table_info.get("columns", [])
+            
+            for col_def in columns:
+                if isinstance(col_def, dict):
+                    col_name = col_def.get("name")
+                else:
+                    col_name = str(col_def)
+                
+                if col_name:
+                    col_type = ""
+                    if isinstance(col_def, dict):
+                        col_type = str(col_def.get("type", ""))
+                    descriptor = f"{col_name} ({col_type}) from {table_name}".strip()
+                    col_embedding = self.model.encode(descriptor, convert_to_tensor=False)
+                    columns_meta.append({
+                        "table": table_name,
+                        "column": col_name,
+                        "descriptor": descriptor,
+                    })
+                    embeddings.append(col_embedding.tolist())
+
+        return {
+            "columns": columns_meta,
+            "embeddings": embeddings,
+        }
 
     def get_retrieved_schema(self, question: str, top_k: int = 5) -> dict:
         """

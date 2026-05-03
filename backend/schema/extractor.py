@@ -154,8 +154,21 @@ class SchemaExtractor:
             print(f"Schema '{schema_name}': Found {len(tables)} tables.")
             
             for table_name in tables:
-                # Store table as 'schema.table' for uniqueness
-                full_table_name = f"{schema_name}.{table_name}" if schema_name else table_name
+                # Store table names intelligently based on database type:
+                # - SQLite: Strip 'main' prefix (internal detail, not needed in queries)
+                # - MySQL: No prefix needed (already connected to specific database)
+                # - PostgreSQL: Keep schema prefix for clarity (e.g., 'public.tablename')
+                
+                db_type = self.connector.config.db_type.value
+                if db_type == 'sqlite' and schema_name == 'main':
+                    # SQLite: 'main' is internal, just use table name
+                    full_table_name = table_name
+                elif db_type == 'mysql':
+                    # MySQL: No schema prefix needed (already in the database)
+                    full_table_name = table_name
+                else:
+                    # PostgreSQL or others: Keep schema prefix for disambiguation
+                    full_table_name = f"{schema_name}.{table_name}" if schema_name else table_name
                 
                 columns = self.get_columns(table_name, schema_name)
                 pk_columns = self.get_primary_keys(table_name, schema_name)
@@ -171,14 +184,38 @@ class SchemaExtractor:
                 }
 
                 fks = self.get_foreign_keys(table_name, schema_name)
-                # Map source/target tables to full names in FK list
+                # Map source/target tables to full names in FK list using same logic as above
+                db_type = self.connector.config.db_type.value
                 for fk in fks:
-                    fk["source_table"] = f"{fk['source_schema']}.{fk['source_table']}" if fk['source_schema'] else fk['source_table']
-                    fk["target_table"] = f"{fk['target_schema']}.{fk['target_table']}" if fk['target_schema'] else fk['target_table']
+                    # Apply same database-aware naming as main table storage
+                    if db_type == 'sqlite' and fk['source_schema'] == 'main':
+                        fk["source_table"] = fk['source_table']
+                    elif db_type == 'mysql':
+                        fk["source_table"] = fk['source_table']
+                    else:
+                        fk["source_table"] = f"{fk['source_schema']}.{fk['source_table']}" if fk['source_schema'] else fk['source_table']
+                    
+                    if db_type == 'sqlite' and fk['target_schema'] == 'main':
+                        fk["target_table"] = fk['target_table']
+                    elif db_type == 'mysql':
+                        fk["target_table"] = fk['target_table']
+                    else:
+                        fk["target_table"] = f"{fk['target_schema']}.{fk['target_table']}" if fk['target_schema'] else fk['target_table']
                     schema_data["foreign_keys"].append(fk)
 
         print(f"\nFinal Extraction Report:")
         print(f"Total tables extracted: {len(schema_data['tables'])}")
         print(f"Total foreign keys found: {len(schema_data['foreign_keys'])}")
         
+        # Optional virtual FK merge (legacy DBs without native constraints)
+        try:
+            from backend.schema.virtual_fks import get_virtual_fks
+            db_name = self.connector.config.database or ""
+            virtual_fks = get_virtual_fks(db_name)
+            if virtual_fks:
+                schema_data["foreign_keys"].extend(virtual_fks)
+                print(f"Virtual foreign keys merged: {len(virtual_fks)}")
+        except Exception:
+            pass
+
         return schema_data
