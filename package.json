@@ -16,15 +16,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Avanthu123/text-to-sql.git"
+    "url": "git+https://github.com/Abivarshh5/NL2SQL.git"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
   "bugs": {
-    "url": "https://github.com/Avanthu123/text-to-sql/issues"
+    "url": "https://github.com/Abivarshh5/NL2SQL/issues"
   },
-  "homepage": "https://github.com/Avanthu123/text-to-sql#readme",
+  "homepage": "https://github.com/Abivarshh5/NL2SQL#readme",
   "devDependencies": {
     "@tailwindcss/postcss": "^4.2.0",
     "@types/node": "^25.3.0",

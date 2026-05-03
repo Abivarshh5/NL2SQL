@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from enum import Enum
 from urllib.parse import quote_plus
+import os
+from pathlib import Path
 
 class DBType(Enum):
     SQLITE = "sqlite"
@@ -24,7 +26,13 @@ class DatabaseConfig:
         pwd = quote_plus(self.password) if self.password else ""
 
         if self.db_type == DBType.SQLITE:
-            return f"sqlite:///{self.database}"
+            # Clean up the path (remove quotes, normalize)
+            clean_db = self.database.strip().strip("'").strip('"')
+            # Convert to absolute path and use forward slashes for SQLAlchemy
+            abs_path = os.path.abspath(clean_db)
+            if os.name == 'nt':
+                abs_path = abs_path.replace('\\', '/')
+            return f"sqlite:///{abs_path}"
         elif self.db_type == DBType.POSTGRESQL:
             return (
                 f"postgresql://{user}:{pwd}"
